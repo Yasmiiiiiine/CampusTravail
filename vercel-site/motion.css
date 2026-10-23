@@ -1,0 +1,71 @@
+/* Campus Travail — couche motion (Emil Kowalski : ease-out, stagger, micro-interactions) */
+:root{--ease:cubic-bezier(.2,.7,.3,1)}
+
+/* ---- reveal on scroll ---- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- header collant + état scrollé ---- */
+.header{position:sticky;top:0;z-index:60;background:#ffffffee;backdrop-filter:blur(10px);transition:box-shadow .3s var(--ease)}
+.header.scrolled{box-shadow:0 10px 30px #102d4b12}
+.demo-strip,.public-bar{position:relative;z-index:61}
+
+/* ---- héro : entrée orchestrée ---- */
+.hero-copy>*{opacity:0;translate:0 18px;animation:rise .7s var(--ease) forwards}
+.hero-copy>*:nth-child(1){animation-delay:.05s}
+.hero-copy>*:nth-child(2){animation-delay:.15s}
+.hero-copy>*:nth-child(3){animation-delay:.25s}
+.hero-copy>*:nth-child(4){animation-delay:.35s}
+.hero-copy>*:nth-child(5){animation-delay:.45s}
+@keyframes rise{to{opacity:1;translate:0 0}}
+
+/* ---- art du héro : apparition + mouvement continu ---- */
+.hero-art>*{opacity:0;animation:appear .8s var(--ease) forwards}
+.orbit-one{animation:appear .8s var(--ease) .15s forwards}
+.orbit-two{animation:appear .8s var(--ease) .3s forwards,spin 90s linear .3s infinite}
+.profile-float{animation:appear .8s var(--ease) .45s forwards,floaty 5.5s ease-in-out 1.3s infinite alternate}
+.offer-float{animation:appear .8s var(--ease) .6s forwards,floaty 6.5s ease-in-out -2.2s infinite alternate}
+.sparkle{animation:appear .8s var(--ease) .75s forwards,twinkle 4s ease-in-out .75s infinite}
+@keyframes appear{to{opacity:1}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes floaty{from{translate:0 -6px}to{translate:0 8px}}
+@keyframes twinkle{0%,100%{scale:.9;opacity:.55}50%{scale:1.1;opacity:1}}
+
+/* ---- micro-interactions boutons ---- */
+.button,.outline,.tab,.offer-actions button,.portal-panel button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
+.button:active,.outline:active,.tab:active,.offer-actions button:active,.portal-panel button:active{transform:scale(.96)}
+.button.primary:hover{box-shadow:0 12px 26px #1b4f8a33;transform:translateY(-1px)}
+.button.primary span{display:inline-block;transition:translate .2s var(--ease)}
+.button.primary:hover span{translate:4px 0}
+
+/* ---- liens de navigation ---- */
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;border-radius:2px;background:var(--teal);transition:right .25s var(--ease)}
+nav a:hover::after{right:0}
+
+/* ---- cartes : survol ---- */
+.offer-card{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.offer-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #23436514;border-color:#d3dfeb}
+.company-mark{transition:scale .25s var(--ease)}
+.offer-card:hover .company-mark{scale:1.07}
+.steps article{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.steps article:hover{transform:translateY(-4px);box-shadow:0 14px 30px #2343650f}
+.steps article:hover .step-icon{rotate:6deg;scale:1.08}
+.step-icon{transition:rotate .3s var(--ease),scale .3s var(--ease)}
+
+/* ---- panneau à onglets : entrée du contenu ---- */
+.panel-enter{animation:panelIn .45s var(--ease)}
+@keyframes panelIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+/* ---- modale ---- */
+dialog[open]{animation:modalIn .35s var(--ease)}
+@keyframes modalIn{from{opacity:0;scale:.94;translate:0 10px}to{opacity:1;scale:1;translate:0 0}}
+dialog::backdrop{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---- accessibilité ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.hero-copy>*{opacity:1!important;transform:none!important;translate:0 0!important}
+  html{scroll-behavior:auto}
+}

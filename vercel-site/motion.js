@@ -1,0 +1,100 @@
+/* Campus Travail — orchestration motion (reveal + stagger + compteurs) */
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sélecteurs à révéler (accueil + espaces) */
+  var SELECTORS = [
+    '.trust > div', '.section-heading', '.steps article', '.offer-card',
+    '.portal-copy > *', '.portal-panel', '.privacy', '.integration',
+    'footer', 'main section > article', 'main > section', 'main > div',
+    '.layout > *', 'main .panel', 'main .card'
+  ].join(',');
+
+  function stagger(els, base, step) {
+    els.forEach(function (el, i) {
+      el.style.setProperty('--motion-delay', (base + i * step) + 'ms');
+    });
+  }
+
+  /* délai de groupe : les enfants d'un même parent se suivent */
+  document.querySelectorAll('.steps,.offer-grid,.trust,.hero-copy,.portal-copy').forEach(function (group) {
+    stagger(Array.from(group.children), 0, 70);
+  });
+
+  var targets = Array.from(document.querySelectorAll(SELECTORS))
+    .filter(function (el) { return !el.classList.contains('reveal'); })
+    .filter(function (el, i, arr) { return arr.indexOf(el) === i; });
+  targets.forEach(function (el) { el.classList.add('reveal'); });
+
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* compteurs animés de la bande de chiffres */
+  document.querySelectorAll('.trust strong').forEach(function (el) {
+    var end = parseInt(el.textContent, 10);
+    if (isNaN(end) || reduced) return;
+    if (!('IntersectionObserver' in window)) return;
+    var seen = false;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !seen) {
+          seen = true; obs.disconnect();
+          var start = performance.now(), dur = 900;
+          (function tick(now) {
+            var p = Math.min((now - start) / dur, 1);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          })(start);
+        }
+      });
+    }, { threshold: 0.4 });
+    obs.observe(el);
+  });
+
+  /* en-tête : ombre au scroll */
+  var header = document.querySelector('.header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* nouveau contenu injecté (offres filtrées, onglets) : entrée en cascade */
+  function watch(container, childSel, step) {
+    if (!container) return;
+    var tag = function () {
+      var kids = Array.from(container.querySelectorAll(childSel));
+      kids.forEach(function (el) {
+        if (!el.classList.contains('reveal')) { el.classList.add('reveal'); }
+      });
+      stagger(kids, 0, step);
+      if (reduced) return;
+      requestAnimationFrame(function () {
+        kids.forEach(function (el) { el.classList.add('in'); });
+      });
+    };
+    new MutationObserver(tag).observe(container, { childList: true, subtree: false });
+  }
+  watch(document.getElementById('offerGrid'), '.offer-card', 60);
+  watch(document.getElementById('portalPanel'), '.application-row', 60);
+
+  /* onglets : petite entrée du panneau */
+  document.querySelectorAll('.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById('portalPanel');
+      if (!panel || reduced) return;
+      panel.classList.remove('panel-enter');
+      void panel.offsetWidth; /* relance l'animation */
+      panel.classList.add('panel-enter');
+    });
+  });
+})();
