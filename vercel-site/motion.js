@@ -7,7 +7,7 @@
   var SELECTORS = [
     '.trust > div', '.section-heading', '.steps article', '.offer-card',
     '.portal-copy > *', '.portal-panel', '.privacy', '.integration',
-    'footer', 'main section > article', 'main > section', 'main > div',
+    'footer', 'main section > article', '.prompt-card', 'main > section', 'main > div',
     '.layout > *', 'main .panel', 'main .card',
     '.stat-card', '.view-heading', '.chart-col',
     '.candidate-grid > *', '.offers-list > *'
