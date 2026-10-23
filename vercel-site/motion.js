@@ -8,7 +8,9 @@
     '.trust > div', '.section-heading', '.steps article', '.offer-card',
     '.portal-copy > *', '.portal-panel', '.privacy', '.integration',
     'footer', 'main section > article', 'main > section', 'main > div',
-    '.layout > *', 'main .panel', 'main .card'
+    '.layout > *', 'main .panel', 'main .card',
+    '.stat-card', '.view-heading', '.chart-col',
+    '.candidate-grid > *', '.offers-list > *'
   ].join(',');
 
   function stagger(els, base, step) {
@@ -18,7 +20,7 @@
   }
 
   /* délai de groupe : les enfants d'un même parent se suivent */
-  document.querySelectorAll('.steps,.offer-grid,.trust,.hero-copy,.portal-copy').forEach(function (group) {
+  document.querySelectorAll('.steps,.offer-grid,.trust,.hero-copy,.portal-copy,.stats,.dashboard-grid,.candidate-grid,.offers-list,.chart').forEach(function (group) {
     stagger(Array.from(group.children), 0, 70);
   });
 
@@ -38,8 +40,8 @@
     targets.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* compteurs animés de la bande de chiffres */
-  document.querySelectorAll('.trust strong').forEach(function (el) {
+  /* compteurs animés (accueil + KPI des espaces) */
+  document.querySelectorAll('.trust strong,.stat-value').forEach(function (el) {
     var end = parseInt(el.textContent, 10);
     if (isNaN(end) || reduced) return;
     if (!('IntersectionObserver' in window)) return;
@@ -108,6 +110,9 @@
   }
   watch(document.getElementById('offerGrid'), '.offer-card', 60);
   watch(document.getElementById('portalPanel'), '.application-row', 60);
+  watch(document.querySelector('.candidate-grid'), '.candidate-card', 55);
+  watch(document.querySelector('.offers-list'), '.offer-card', 55);
+  watch(document.querySelector('.pipeline'), '.application-card', 55);
 
   /* onglets : petite entrée du panneau */
   document.querySelectorAll('.tab').forEach(function (btn) {
