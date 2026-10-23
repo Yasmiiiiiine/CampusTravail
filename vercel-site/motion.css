@@ -1,65 +1,115 @@
-/* Campus Travail — couche motion (Emil Kowalski : ease-out, stagger, micro-interactions) */
-:root{--ease:cubic-bezier(.2,.7,.3,1)}
+/* Campus Travail — DESIGN + MOTION (couche visible : gradients animés, verre, parallaxe) */
+:root{--ease:cubic-bezier(.2,.7,.3,1);--grad:linear-gradient(120deg,#1b4f8a,#16a895 60%,#1b4f8a)}
+
+/* ================= DESIGN : identité renforcée ================= */
+
+/* bandeau démo : dégradé en mouvement */
+.demo-strip,.public-bar{background:linear-gradient(90deg,#e2f7f2,#d9f2ff,#e7f3ff,#e2f7f2);background-size:220% 100%;animation:stripShift 9s linear infinite}
+@keyframes stripShift{to{background-position:-220% 0}}
+
+/* logo : pastille en dégradé + rotation au survol */
+.logo-mark,.brand .mark{background:var(--grad)!important;transition:rotate .45s var(--ease),scale .45s var(--ease)}
+.logo:hover .logo-mark{rotate:-8deg;scale:1.08}
+.brand:hover .mark{rotate:-8deg;scale:1.08}
+
+/* titre héro : texte en dégradé */
+.hero h1 span{background:linear-gradient(120deg,#1b4f8a,#16a895);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* bouton principal : dégradé + reflet balayé */
+.button.primary{background:var(--grad);background-size:180% 100%;transition:background-position .5s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.button.primary:hover{background-position:100% 0;box-shadow:0 14px 30px #16a89544}
+.button.primary{position:relative;overflow:hidden}
+.button.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff55 50%,transparent 60%);translate:-120% 0;transition:translate .7s var(--ease)}
+.button.primary:hover::after{translate:120% 0}
+
+/* héro : halo dégradé animé derrière l'illustration */
+.hero-art::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#16a89533,transparent 60%),radial-gradient(circle at 65% 65%,#1b4f8a2e,transparent 60%);filter:blur(6px);animation:halo 11s ease-in-out infinite alternate;z-index:0}
+@keyframes halo{from{transform:translate(-24px,-18px) scale(.94)}to{transform:translate(26px,20px) scale(1.08)}}
+.hero-art>*{z-index:1}
+
+/* cartes héro : effet verre */
+.hero-card{background:#ffffffd9;backdrop-filter:blur(14px);border:1px solid #ffffffcc}
+.verified{background:linear-gradient(120deg,#fff5d9,#ffe9b8)}
+.avatar.big{background:linear-gradient(145deg,#24b5a6,#1c5a90)}
+.offer-icon{background:linear-gradient(135deg,#e5f6f4,#d3efec)}
+
+/* cartes offres : barre d'accent qui se déploie au survol */
+.offer-card{position:relative;overflow:hidden}
+.offer-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.offer-card:hover::before{transform:scaleX(1)}
+.company-mark{background:linear-gradient(135deg,#edf4fa,#e2f0f8)}
+
+/* étapes : icônes en dégradé */
+.step-icon{background:linear-gradient(135deg,#e8f6f4,#d8efec);box-shadow:0 8px 18px #16a89522}
+
+/* chiffres de confiance : dégradé */
+.trust strong{background:linear-gradient(120deg,#1b4f8a,#16a895);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* pastilles techniques */
+.chips span{transition:background .25s var(--ease),color .25s var(--ease),translate .25s var(--ease)}
+.profile-float:hover .chips span{background:#e2f4f1;color:#0f7a6a;translate:0 -2px}
+
+/* barre de progression de scroll */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100;border-radius:0 3px 3px 0;transition:width .08s linear}
+
+/* ================= MOTION ================= */
 
 /* ---- reveal on scroll ---- */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
 .reveal.in{opacity:1;transform:none}
 
-/* ---- header collant + état scrollé ---- */
-.header{position:sticky;top:0;z-index:60;background:#ffffffee;backdrop-filter:blur(10px);transition:box-shadow .3s var(--ease)}
+/* ---- header collant ---- */
+.header{position:sticky;top:0;z-index:60;background:#ffffffee;backdrop-filter:blur(12px);transition:box-shadow .3s var(--ease)}
 .header.scrolled{box-shadow:0 10px 30px #102d4b12}
-.demo-strip,.public-bar{position:relative;z-index:61}
 
 /* ---- héro : entrée orchestrée ---- */
-.hero-copy>*{opacity:0;translate:0 18px;animation:rise .7s var(--ease) forwards}
+.hero-copy>*{opacity:0;translate:0 22px;animation:rise .8s var(--ease) forwards}
 .hero-copy>*:nth-child(1){animation-delay:.05s}
-.hero-copy>*:nth-child(2){animation-delay:.15s}
-.hero-copy>*:nth-child(3){animation-delay:.25s}
-.hero-copy>*:nth-child(4){animation-delay:.35s}
-.hero-copy>*:nth-child(5){animation-delay:.45s}
+.hero-copy>*:nth-child(2){animation-delay:.16s}
+.hero-copy>*:nth-child(3){animation-delay:.27s}
+.hero-copy>*:nth-child(4){animation-delay:.38s}
+.hero-copy>*:nth-child(5){animation-delay:.49s}
 @keyframes rise{to{opacity:1;translate:0 0}}
 
-/* ---- art du héro : apparition + mouvement continu ---- */
-.hero-art>*{opacity:0;animation:appear .8s var(--ease) forwards}
-.orbit-one{animation:appear .8s var(--ease) .15s forwards}
-.orbit-two{animation:appear .8s var(--ease) .3s forwards,spin 90s linear .3s infinite}
-.profile-float{animation:appear .8s var(--ease) .45s forwards,floaty 5.5s ease-in-out 1.3s infinite alternate}
-.offer-float{animation:appear .8s var(--ease) .6s forwards,floaty 6.5s ease-in-out -2.2s infinite alternate}
-.sparkle{animation:appear .8s var(--ease) .75s forwards,twinkle 4s ease-in-out .75s infinite}
+/* ---- art du héro : apparition + mouvements continus ---- */
+.hero-art>*{opacity:0;animation:appear .9s var(--ease) forwards}
+.orbit-one{animation:appear .9s var(--ease) .15s forwards}
+.orbit-two{animation:appear .9s var(--ease) .3s forwards,spin 80s linear .3s infinite}
+.profile-float{animation:appear .9s var(--ease) .45s forwards,floaty 5.5s ease-in-out 1.3s infinite alternate}
+.offer-float{animation:appear .9s var(--ease) .6s forwards,floaty 6.5s ease-in-out -2.2s infinite alternate}
+.sparkle{animation:appear .9s var(--ease) .75s forwards,twinkle 4s ease-in-out .75s infinite}
 @keyframes appear{to{opacity:1}}
 @keyframes spin{to{rotate:360deg}}
 @keyframes floaty{from{translate:0 -6px}to{translate:0 8px}}
-@keyframes twinkle{0%,100%{scale:.9;opacity:.55}50%{scale:1.1;opacity:1}}
+@keyframes twinkle{0%,100%{scale:.9;opacity:.55}50%{scale:1.12;opacity:1}}
 
-/* ---- micro-interactions boutons ---- */
+/* ---- micro-interactions ---- */
 .button,.outline,.tab,.offer-actions button,.portal-panel button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
 .button:active,.outline:active,.tab:active,.offer-actions button:active,.portal-panel button:active{transform:scale(.96)}
-.button.primary:hover{box-shadow:0 12px 26px #1b4f8a33;transform:translateY(-1px)}
+.button.primary:hover{transform:translateY(-2px)}
 .button.primary span{display:inline-block;transition:translate .2s var(--ease)}
 .button.primary:hover span{translate:4px 0}
 
-/* ---- liens de navigation ---- */
 nav a{position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;border-radius:2px;background:var(--teal);transition:right .25s var(--ease)}
 nav a:hover::after{right:0}
 
-/* ---- cartes : survol ---- */
-.offer-card{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
-.offer-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #23436514;border-color:#d3dfeb}
-.company-mark{transition:scale .25s var(--ease)}
-.offer-card:hover .company-mark{scale:1.07}
-.steps article{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.steps article:hover{transform:translateY(-4px);box-shadow:0 14px 30px #2343650f}
-.steps article:hover .step-icon{rotate:6deg;scale:1.08}
-.step-icon{transition:rotate .3s var(--ease),scale .3s var(--ease)}
+.offer-card{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.offer-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px #2343651a;border-color:#d3dfeb}
+.company-mark{transition:scale .3s var(--ease)}
+.offer-card:hover .company-mark{scale:1.1;rotate:-4deg}
+.steps article{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.steps article:hover{transform:translateY(-6px);box-shadow:0 18px 38px #23436514}
+.steps article:hover .step-icon{rotate:8deg;scale:1.1}
+.step-icon{transition:rotate .35s var(--ease),scale .35s var(--ease)}
 
-/* ---- panneau à onglets : entrée du contenu ---- */
-.panel-enter{animation:panelIn .45s var(--ease)}
-@keyframes panelIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+/* ---- panneau à onglets ---- */
+.panel-enter{animation:panelIn .5s var(--ease)}
+@keyframes panelIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 
 /* ---- modale ---- */
-dialog[open]{animation:modalIn .35s var(--ease)}
-@keyframes modalIn{from{opacity:0;scale:.94;translate:0 10px}to{opacity:1;scale:1;translate:0 0}}
+dialog[open]{animation:modalIn .4s var(--ease)}
+@keyframes modalIn{from{opacity:0;scale:.94;translate:0 12px}to{opacity:1;scale:1;translate:0 0}}
 dialog::backdrop{animation:fadeIn .3s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 

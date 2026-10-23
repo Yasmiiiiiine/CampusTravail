@@ -60,6 +60,28 @@
     obs.observe(el);
   });
 
+  /* barre de progression de scroll */
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.appendChild(bar);
+  var prog = function () {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', prog, { passive: true });
+  prog();
+
+  /* parallaxe légère de l'art du héro au mouvement de la souris */
+  var art = document.querySelector('.hero-art');
+  if (art && !reduced) {
+    window.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 14;
+      var y = (e.clientY / window.innerHeight - 0.5) * 12;
+      art.style.translate = x + 'px ' + y + 'px';
+    }, { passive: true });
+  }
+
   /* en-tête : ombre au scroll */
   var header = document.querySelector('.header');
   if (header) {
