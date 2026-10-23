@@ -1,0 +1,9 @@
+target/
+*.log
+.env
+.idea/
+.vercel/
+nbproject/private/
+*.iml
+uploads/
+campus-travail-cv-private/

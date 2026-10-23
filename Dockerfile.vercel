@@ -1,0 +1,18 @@
+# Image officielle Vercel pour conteneuriser l'application Spring Boot.
+FROM maven:3.9.9-eclipse-temurin-17 AS build
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+# Sur Vercel, la page publique est le prototype interactif avec données locales.
+COPY vercel-site/index.html src/main/resources/static/index.html
+COPY vercel-site/style.css src/main/resources/static/style.css
+COPY vercel-site/app.js src/main/resources/static/app.js
+RUN mvn -B -DskipTests clean package
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+ENV PORT=80
+ENV CV_STORAGE_DIR=/var/campus-travail-cv-private
+COPY --from=build /build/target/campus-travail-0.1.0-SNAPSHOT.jar /app/campus-travail.jar
+EXPOSE 80
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/campus-travail.jar"]

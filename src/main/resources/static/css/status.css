@@ -1,0 +1,2 @@
+/* Couleurs distinctes pour la frise de recrutement. */
+.status-draft{background:#eef1f4;color:#5e6a76}.status-applied{background:#eef1f4;color:#596675}.status-under-review{background:#e7f0fb;color:#235d95}.status-admitted{background:#e9e6fb;color:#6251a0}.status-interview-scheduled{background:#fff0dc;color:#a46313}.status-interview-done{background:#e3f4ea;color:#267148}.status-employed{background:#d8efe0;color:#155b36}.status-waitlist{background:#f1eafb;color:#754a9a}.status-rejected{background:#fce7e7;color:#a64545}.status-withdrawn{background:#f0f0f0;color:#737373}

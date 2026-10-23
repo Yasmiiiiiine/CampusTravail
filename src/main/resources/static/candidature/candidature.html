@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F2A47">
+  <title>Mon dossier de candidature · Campus Travail</title>
+  <link rel="stylesheet" href="/css/candidature.css">
+</head>
+<body>
+  <div class="demo-banner">DÉMONSTRATION · Données fictives · Intégration PROGRES : non fonctionnelle</div>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Navigation du dossier">
+      <a class="brand" href="/etudiant.html"><span class="brand-mark">CT</span><span>Campus <b>Travail</b></span></a>
+      <div class="side-heading">MON ESPACE</div>
+      <a class="back-link" href="/etudiant.html">← Tableau de bord</a>
+      <div class="side-heading dossier-title">MON DOSSIER</div>
+      <div class="progress-card"><div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div><div><strong>Votre progression</strong><small id="progressCaption">Étape 1 sur 7</small></div></div>
+      <nav class="step-list" id="stepList" aria-label="Étapes de candidature"></nav>
+      <div class="sidebar-note"><span>ⓘ</span><p>Vos informations académiques officielles sont fournies par votre université.</p></div>
+      <div class="sidebar-foot">CAMPUS TRAVAIL <span>Prototype pédagogique</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="breadcrumb">Espace diplômé <span>›</span> Mon dossier</span><h1>Mon dossier de candidature</h1></div><div class="top-actions"><span class="save-state" id="saveState"><i></i> Brouillon local</span><a class="avatar" href="/dossier-etudiant.html" aria-label="Mon profil">CT</a></div></header>
+      <div class="mobile-progress"><div><span id="mobileStepName">Identité</span><b id="mobileProgress">1 / 7</b></div><div class="progress-track"><i id="mobileProgressBar"></i></div></div>
+      <div class="content-wrap">
+        <div class="notice"><span>i</span><p><b>Prototype de démonstration.</b> Les étapes reliées au serveur sont indiquées. Les autres brouillons sont conservés dans ce navigateur.</p></div>
+        <div class="step-heading"><div><div class="eyebrow" id="stepEyebrow">ÉTAPE 1 · VOTRE PROFIL</div><h2 id="stepTitle">Commençons par vous connaître</h2><p id="stepDescription">Vérifiez vos coordonnées et indiquez comment vous joindre.</p></div><span class="step-count" id="stepCount">01 / 07</span></div>
+        <div id="stepContent" class="step-content" aria-live="polite"></div>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <footer class="wizard-footer"><button class="button button-light" id="previousButton" type="button">← Précédent</button><span class="footer-hint">Vos changements sont enregistrés automatiquement sur cet appareil.</span><button class="button button-primary" id="nextButton" type="button">Enregistrer et continuer <span>→</span></button></footer>
+        <footer class="page-foot"><span>© Campus Travail · Prototype de démonstration</span><a href="/candidatures-etudiant.html">Suivre mes candidatures ↗</a></footer>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/candidature/documents.js"></script>
+  <script src="/js/candidature/offres.js"></script>
+  <script src="/js/candidature/wizard.js"></script>
+</body>
+</html>
