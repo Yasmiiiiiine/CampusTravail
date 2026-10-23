@@ -1,0 +1,29 @@
+# Blueprint Render — Campus Travail
+# Déploiement automatique : serveur Spring Boot + base PostgreSQL
+# Sur Render : New → Blueprint → choisir le dépôt GitHub Yasmiiiiiine/CampusTravail → Apply.
+
+databases:
+  - name: campus-travail-db
+    databaseName: campustravail
+    user: campus
+    plan: free
+
+services:
+  - type: web
+    name: campus-travail-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.vercel
+    plan: free
+    envVars:
+      - key: DB_URL
+        fromDatabase:
+          name: campus-travail-db
+          property: jdbcConnectionString
+      - key: DB_USER
+        fromDatabase:
+          name: campus-travail-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: campus-travail-db
+          property: password
