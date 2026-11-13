@@ -1,5 +1,5 @@
 /**
- * Campus Travail — fond « tubes 3D » du héro (WebGL).
+ * Campus Travail — fonds « tubes 3D » (WebGL) : héro de l'accueil et bandeaux des espaces.
  *
  * Adaptation TypeScript du composant TubesBackground :
  *  - aucune dépendance React : le site public est en HTML statique ;
@@ -51,28 +51,24 @@ function hslToHex(h: number, s: number, l: number): string {
   return `#${hex(f(0))}${hex(f(8))}${hex(f(4))}`.toUpperCase();
 }
 
-async function initTubesHero(): Promise<void> {
-  const stage = document.querySelector<HTMLElement>("[data-tubes]");
-  const canvas = stage?.querySelector<HTMLCanvasElement>("canvas.tubes-canvas");
-  if (!stage || !canvas) return;
+async function mountStage(stage: HTMLElement, factory: TubesFactory): Promise<void> {
+  const canvas = stage.querySelector<HTMLCanvasElement>("canvas.tubes-canvas");
+  if (!canvas) return;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let app: TubesCursorInstance | null = null;
+  let app: TubesCursorInstance;
   try {
-    const mod = (await import(/* webpackIgnore: true */ CDN_URL)) as { default: TubesFactory };
-    app = mod.default(canvas, {
+    app = factory(canvas, {
       tubes: {
         colors: TUBE_COLORS,
         lights: { intensity: LIGHT_INTENSITY, colors: LIGHT_COLORS },
       },
     });
-    stage.classList.add("tubes-ready");
   } catch (error) {
-    // Hors ligne, bloqué ou sans WebGL : le fond dégradé reste en place.
+    // Sans WebGL : le fond dégradé reste en place.
     console.warn("Fond 3D indisponible, repli sur le dégradé.", error);
     return;
   }
+  stage.classList.add("tubes-ready");
 
   const counter = stage.querySelector<HTMLElement>("[data-tubes-count]");
   let cycles = 0;
@@ -80,18 +76,35 @@ async function initTubesHero(): Promise<void> {
   stage.addEventListener("click", (event: MouseEvent) => {
     const target = event.target as HTMLElement | null;
     if (target?.closest("a, button, input, textarea, select, [role='button']")) return;
-    if (!app) return;
     app.tubes.setColors(randomBrandColors(3));
     app.tubes.setLightsColors(randomBrandColors(4));
     cycles += 1;
     if (counter) counter.textContent = String(cycles).padStart(2, "0");
   });
 
-  window.addEventListener("pagehide", () => app?.destroy?.(), { once: true });
+  window.addEventListener("pagehide", () => app.destroy?.(), { once: true });
+}
+
+/** Une scène « tubes » par élément [data-tubes] : héro de l'accueil, bandeaux des espaces. */
+async function initTubes(): Promise<void> {
+  const stages = Array.from(document.querySelectorAll<HTMLElement>("[data-tubes]"));
+  if (stages.length === 0) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let factory: TubesFactory;
+  try {
+    const mod = (await import(/* webpackIgnore: true */ CDN_URL)) as { default: TubesFactory };
+    factory = mod.default;
+  } catch (error) {
+    // Hors ligne ou bloqué : les dégradés restent en place.
+    console.warn("Bibliothèque 3D indisponible, repli sur le dégradé.", error);
+    return;
+  }
+  await Promise.all(stages.map((stage) => mountStage(stage, factory)));
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => void initTubesHero());
+  document.addEventListener("DOMContentLoaded", () => void initTubes());
 } else {
-  void initTubesHero();
+  void initTubes();
 }
