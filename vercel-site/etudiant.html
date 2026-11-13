@@ -6,13 +6,21 @@
   <meta name="description" content="Espace étudiant de démonstration Campus Travail, accessible sans compte.">
   <meta name="theme-color" content="#0F2A47">
   <title>Espace étudiant — Campus Travail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="student.css">
   <link rel="stylesheet" href="spaces.css">
 <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <div class="public-bar">DÉMONSTRATION PUBLIQUE · Comptes et candidatures entièrement fictifs</div>
-  <header class="header"><a class="brand" href="index.html"><span class="mark">CT</span>Campus <b>Travail</b></a><nav><a href="index.html">Accueil</a><a href="#dossier">Mon dossier</a><a href="entreprise.html">Espace entreprise</a><a href="universite.html">Espace université</a></nav><span class="demo-profile"><i>AB</i> Amine B. <small>Profil fictif</small></span></header>
+  <header class="header"><a class="brand has-img" href="index.html" aria-label="Campus Travail — accueil"><picture><source media="(max-width:560px)" srcset="assets/logo/logo-icone-petit.svg"><img class="logo-img" src="assets/logo/logo-navbar.svg" alt="Campus Travail" width="217" height="40"></picture></a><nav><a href="index.html">Accueil</a><a href="#dossier">Mon dossier</a><a href="entreprise.html">Espace entreprise</a><a href="universite.html">Espace université</a></nav><span class="demo-profile"><i>AB</i> Amine B. <small>Profil fictif</small></span></header>
   <main id="dossier" class="layout">
     <aside class="rail"><div class="rail-title">MON DOSSIER DE CANDIDATURE</div><div class="progress-box"><div class="ring" id="ring"><b id="percent">0%</b></div><div><strong>Votre progression</strong><small id="stepMeta">Étape 1 sur 7</small></div></div><nav id="steps" class="steps" aria-label="Étapes du dossier"></nav><div class="space-switch" aria-label="Passer à un autre espace"><span>AUTRES ESPACES DE DÉMO</span><a href="entreprise.html">Entreprise</a><a href="universite.html">Université</a></div><div class="rail-note">🔒 Les informations académiques restent en lecture seule.</div></aside>
     <section class="main"><div class="crumb">Espace diplômé <span>›</span> Mon dossier</div><div class="heading"><div><span class="eyebrow" id="eyebrow">ÉTAPE 1 · VOTRE PROFIL</span><h1 id="title">Commençons par vous connaître</h1><p id="description">Vérifiez vos coordonnées et indiquez comment vous joindre.</p></div><span id="count" class="count">01 / 07</span></div><div class="alert"><b>Mode public de démonstration.</b> Les actions sont enregistrées uniquement dans le navigateur de cet appareil. Aucune candidature réelle n’est envoyée.</div><div id="content" class="content"></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p><footer class="controls"><button id="prev" class="btn light" type="button">← Précédent</button><span>Enregistré dans ce navigateur</span><button id="next" class="btn primary" type="button">Enregistrer et continuer →</button></footer><div class="foot"><a href="index.html">← Retour au site public</a><span>Intégration PROGRES : non fonctionnelle (prévue ultérieurement).</span></div></section>

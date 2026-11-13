@@ -1,0 +1,59 @@
+/* =====================================================================
+   Campus Travail — typographie « ATS moderne » (application connectée)
+   Même identité que le site public : Inter + Plus Jakarta Sans + JetBrains Mono.
+   À charger APRÈS app.css / candidature.css / status.css.
+   ===================================================================== */
+
+:root {
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-feature-settings: "cv11", "ss01", "calt";
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.003em;
+}
+
+button, input, select, textarea { font-family: inherit; letter-spacing: inherit; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+h1 { letter-spacing: -0.03em; }
+
+/* Libellés ATS : petits, espacés, semi-gras */
+.demo, .demo-banner, .side-heading, .sidebar-foot, .counter {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.sidebar-foot span { letter-spacing: 0; font-weight: 400; }
+
+/* Pastilles et statuts */
+.pill, .badge, [class^="status-"], [class*=" status-"] { font-weight: 600; letter-spacing: 0.005em; }
+
+/* Compteurs et numéros d'étape */
+.counter, .step-no { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }
+
+/* Logo */
+.brand.has-img {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  padding-top: 0;
+  text-decoration: none;
+}
+.logo-img { display: block; height: 36px; width: auto; max-width: 100%; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.brand.has-img:hover .logo-img { transform: translateY(-1px); }
+.top .brand.has-img { padding: 0; }
+.sidebar .brand.has-img .logo-img { height: 34px; }
+.login-logo { display: block; width: 210px; max-width: 70%; height: auto; margin: 0 auto 10px; }
+.login .brand.has-img { display: block; text-align: center; }

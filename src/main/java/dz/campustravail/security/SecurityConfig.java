@@ -24,7 +24,7 @@ public class SecurityConfig {
                 else res.sendRedirect("/login.html");
             }))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/", "/login.html", "/*.html", "/css/**", "/js/**", "/style.css", "/app.js", "/api/auth/csrf", "/api/auth/login", "/api/offers/**", "/error").permitAll()
+                .requestMatchers("/", "/login.html", "/*.html", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/site.webmanifest", "/style.css", "/app.js", "/api/auth/csrf", "/api/auth/login", "/api/offers/**", "/error").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/university/**").hasRole("UNIVERSITY")
                 .requestMatchers("/api/company/**").hasRole("COMPANY")

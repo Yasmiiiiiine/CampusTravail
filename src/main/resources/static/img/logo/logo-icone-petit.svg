@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 96 688 688" width="688" height="688" role="img" aria-label="Campus Travail">
+<title>Campus Travail</title>
+<circle cx="512" cy="440" r="322" fill="none" stroke="#0F2A47" stroke-width="22"/>
+<g transform="translate(512 634) scale(1.05) translate(-512 -640)">
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#0F2A47" stroke-width="14.72"><path d="M432 252 C432 430 400 540 298 598 L340 620 C420 572 470 420 470 262 Z"/><path transform="translate(1024,0) scale(-1,1)" d="M432 252 C432 430 400 540 298 598 L340 620 C420 572 470 420 470 262 Z"/></g>
+<g stroke="#0F2A47" stroke-width="11.96"><path d="M456 232 L476 268"/><path d="M568 232 L548 268"/></g>
+<path d="M512 212 L512 256" stroke="#0F2A47" stroke-width="13.8"/>
+<path d="M480 288 A32 32 0 0 1 544 288 Z" stroke="#0F2A47" stroke-width="13.8"/>
+<path d="M490 296 L534 296 L588 628 L436 628 Z" stroke="#0F2A47" stroke-width="14.72"/>
+<path d="M490 520 L512 462 L534 520" stroke="#0F2A47" stroke-width="11.96"/>
+<g stroke="#0F2A47" stroke-width="13.8"><path d="M286 640 L738 640"/><path d="M296 628 L728 628"/><path d="M326 628 L326 606 L372 606 L372 628"/><path d="M652 628 L652 606 L698 606 L698 628"/><path d="M480 628 L480 610 L544 610 L544 628"/></g>
+</g>
+</g>
+</svg>
