@@ -77,11 +77,9 @@
 .orbit-two{animation:appear .9s var(--ease) .3s forwards,spin 80s linear .3s infinite}
 .profile-float{animation:appear .9s var(--ease) .45s forwards,floaty 5.5s ease-in-out 1.3s infinite alternate}
 .offer-float{animation:appear .9s var(--ease) .6s forwards,floaty 6.5s ease-in-out -2.2s infinite alternate}
-.sparkle{animation:appear .9s var(--ease) .75s forwards,twinkle 4s ease-in-out .75s infinite}
 @keyframes appear{to{opacity:1}}
 @keyframes spin{to{rotate:360deg}}
 @keyframes floaty{from{translate:0 -6px}to{translate:0 8px}}
-@keyframes twinkle{0%,100%{scale:.9;opacity:.55}50%{scale:1.12;opacity:1}}
 
 /* ---- micro-interactions ---- */
 .button,.outline,.tab,.offer-actions button,.portal-panel button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}

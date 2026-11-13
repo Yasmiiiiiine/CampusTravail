@@ -24,13 +24,13 @@
     <aside class="sidebar">
       <a class="brand has-img" href="index.html" aria-label="Campus Travail — accueil"><img class="logo-img" src="assets/logo/logo-navbar-sombre.svg" alt="Campus Travail" width="195" height="36"></a>
       <div class="side-caption">ESPACE UNIVERSITÉ</div>
-      <nav aria-label="Navigation université">
+      <nav data-campus-navigation aria-label="Navigation université">
         <button class="nav-item active" data-view="overview"><i>OV</i>Vue d’ensemble</button>
         <button class="nav-item" data-view="students"><i>ET</i>Étudiants diplômés</button>
         <button class="nav-item" data-view="verification"><i>VE</i>Vérification académique</button>
         <button class="nav-item" data-view="settings"><i>PA</i>Établissement</button>
       </nav>
-      <div class="role-switch" aria-label="Passer à un autre espace"><span>PASSER À UN AUTRE ESPACE</span><a href="etudiant.html">Étudiant</a><a href="entreprise.html">Entreprise</a><a class="active" href="universite.html">Université</a></div>
+      <nav class="role-switch" data-campus-navigation aria-label="Passer à un autre espace"><span>PASSER À UN AUTRE ESPACE</span><a href="etudiant.html">Étudiant</a><a href="entreprise.html">Entreprise</a><a class="active" href="universite.html">Université</a></nav>
       <div class="help-box"><b>Responsabilité universitaire</b><p>L’université est seule responsable des informations académiques officielles.</p><a href="index.html#fonctionnement">Voir le fonctionnement →</a></div>
       <div class="side-foot">CAMPUS TRAVAIL <small>Prototype pédagogique · Algérie</small></div>
     </aside>
@@ -45,6 +45,7 @@
     </main>
   </div>
   <script src="university.js"></script>
+  <script src="spaces-navigation.js" defer></script>
 <script src="tubes-hero.js" defer></script>
   <script src="motion.js" defer></script>
 </body>

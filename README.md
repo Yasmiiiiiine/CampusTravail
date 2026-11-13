@@ -71,7 +71,7 @@ Navigateur (HTML/CSS/JS) → Contrôleurs REST → Services (règles métier)
 
 ## Technologies et démarrage sous Linux
 
-Technologies imposées respectées : Java 17, Spring Boot 3.5.16, Maven, PostgreSQL, NetBeans et HTML/CSS/JavaScript sans framework. Aucun Node.js ni npm n'est utilisé.
+Technologies imposées respectées : Java 17, Spring Boot 3.5.16, Maven, PostgreSQL, NetBeans et HTML/CSS/JavaScript sans framework. Les sources TypeScript des effets et de la navigation sont compilées en JavaScript statique (`tsc -p vercel-site-src/tsconfig.json`) ; aucun runtime Node.js n'est nécessaire en production.
 
 1. Installer un JDK 17 et Maven, puis vérifier `java -version` et `mvn -version`.
 2. Installer PostgreSQL avec le gestionnaire de paquets de votre distribution. Sur Ubuntu, consulter le guide officiel [PostgreSQL pour Ubuntu](https://www.postgresql.org/download/linux/ubuntu/).

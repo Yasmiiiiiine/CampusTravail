@@ -1,4 +1,4 @@
-/* Assistant de candidature public : démonstration fictive, stockée dans le navigateur. */
+/* Parcours de candidature étudiant : démonstration fictive, stockée dans le navigateur. */
 const names=['Identité','Parcours académique','Formations','Expériences & compétences','Documents','Offres choisies','Récapitulatif'];
 const heads=['Commençons par vous connaître','Votre parcours académique','Vos formations complémentaires','Vos expériences et compétences','Préparez vos documents','Choisissez vos offres','Relisez votre dossier'];
 const desc=['Vérifiez vos coordonnées et indiquez comment vous joindre.','Informations de démonstration, en lecture seule.','Ajoutez les formations qui complètent votre diplôme.','Présentez vos compétences, vos langues et vos expériences.','Ajoutez votre CV fictif à la démonstration.','Choisissez des offres de démonstration.','Vérifiez votre parcours avant de simuler l’envoi.'];

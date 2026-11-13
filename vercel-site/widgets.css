@@ -1,4 +1,4 @@
-/* Campus Travail — widgets : onglets extensibles, assistant IA, connexion */
+/* Campus Travail — widgets : onglets extensibles et connexion */
 :root{--xt-ease:cubic-bezier(.2,.7,.3,1)}
 
 /* ---------- Onglets extensibles (navigation) ---------- */
@@ -18,49 +18,6 @@
 .hero{position:relative}
 .hero [data-shader]{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5;-webkit-mask-image:radial-gradient(120% 90% at 50% 35%,#000 35%,transparent 78%);mask-image:radial-gradient(120% 90% at 50% 35%,#000 35%,transparent 78%)}
 .hero>.hero-copy,.hero>.hero-art{position:relative;z-index:1}
-
-/* ---------- Assistant IA ---------- */
-.assistant{max-width:840px;margin:20px auto 90px;padding:0 30px;display:flex;flex-direction:column;gap:38px}
-.assistant .prompt-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px #102d4b14;padding:14px;transition:border-color .3s var(--xt-ease),box-shadow .3s var(--xt-ease)}
-.assistant .prompt-card:focus-within{border-color:#bcd3e6;box-shadow:0 28px 70px #1b4f8a1e}
-.prompt-card textarea{width:100%;border:0;outline:0;resize:none;min-height:78px;padding:8px 10px;font:14px/1.7 var(--font-ui);color:var(--ink);background:transparent}
-.prompt-card textarea::placeholder{color:#9aa6b2}
-.ai-chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 10px 4px}
-.ai-chip{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--navy);background:#eef4f9;border:1px solid var(--line);border-radius:99px;padding:6px 10px;animation:chipIn .35s var(--xt-ease)}
-.ai-chip button{border:0;background:none;color:#9aa6b2;cursor:pointer;font-size:14px;line-height:1;padding:0}
-.ai-chip button:hover{color:#d64545}
-@keyframes chipIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-.ai-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eef1f4;margin-top:8px;padding:11px 4px 2px;flex-wrap:wrap}
-.ai-modes{display:flex;gap:6px;flex-wrap:wrap}
-.ai-mode{display:inline-flex;align-items:center;gap:6px;font:700 11.5px var(--font-ui);color:var(--muted);background:#f5f7f9;border:1px solid transparent;border-radius:10px;padding:8px 11px;cursor:pointer;transition:all .25s var(--xt-ease)}
-.ai-mode svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ai-mode:hover{color:var(--navy);background:#edf2f6}
-.ai-mode.active{color:var(--blue);background:#eaf1f8;border-color:#cfe0ee}
-.ai-mode.active[data-mode="think"]{color:#7c5cd6;background:#f2eefc;border-color:#e0d6f6}
-.ai-mode.active[data-mode="canvas"]{color:#16816f;background:#e8f6f3;border-color:#cdeae4}
-.ai-actions{display:flex;align-items:center;gap:6px}
-.ai-icon-btn{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:all .25s var(--xt-ease)}
-.ai-icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ai-icon-btn:hover{background:#edf2f6;color:var(--navy)}
-.ai-icon-btn.recording{background:#fdecec;color:#d64545;animation:pulseRec 1.1s ease-in-out infinite}
-@keyframes pulseRec{0%,100%{box-shadow:0 0 0 0 #d6454533}50%{box-shadow:0 0 0 7px #d6454500}}
-.ai-send{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:11px;background:var(--navy);color:white;cursor:pointer;transition:all .25s var(--xt-ease)}
-.ai-send svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--xt-ease)}
-.ai-send:hover:not(:disabled){background:var(--blue)}
-.ai-send:hover:not(:disabled) svg{transform:translateX(2px) translateY(-2px)}
-.ai-send:disabled{opacity:.35;cursor:default}
-.ai-thread{display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);margin-top:12px;padding:16px 6px 6px}
-.ai-msg{max-width:88%;padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.7;animation:chipIn .4s var(--xt-ease)}
-.ai-msg.user{align-self:flex-end;background:var(--navy);color:white;border-bottom-right-radius:4px}
-.ai-msg.bot{align-self:flex-start;background:#f5f8fb;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
-.ai-msg.bot b{color:var(--navy)}
-.ai-msg .modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.ai-msg .modes span{font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;background:white;border:1px solid var(--line);color:var(--muted)}
-.ai-typing{display:inline-flex;gap:4px;padding:4px 2px}
-.ai-typing i{width:6px;height:6px;border-radius:50%;background:#8ba3b8;animation:dotB 1.2s ease-in-out infinite}
-.ai-typing i:nth-child(2){animation-delay:.15s}
-.ai-typing i:nth-child(3){animation-delay:.3s}
-@keyframes dotB{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 
 /* ---------- Page connexion ---------- */
 .auth-body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
@@ -110,5 +67,4 @@
   .xtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:70vw}
   .xtabs::-webkit-scrollbar{display:none}
   .xtab span{transition:none}
-  .assistant{padding:0 18px;margin-bottom:60px}
 }

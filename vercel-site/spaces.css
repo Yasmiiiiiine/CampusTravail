@@ -1,2 +1,208 @@
-/* Navigation commune entre les trois espaces publics de démonstration. */
-.role-switch,.space-switch{display:flex;flex-wrap:wrap;gap:5px;margin:16px 3px 11px}.role-switch>span,.space-switch>span{width:100%;font-size:10px;letter-spacing:.1em;color:#8ba0b3;font-weight:700;margin:0 5px 3px}.role-switch a,.space-switch a{display:inline-flex;align-items:center;border:1px solid #ffffff2b;border-radius:7px;padding:6px 8px;color:#c8d7e4;text-decoration:none;font:600 10px var(--font-ui)}.role-switch a:hover,.space-switch a:hover{background:#ffffff12;color:#fff}.role-switch a.active,.space-switch a.active{background:#14b8a62b;border-color:#14b8a65c;color:#72e0d3}.space-switch{margin:14px 4px 5px}.space-switch>span{color:#8a98a5}.space-switch a{border-color:#dfe7ed;color:#526a7e}.space-switch a:hover{background:#f3f8f8;color:#0d766d}.space-switch a.active{background:#e7f8f4;border-color:#b7e6dc;color:#08796d}@media(max-width:760px){.role-switch{flex-wrap:nowrap;overflow-x:auto;margin:8px 0 2px;padding:1px 0 4px}.role-switch>span{display:none}.role-switch a{white-space:nowrap}.space-switch{margin:8px 2px 0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.space-switch>span{display:none}.space-switch a{white-space:nowrap}}
+/* Campus Travail — système commun de navigation pour les trois espaces. */
+:root {
+  --campus-glass: rgba(255, 255, 255, 0.055);
+  --campus-glass-hover: rgba(255, 255, 255, 0.095);
+  --campus-glass-active: rgba(20, 184, 166, 0.19);
+  --campus-glass-border: rgba(255, 255, 255, 0.12);
+  --campus-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --campus-nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Navigation latérale : transparence et relief discrets sur le fond marine. */
+.sidebar {
+  background: linear-gradient(155deg, rgba(19, 52, 81, 0.98), rgba(9, 31, 54, 0.98));
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sidebar nav[data-campus-navigation] {
+  gap: 5px;
+}
+.sidebar .nav-item {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background 0.28s var(--campus-nav-ease), border-color 0.28s var(--campus-nav-ease), box-shadow 0.28s var(--campus-nav-ease), transform 0.28s var(--campus-nav-ease), color 0.28s var(--campus-nav-ease);
+}
+.sidebar .nav-item:hover {
+  background: var(--campus-glass-hover);
+  border-color: var(--campus-glass-border);
+  box-shadow: var(--campus-glass-shadow);
+  transform: translateX(2px);
+}
+.sidebar .nav-item.active {
+  color: #fff;
+  background: linear-gradient(110deg, var(--campus-glass-active), rgba(255, 255, 255, 0.055));
+  border-color: rgba(77, 216, 200, 0.28);
+  box-shadow: var(--campus-glass-shadow), 0 8px 24px rgba(2, 15, 29, 0.12);
+}
+.sidebar .nav-item.active i {
+  color: #76e2d5;
+  background: rgba(20, 184, 166, 0.17);
+  border-color: rgba(77, 216, 200, 0.4);
+}
+.sidebar .nav-item:focus-visible,
+.header nav[data-campus-navigation] a:focus-visible,
+.role-switch a:focus-visible,
+.space-switch a:focus-visible,
+#steps .step-btn:focus-visible {
+  outline: 2px solid #72e0d3;
+  outline-offset: 3px;
+}
+
+/* Barre du dossier étudiant. */
+.header nav[data-campus-navigation] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(15, 42, 71, 0.09);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 24px rgba(16, 45, 75, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.header nav[data-campus-navigation] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #526477;
+  font-size: 11.5px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.28s var(--campus-nav-ease), color 0.28s var(--campus-nav-ease), border-color 0.28s var(--campus-nav-ease), box-shadow 0.28s var(--campus-nav-ease), transform 0.28s var(--campus-nav-ease);
+}
+.header nav[data-campus-navigation] a:hover {
+  color: var(--navy);
+  background: rgba(15, 42, 71, 0.045);
+}
+.header nav[data-campus-navigation] a[aria-current="page"] {
+  color: #08796d;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(255, 255, 255, 0.8));
+  border-color: rgba(20, 184, 166, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 5px 16px rgba(15, 42, 71, 0.06);
+}
+
+/* Commutateur de rôle partagé. */
+.role-switch,
+.space-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 3px 11px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+  box-shadow: var(--campus-glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+.role-switch > span,
+.space-switch > span {
+  width: 100%;
+  margin: 0 5px 3px;
+  color: #9cb0c1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.role-switch a,
+.space-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  padding: 0 9px;
+  color: #d4e0ea;
+  font: 600 10px var(--font-ui);
+  text-decoration: none;
+  transition: background 0.28s var(--campus-nav-ease), color 0.28s var(--campus-nav-ease), border-color 0.28s var(--campus-nav-ease), transform 0.28s var(--campus-nav-ease);
+}
+.role-switch a:hover,
+.space-switch a:hover {
+  color: #fff;
+  background: var(--campus-glass-hover);
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+.role-switch a.active,
+.space-switch a.active {
+  color: #8be8de;
+  background: var(--campus-glass-active);
+  border-color: rgba(77, 216, 200, 0.35);
+  box-shadow: var(--campus-glass-shadow);
+}
+.space-switch {
+  margin: 14px 4px 5px;
+  background: linear-gradient(145deg, rgba(15, 42, 71, 0.035), rgba(255, 255, 255, 0.75));
+  border-color: rgba(15, 42, 71, 0.08);
+  box-shadow: 0 8px 24px rgba(16, 45, 75, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+.space-switch > span { color: #7e91a3; }
+.space-switch a {
+  color: #526a7e;
+  border-color: rgba(15, 42, 71, 0.11);
+}
+.space-switch a:hover {
+  color: #0d766d;
+  background: rgba(20, 184, 166, 0.08);
+  border-color: rgba(20, 184, 166, 0.2);
+}
+.space-switch a.active {
+  color: #08796d;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(255, 255, 255, 0.8));
+  border-color: rgba(20, 184, 166, 0.25);
+}
+
+/* Étapes du dossier : état courant lisible et fond translucide. */
+#steps .step-btn {
+  border: 1px solid transparent;
+  transition: background 0.28s var(--campus-nav-ease), border-color 0.28s var(--campus-nav-ease), box-shadow 0.28s var(--campus-nav-ease), transform 0.28s var(--campus-nav-ease), color 0.28s var(--campus-nav-ease);
+}
+#steps .step-btn:hover {
+  background: rgba(15, 42, 71, 0.045);
+  border-color: rgba(15, 42, 71, 0.07);
+  transform: translateX(2px);
+}
+#steps .step-btn.active {
+  color: var(--navy);
+  background: linear-gradient(120deg, rgba(20, 184, 166, 0.14), rgba(255, 255, 255, 0.75));
+  border-color: rgba(20, 184, 166, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 42, 71, 0.05);
+}
+#steps .step-btn.active .n {
+  color: #075d55;
+  background: linear-gradient(135deg, #72e0d3, #b7f2e9);
+  border-color: rgba(20, 184, 166, 0.45);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.18);
+}
+#steps .step-btn.done .n { background: #e5f8f3; }
+
+@media (max-width: 760px) {
+  .role-switch { flex-wrap: nowrap; overflow-x: auto; margin: 8px 0 2px; padding: 7px; }
+  .role-switch > span { display: none; }
+  .role-switch a { white-space: nowrap; }
+  .space-switch { margin: 8px 2px 0; flex-wrap: nowrap; overflow-x: auto; padding: 7px; }
+  .space-switch > span { display: none; }
+  .space-switch a { white-space: nowrap; }
+  .sidebar nav[data-campus-navigation] { display: flex; gap: 5px; overflow-x: auto; padding: 3px 2px 7px; scrollbar-width: thin; }
+  .sidebar .nav-item:hover,
+  #steps .step-btn:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item,
+  .header nav[data-campus-navigation] a,
+  .role-switch a,
+  .space-switch a,
+  #steps .step-btn { transition: none; }
+}
+
+@media (max-width: 650px) {
+  .header nav[data-campus-navigation] { display: none; }
+}
