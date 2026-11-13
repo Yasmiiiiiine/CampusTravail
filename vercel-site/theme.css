@@ -88,3 +88,65 @@ th { color: #6b7c8c; }
    on réajuste les deux cartes pour que « Disponible » reste visible. */
 .profile-float { top: 45%; }
 .offer-float { bottom: 14px; }
+
+/* =====================================================================
+   Héro « tubes 3D » — scène sombre aux couleurs de la marque
+   (le canvas est animé par tubes-hero.js ; sans WebGL, le dégradé reste)
+   ===================================================================== */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 78% 18%, rgba(20, 184, 166, .22), transparent 62%),
+    radial-gradient(800px 460px at 12% 90%, rgba(27, 79, 138, .55), transparent 65%),
+    linear-gradient(180deg, #0a2038 0%, #0f2a47 100%);
+  color: #fff;
+}
+.tubes-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; display: block; touch-action: none;
+  opacity: 0; transition: opacity .9s ease;
+}
+.hero-stage.tubes-ready .tubes-canvas { opacity: 1; cursor: crosshair; }
+.tubes-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(6, 18, 33, .72) 0%, rgba(6, 18, 33, 0) 78%),
+              linear-gradient(to right, rgba(6, 18, 33, .55) 0%, rgba(6, 18, 33, 0) 60%);
+}
+/* le contenu laisse passer la souris vers le canvas, sauf liens, boutons et cartes */
+.hero-stage .hero { position: relative; z-index: 2; pointer-events: none; }
+.hero-stage .hero a, .hero-stage .hero button, .hero-stage .hero .hero-card { pointer-events: auto; }
+
+.hero-stage .hero h1 { color: #fff; text-shadow: 0 4px 28px rgba(0, 0, 0, .45); }
+.hero-stage .hero h1 span {
+  background: linear-gradient(120deg, #8cc4ff, #2dd4bf);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-stage .hero-copy > p { color: #d3e2ef; text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
+.hero-stage .eyebrow { color: #5eead4; }
+.hero-stage .hero-proof { color: #b9cbdb; }
+.hero-stage .button.text { color: #fff; }
+.hero-stage .button.text:hover { color: #5eead4; }
+.hero-stage .hero-card { box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
+
+.tubes-hint {
+  position: absolute; right: max(24px, calc((100% - 1160px) / 2 + 30px)); bottom: 18px; z-index: 3;
+  margin: 0; display: inline-flex; align-items: center; gap: 9px;
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: .08em; color: #b9cbdb;
+  background: rgba(6, 18, 33, .62); padding: 9px 13px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); backdrop-filter: blur(8px);
+  pointer-events: none; opacity: 0; transition: opacity .6s ease .4s;
+}
+.hero-stage.tubes-ready .tubes-hint { opacity: 1; }
+.tubes-hint b { color: #5eead4; font-weight: 500; }
+.tubes-dot { width: 6px; height: 6px; border-radius: 50%; background: #2dd4bf; animation: tubes-pulse 1.8s ease-in-out infinite; }
+@keyframes tubes-pulse { 50% { opacity: .3; transform: scale(.7); } }
+
+@media (max-width: 720px) {
+  .tubes-hint { left: 24px; right: 24px; bottom: 12px; justify-content: center; font-size: 9.5px; letter-spacing: .05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tubes-dot { animation: none; }
+}
+.hero-stage .hero-card { background: rgba(255, 255, 255, .96); border-color: rgba(255, 255, 255, .9); }
