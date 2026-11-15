@@ -1,0 +1,89 @@
+/* Rangée compacte de repères calculés pour le tableau de bord entreprise. */
+.supporting-stats {
+  margin: -1px 0 15px;
+}
+.supporting-stats-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 2px 8px;
+}
+.supporting-stats-head h2 {
+  margin: 0;
+  color: #172B4D;
+  font: 650 12px var(--font-display), sans-serif;
+}
+.supporting-stats-head p {
+  margin: 0;
+  color: #78879A;
+  font-size: 10px;
+}
+.secondary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.secondary-stat {
+  min-width: 0;
+  padding: 12px 14px;
+  color: #24344B;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(23,43,77,.04);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.secondary-stat:hover {
+  border-color: #C8D5E3;
+  box-shadow: 0 3px 10px rgba(23,43,77,.065);
+}
+.secondary-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #60738A;
+  font-size: 10px;
+  font-weight: 600;
+}
+.secondary-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  color: #4169A1;
+  background: #EAF2FA;
+  border: 1px solid #DCE7F1;
+  border-radius: 7px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.secondary-stat-value {
+  display: block;
+  margin: 5px 0 2px;
+  color: #172B4D;
+  font: 700 19px var(--font-display), sans-serif;
+  line-height: 1.15;
+}
+.secondary-stat-note {
+  display: block;
+  color: #7A899B;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .supporting-stats { margin-bottom: 12px; }
+  .secondary-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .secondary-stat:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .supporting-stats-head { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .secondary-stat { padding: 11px 12px; }
+  .secondary-stat-value { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .secondary-stat { transition: none; }
+}

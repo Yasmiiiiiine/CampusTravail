@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="spaces-refined.css">
   <link rel="stylesheet" href="spaces-home.css">
+  <link rel="stylesheet" href="enterprise-widgets.css">
 </head>
 <body>
   <div class="public-bar">DÉMONSTRATION PUBLIQUE · Profils et candidatures fictifs · Aucun contact réel</div>
@@ -43,6 +44,10 @@
       <div class="demo-note"><span>i</span><p><b>Mode démonstration.</b> Les actions et chiffres sont fictifs et enregistrés dans ce navigateur. Aucun candidat n’est contacté et aucune offre réelle n’est publiée.</p><button id="resetDemo" type="button">Réinitialiser</button></div>
       <section class="view active" id="view-dashboard">
         <div class="stats" id="stats"></div>
+        <section class="supporting-stats" aria-labelledby="supportingStatsTitle">
+          <div class="supporting-stats-head"><h2 id="supportingStatsTitle">Repères de recrutement</h2><p>Calculés à partir des données fictives de cette démonstration</p></div>
+          <div class="secondary-stats" id="secondaryStats" role="list" aria-label="Indicateurs complémentaires"></div>
+        </section>
         <div class="dashboard-grid"><article class="card activity-card"><div class="card-head"><div><h2>Activité des candidatures</h2><p>Progression de la démonstration</p></div><span class="period">7 derniers jours</span></div><div class="chart" aria-label="Graphique fictif des candidatures"><div class="chart-col"><i style="height:40%"></i><small>Lun</small></div><div class="chart-col"><i style="height:56%"></i><small>Mar</small></div><div class="chart-col"><i style="height:46%"></i><small>Mer</small></div><div class="chart-col"><i style="height:76%"></i><small>Jeu</small></div><div class="chart-col"><i style="height:62%"></i><small>Ven</small></div><div class="chart-col"><i style="height:90%"></i><small>Sam</small></div><div class="chart-col"><i style="height:70%"></i><small>Dim</small></div></div><div class="chart-legend"><i></i> Candidatures fictives reçues</div></article><article class="card pipeline-card"><div class="card-head"><div><h2>Pipeline de recrutement</h2><p>Répartition des candidatures</p></div><button class="link-button" data-jump="applications">Voir tout →</button></div><div id="pipelineSummary"></div></article></div>
         <article class="card recent-card"><div class="card-head"><div><h2>Profils récemment ajoutés</h2><p>Informations professionnelles publiques de démonstration</p></div><button class="link-button" data-jump="profiles">Voir les profils →</button></div><div class="table-wrap"><table><thead><tr><th>CANDIDAT</th><th>SPÉCIALITÉ</th><th>DISPONIBILITÉ</th><th>STATUT</th><th></th></tr></thead><tbody id="recentCandidates"></tbody></table></div></article>
       </section>

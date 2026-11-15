@@ -1,0 +1,135 @@
+/* Finition étudiant : hiérarchie typographique et respiration des cartes. */
+.layout .main {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.crumb { font-size: 12px; color: #718096; }
+.heading { padding: 25px 0 17px; }
+.heading .eyebrow {
+  color: #4169A1;
+  font-size: 11px;
+  letter-spacing: .105em;
+}
+.heading h1 {
+  margin: 8px 0 7px;
+  color: #172B4D;
+  font-size: clamp(22px, 2.5vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.heading p { color: #708096; font-size: 13px; line-height: 1.5; }
+.count { color: #708096; font-size: 12px; }
+.alert {
+  padding: 13px 15px;
+  color: #3D5878;
+  background: #F2F7FC;
+  border: 1px solid #DCE7F2;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.content { padding: 21px 0; }
+.panel {
+  margin: 0 0 17px;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(23,43,77,.05);
+}
+.panel-head { gap: 16px; align-items: center; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 6px; color: #172B4D; font-size: 15px; line-height: 1.35; }
+.panel p { color: #708096; font-size: 12px; line-height: 1.6; }
+.badge { padding: 6px 9px; font-size: 11px; }
+.grid { column-gap: 18px; row-gap: 16px; }
+.field { gap: 7px; }
+.field label { color: #405670; font-size: 12px; line-height: 1.4; }
+.field input,.field textarea,.field select,.search {
+  min-height: 42px;
+  padding: 11px 12px;
+  color: #24344B;
+  border-color: #CBD6E1;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.field input:focus,.field textarea:focus,.field select:focus,.search:focus {
+  border-color: #7897BD;
+  box-shadow: 0 0 0 3px rgba(65,105,161,.11);
+}
+.field small { color: #708096; font-size: 11px; line-height: 1.5; }
+.field textarea { min-height: 88px; }
+.academic { column-gap: 20px; row-gap: 17px; }
+.academic label { margin-bottom: 6px; color: #708096; font-size: 11px; }
+.academic b { color: #24344B; font-size: 12px; line-height: 1.5; }
+.locked {
+  margin-bottom: 16px;
+  padding: 13px 14px;
+  color: #526A86;
+  background: #F4F7FA;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.row { gap: 11px; margin-top: 13px; padding: 13px; }
+.row label { color: #536984; font-size: 11px; }
+.row input { min-height: 38px; padding: 9px 10px; font-size: 12px; }
+.row button { min-height: 39px; }
+.btn {
+  min-height: 40px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.btn:hover { transform: none; }
+.primary { background: #4169A1; }
+.primary:hover { background: #315782; }
+.light { color: #536984; background: #F1F5F9; }
+.teal { color: #315782; background: #EAF2FA; }
+.chips { gap: 7px; margin-top: 11px; }
+.chip { color: #526A86; background: #F1F5F9; padding: 6px 9px; font-size: 11px; }
+.offer-list { gap: 12px; }
+.offer { gap: 13px; padding: 15px; border-radius: 10px; }
+.offer h3 { margin: 0 0 6px; color: #172B4D; font-size: 13px; line-height: 1.4; }
+.offer p { margin: 5px 0; font-size: 12px; line-height: 1.55; }
+.offer-tags { gap: 6px; margin-top: 9px; }
+.offer-tags span { padding: 5px 8px; color: #526A86; background: #F1F5F9; font-size: 10.5px; }
+.selected { background: #F3F7FB; border-color: #C8D5E3; }
+.document { gap: 12px; margin: 12px 0; padding: 14px; border-radius: 10px; }
+.pdf { background: #EEF3F8; color: #4169A1; }
+.doc-info b { color: #24344B; font-size: 12px; }
+.doc-info small { color: #708096; font-size: 11px; line-height: 1.45; }
+.review { padding: 13px 0; font-size: 12px; line-height: 1.5; }
+.review b { color: #24344B; }
+.review span { color: #708096; }
+.consent { gap: 10px; margin: 14px 0; font-size: 12px; line-height: 1.6; }
+.consent input { accent-color: #4169A1; }
+.empty { padding: 22px; color: #708096; background: #F6F9FC; font-size: 12px; line-height: 1.55; }
+.feedback { font-size: 12px; }
+.controls { gap: 14px; padding: 18px 0 8px; }
+.controls span { color: #708096; font-size: 11px; }
+.controls .btn { min-height: 43px; padding: 11px 16px; font-size: 12px; }
+.foot { gap: 12px; margin-top: 14px; color: #708096; font-size: 11px; line-height: 1.5; }
+
+@media (max-width: 650px) {
+  .layout .main { font-size: 13.5px; }
+  .heading { padding: 19px 0 14px; }
+  .heading h1 { font-size: 21px; }
+  .heading p { font-size: 12px; }
+  .content { padding: 16px 0; }
+  .panel { margin-bottom: 13px; padding: 16px; }
+  .panel-head { margin-bottom: 14px; }
+  .panel h2 { font-size: 14px; }
+  .panel p { font-size: 11.5px; }
+  .grid { row-gap: 13px; }
+  .academic { column-gap: 12px; row-gap: 13px; }
+  .offer { padding: 13px; }
+  .controls { gap: 9px; padding-top: 14px; }
+  .controls .btn { min-height: 42px; padding: 10px 12px; }
+  .foot { margin-top: 12px; }
+}
+@media (max-width: 380px) {
+  .panel { padding: 14px; }
+  .academic { gap: 11px; }
+  .controls .btn { font-size: 11px; }
+}
