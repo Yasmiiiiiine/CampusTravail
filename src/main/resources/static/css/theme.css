@@ -1,13 +1,13 @@
 /* =====================================================================
    Campus Travail — typographie « ATS moderne » (application connectée)
-   Même identité que le site public : Inter + Plus Jakarta Sans + JetBrains Mono.
+   Même identité que le site public : Figtree.
    À charger APRÈS app.css / candidature.css / status.css.
    ===================================================================== */
 
 :root {
-  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -19,7 +19,7 @@ html {
 
 body {
   font-family: var(--font-ui);
-  font-feature-settings: "cv11", "ss01", "calt";
+  font-feature-settings: "calt";
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.003em;
 }
@@ -32,13 +32,13 @@ h1 { letter-spacing: -0.03em; }
 /* Libellés ATS : petits, espacés, semi-gras */
 .demo, .demo-banner, .side-heading, .sidebar-foot, .counter {
   font-family: var(--font-ui);
-  font-weight: 600;
+  font-weight: 560;
   letter-spacing: 0.06em;
 }
 .sidebar-foot span { letter-spacing: 0; font-weight: 400; }
 
 /* Pastilles et statuts */
-.pill, .badge, [class^="status-"], [class*=" status-"] { font-weight: 600; letter-spacing: 0.005em; }
+.pill, .badge, [class^="status-"], [class*=" status-"] { font-weight: 560; letter-spacing: 0.005em; }
 
 /* Compteurs et numéros d'étape */
 .counter, .step-no { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }

@@ -1,15 +1,13 @@
 /* =====================================================================
    Campus Travail — typographie « ATS moderne »
-   Inter ............ interface, tableaux, formulaires (chiffres tabulaires)
-   Plus Jakarta Sans . titres et marque
-   JetBrains Mono ... compteurs et numéros d'étapes
+   Figtree ......... interface, titres, tableaux, formulaires (chiffres tabulaires)
    À charger APRÈS les autres feuilles de style.
    ===================================================================== */
 
 :root {
-  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -22,7 +20,7 @@ html {
 body {
   font-family: var(--font-ui);
   /* a simple, chiffres ouverts : lecture rapide des données */
-  font-feature-settings: "cv11", "ss01", "calt";
+  font-feature-settings: "calt";
   /* colonnes de chiffres alignées dans les tableaux et indicateurs */
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.003em;
@@ -39,7 +37,7 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-.hero h1 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; }
+.hero h1 { font-weight: 700; letter-spacing: -0.04em; line-height: 1.08; }
 .section-heading h2, .portal-copy h2, .signin-head h2 { letter-spacing: -0.03em; }
 .topbar h1, .heading h1 { letter-spacing: -0.028em; }
 
@@ -48,11 +46,11 @@ h1, h2, h3, h4 {
 .space-switch > span, .role-switch > span,
 th, .auth-divider span {
   font-family: var(--font-ui);
-  font-weight: 600;
+  font-weight: 560;
   letter-spacing: 0.07em;
 }
-.eyebrow { letter-spacing: 0.09em; font-weight: 700; }
-.public-bar, .demo-strip { font-weight: 600; letter-spacing: 0.06em; }
+.eyebrow { letter-spacing: 0.09em; font-weight: 600; }
+.public-bar, .demo-strip { font-weight: 560; letter-spacing: 0.06em; }
 .side-foot small { letter-spacing: 0; font-weight: 400; }
 th { color: #6b7c8c; }
 
@@ -66,7 +64,7 @@ th { color: #6b7c8c; }
 .stat-value { letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
 
 /* ---- Pastilles de statut : semi-grasses, lisibles ------------------ */
-.badge, .chip, .tag, .state, .status { font-weight: 600; letter-spacing: 0.005em; }
+.badge, .chip, .tag, .state, .status { font-weight: 560; letter-spacing: 0.005em; }
 
 /* ---- Logo ---------------------------------------------------------- */
 .logo, .brand { font-family: var(--font-display); }
@@ -155,7 +153,7 @@ th { color: #6b7c8c; }
 .space-banner h1 { color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .4); letter-spacing: -.03em; }
 .space-banner p { color: #c4d6e6; }
 .space-banner .breadcrumb, .space-banner .crumb { color: #9fb6cb; }
-.space-banner .breadcrumb b { color: #e6f0f8; font-weight: 600; }
+.space-banner .breadcrumb b { color: #e6f0f8; font-weight: 560; }
 .space-banner .eyebrow { color: #5eead4; }
 
 .topbar.space-banner { margin: 22px 0 18px; padding: 26px 30px; min-height: 132px; }
@@ -223,7 +221,7 @@ tbody tr:hover { background: #f5fafb; }
 .rail, .main { border-color: #e6ecf2; }
 
 /* ---- Pastilles de statut : mono discret ---------------------------- */
-.status, .badge, .chip { font-weight: 600; }
+.status, .badge, .chip { font-weight: 560; }
 
 @media (max-width: 720px) {
   .topbar.space-banner { padding: 20px 18px; min-height: 0; margin: 14px 0; }

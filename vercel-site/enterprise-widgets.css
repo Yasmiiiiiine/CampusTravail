@@ -12,7 +12,7 @@
 .supporting-stats-head h2 {
   margin: 0;
   color: #172B4D;
-  font: 650 12px var(--font-display), sans-serif;
+  font: 580 12px var(--font-display), sans-serif;
 }
 .supporting-stats-head p {
   margin: 0;
@@ -45,7 +45,7 @@
   gap: 8px;
   color: #60738A;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 560;
 }
 .secondary-stat-icon {
   display: grid;
@@ -58,14 +58,14 @@
   border: 1px solid #DCE7F1;
   border-radius: 7px;
   font-size: 8px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .03em;
 }
 .secondary-stat-value {
   display: block;
   margin: 5px 0 2px;
   color: #172B4D;
-  font: 700 19px var(--font-display), sans-serif;
+  font: 600 19px var(--font-display), sans-serif;
   line-height: 1.15;
 }
 .secondary-stat-note {
