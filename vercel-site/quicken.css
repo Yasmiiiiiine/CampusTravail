@@ -1,0 +1,294 @@
+/* =====================================================================
+   Campus Travail — style « tableau de bord épuré » (inspiré de Quicken Simplifi)
+   Fond gris clair, cartes blanches très arrondies, bordures fines,
+   titres légers, barre latérale claire, pied de page sombre.
+   Chargé EN DERNIER sur les trois espaces : il remplace les couches précédentes.
+   ===================================================================== */
+:root {
+  --q-bg: #f5f6f8;
+  --q-card: #ffffff;
+  --q-ink: #1e2022;
+  --q-ink-2: #374151;
+  --q-muted: #6b7280;
+  --q-faint: #9ca3af;
+  --q-line: rgba(209, 213, 219, .75);
+  --q-line-soft: #f1f2f4;
+  --q-accent: #2563c9;
+  --q-accent-ink: #1d4fa3;
+  --q-accent-soft: #eaf1fc;
+  --q-good: #2e8555;
+  --q-good-soft: #e8f5ee;
+  --q-teal: #6cb4ce;
+  --q-teal-soft: #cbeaf2;
+  --q-dark: #1c1d1f;
+  --q-radius: 16px;
+  --q-shadow: 0 2px 10px rgba(0, 0, 0, .02);
+}
+
+/* ---------- Base ---------- */
+html, body { background: var(--q-bg) !important; }
+body { color: var(--q-ink) !important; font-size: 14px; }
+h1, h2, h3, h4 { color: var(--q-ink) !important; font-weight: 400 !important; letter-spacing: -.01em !important; }
+h1 { font-size: 24px !important; line-height: 1.25 !important; }
+h2 { font-size: 19px !important; }
+h3 { font-size: 15px !important; font-weight: 500 !important; }
+p, small, .muted { color: var(--q-muted); }
+a { color: var(--q-accent); }
+strong, b { font-weight: 560; }
+
+/* Bandeau de démonstration : fin et discret */
+.public-bar {
+  background: var(--q-dark) !important; color: #d1d5db !important;
+  font-size: 11.5px !important; font-weight: 500 !important; letter-spacing: .02em !important;
+  text-transform: none !important; padding: 7px 16px !important; border: 0 !important;
+}
+
+/* ---------- En-tête (espace étudiant) ---------- */
+.header {
+  background: var(--q-card) !important; border-bottom: 1px solid var(--q-line) !important;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+.header nav[data-campus-navigation] a {
+  color: var(--q-muted) !important; font-weight: 500 !important; border-radius: 10px !important;
+}
+.header nav[data-campus-navigation] a:hover { background: #f3f4f6 !important; color: var(--q-ink) !important; }
+.header nav[data-campus-navigation] a[aria-current="page"] {
+  background: var(--q-accent-soft) !important; color: var(--q-accent) !important;
+}
+.demo-profile {
+  background: var(--q-bg) !important; border: 1px solid var(--q-line) !important;
+  border-radius: 999px !important; color: var(--q-ink-2) !important; box-shadow: none !important;
+}
+.demo-profile i { background: var(--q-accent) !important; color: #fff !important; }
+
+/* ---------- Barre latérale claire (entreprise / université) ---------- */
+.shell { background: var(--q-bg) !important; }
+.sidebar {
+  background: var(--q-card) !important; color: var(--q-ink-2) !important;
+  border-right: 1px solid var(--q-line) !important; box-shadow: none !important;
+}
+.sidebar .brand, .sidebar .brand b { color: var(--q-ink) !important; }
+.side-caption, .sidebar .side-caption {
+  color: var(--q-faint) !important; font-size: 10.5px !important; font-weight: 560 !important;
+  letter-spacing: .08em !important; text-transform: uppercase;
+}
+.sidebar .nav-item {
+  color: var(--q-ink-2) !important; background: transparent !important; border: 0 !important;
+  border-radius: 10px !important; font-weight: 500 !important; box-shadow: none !important;
+}
+.sidebar .nav-item i {
+  background: #f3f4f6 !important; color: var(--q-muted) !important; border: 0 !important;
+  border-radius: 8px !important; font-style: normal; font-weight: 560 !important;
+}
+.sidebar .nav-item:hover { background: #f3f4f6 !important; color: var(--q-ink) !important; }
+.sidebar .nav-item.active, .sidebar .nav-item[aria-selected="true"] {
+  background: var(--q-accent-soft) !important; color: var(--q-accent-ink) !important; box-shadow: none !important;
+}
+.sidebar .nav-item.active i, .sidebar .nav-item[aria-selected="true"] i {
+  background: var(--q-accent) !important; color: #fff !important;
+}
+.sidebar .nav-item .soon, .sidebar .soon { color: var(--q-faint) !important; }
+
+.role-switch, .space-switch, .rail .space-switch {
+  background: var(--q-bg) !important; border: 1px solid var(--q-line) !important;
+  border-radius: 14px !important; box-shadow: none !important;
+}
+.role-switch > span, .space-switch > span, .rail .space-switch > span {
+  color: var(--q-faint) !important; font-size: 10.5px !important; letter-spacing: .08em !important;
+}
+.role-switch a, .space-switch a, .rail .space-switch a {
+  background: var(--q-card) !important; color: var(--q-ink-2) !important;
+  border: 1px solid var(--q-line) !important; border-radius: 999px !important; font-weight: 500 !important;
+}
+.role-switch a:hover, .space-switch a:hover { background: #f3f4f6 !important; }
+.role-switch a.active, .space-switch a.active, .rail .space-switch a.active {
+  background: var(--q-accent) !important; color: #fff !important; border-color: var(--q-accent) !important;
+}
+.help-box {
+  background: var(--q-bg) !important; border: 1px solid var(--q-line) !important;
+  border-radius: 14px !important; color: var(--q-muted) !important;
+}
+.help-box strong { color: var(--q-ink) !important; }
+.help-box a, .help-box button { color: var(--q-accent) !important; }
+.side-foot { border-color: var(--q-line) !important; color: var(--q-muted) !important; }
+.side-foot strong { color: var(--q-ink-2) !important; }
+
+/* ---------- Rail du dossier étudiant ---------- */
+.rail {
+  background: var(--q-card) !important; color: var(--q-ink-2) !important;
+  border: 1px solid var(--q-line) !important; border-radius: var(--q-radius) !important;
+  box-shadow: var(--q-shadow) !important;
+}
+.rail-title { color: var(--q-faint) !important; font-size: 10.5px !important; letter-spacing: .08em !important; }
+.rail .progress-box {
+  background: var(--q-bg) !important; border: 1px solid var(--q-line) !important; border-radius: 14px !important;
+}
+.rail .progress-box strong { color: var(--q-ink) !important; }
+.rail .progress-box small { color: var(--q-muted) !important; }
+.rail .ring { background: conic-gradient(var(--q-accent) calc(var(--p, 0) * 1%), #e5e7eb 0) !important; }
+.rail .ring b { color: var(--q-ink) !important; }
+.rail .ring::before { background: var(--q-card) !important; }
+.rail .step-btn {
+  color: var(--q-ink-2) !important; background: transparent !important; border-radius: 10px !important;
+  font-weight: 500 !important; border: 0 !important;
+}
+.rail .step-btn:hover { background: #f3f4f6 !important; }
+.rail .step-btn.active, .rail .step-btn[aria-current="step"] {
+  background: var(--q-accent-soft) !important; color: var(--q-accent-ink) !important;
+}
+.rail .step-btn .n { background: #f3f4f6 !important; color: var(--q-muted) !important; border: 0 !important; }
+.rail .step-btn.active .n, .rail .step-btn[aria-current="step"] .n { background: var(--q-accent) !important; color: #fff !important; }
+.rail .step-btn.done .n { background: var(--q-good) !important; color: #fff !important; }
+.rail .rail-note, .rail-note { color: var(--q-muted) !important; background: transparent !important; }
+
+/* ---------- Zone principale ---------- */
+.main, .layout .main { background: transparent !important; color: var(--q-ink) !important; }
+.crumb, .breadcrumb { color: var(--q-faint) !important; font-size: 12px !important; font-weight: 400 !important; }
+
+/* Bandeau titre : carte blanche (plus de bannière sombre ni de tubes) */
+.space-banner, .heading, .topbar {
+  background: var(--q-card) !important; color: var(--q-ink) !important;
+  border: 1px solid var(--q-line) !important; border-radius: var(--q-radius) !important;
+  box-shadow: var(--q-shadow) !important; overflow: visible !important;
+}
+.space-banner .tubes-canvas, .space-banner .tubes-scrim, .tubes-hint { display: none !important; }
+.space-banner h1, .heading h1, .topbar h1 { color: var(--q-ink) !important; text-shadow: none !important; }
+.space-banner p, .heading p, .topbar p { color: var(--q-muted) !important; text-shadow: none !important; }
+.space-banner .eyebrow, .eyebrow { color: var(--q-accent) !important; font-size: 11px !important; letter-spacing: .08em !important; font-weight: 560 !important; }
+.space-banner .count, .count {
+  background: var(--q-bg) !important; color: var(--q-ink-2) !important;
+  border: 1px solid var(--q-line) !important; border-radius: 999px !important;
+}
+.company-pill {
+  background: var(--q-bg) !important; border: 1px solid var(--q-line) !important;
+  border-radius: 14px !important; color: var(--q-ink) !important; box-shadow: none !important;
+}
+.company-pill small { color: var(--q-muted) !important; }
+.company-logo { background: var(--q-accent-soft) !important; color: var(--q-accent-ink) !important; border: 0 !important; border-radius: 10px !important; }
+
+.alert, .demo-note {
+  background: var(--q-accent-soft) !important; border: 1px solid #d5e3f8 !important;
+  border-radius: 12px !important; color: var(--q-ink-2) !important; box-shadow: none !important;
+}
+.demo-chip, .demo, .demo-banner {
+  background: var(--q-bg) !important; color: var(--q-muted) !important; border: 1px solid var(--q-line) !important;
+  border-radius: 999px !important; font-weight: 500 !important; letter-spacing: .01em !important; text-transform: none !important;
+}
+
+/* ---------- Cartes ---------- */
+.card, .panel, .stat-card, .candidate-card, .offer-card, .application-card, .content > *,
+.table-wrap.card, .settings-card, .security-card, .recent-card, .pipeline-card, .activity-card {
+  background: var(--q-card) !important; border: 1px solid var(--q-line) !important;
+  border-radius: var(--q-radius) !important; box-shadow: var(--q-shadow) !important;
+}
+.stat-card::before, .card::before { display: none !important; }
+.card:hover, .stat-card:hover, .candidate-card:hover, .offer-card:hover, .application-card:hover {
+  transform: none !important; box-shadow: 0 6px 20px rgba(0, 0, 0, .05) !important;
+}
+.card-head h2, .view-heading h1, .view-heading h2 { font-size: 19px !important; font-weight: 400 !important; }
+.card-head p, .view-heading p { color: var(--q-faint) !important; font-size: 12px !important; }
+
+/* Cartes de chiffres : étiquette discrète, valeur légère */
+.stat-card, .supporting-stats > *, .secondary-stats > *, .university-metrics > * { padding: 18px !important; }
+.stat-card small, .stat-card span:first-child, .stat-label {
+  color: var(--q-muted) !important; font-weight: 500 !important; letter-spacing: .02em !important; text-transform: none !important;
+}
+.stat-card strong, .stat-card b, .stat-value, .stat-card .value {
+  color: var(--q-ink) !important; font-weight: 500 !important; font-size: 26px !important; letter-spacing: -.02em !important;
+}
+.stat-icon, .stat-card i {
+  background: var(--q-accent-soft) !important; color: var(--q-accent-ink) !important;
+  border: 0 !important; border-radius: 8px !important; font-style: normal; font-weight: 560 !important;
+}
+.supporting-stats-head, .metrics-heading, .results-head { color: var(--q-ink-2) !important; font-weight: 500 !important; }
+.stats-source { color: var(--q-faint) !important; }
+
+/* Graphique : barres pleines, couleur unique */
+.chart-col i { background: var(--q-teal) !important; border-radius: 6px 6px 2px 2px !important; opacity: 1 !important; }
+.chart-col:nth-child(even) i { background: var(--q-accent) !important; }
+.chart-col small { color: var(--q-faint) !important; }
+.chart-legend { color: var(--q-muted) !important; }
+.period {
+  background: var(--q-bg) !important; border: 1px solid var(--q-line) !important; color: var(--q-ink-2) !important;
+  border-radius: 999px !important; box-shadow: none !important;
+}
+
+/* Pipeline : barres de progression fines */
+.pipeline i, .pipeline .bar i, .pipeline span i { background: var(--q-teal) !important; }
+.pipeline .bar, .pipeline .track { background: var(--q-teal-soft) !important; border-radius: 6px !important; }
+
+/* ---------- Tableaux ---------- */
+.table-wrap { background: var(--q-card) !important; border-radius: 12px !important; border: 0 !important; box-shadow: none !important; }
+table { border-collapse: collapse; }
+thead th, th {
+  background: transparent !important; color: var(--q-faint) !important; font-size: 11px !important;
+  font-weight: 560 !important; letter-spacing: .06em !important; border-bottom: 1px solid var(--q-line) !important;
+}
+td { border-bottom: 1px solid var(--q-line-soft) !important; color: var(--q-ink-2) !important; }
+tbody tr:hover { background: #fafafb !important; }
+tbody tr:last-child td { border-bottom: 0 !important; }
+td strong, td b { color: var(--q-ink) !important; font-weight: 500 !important; }
+
+/* ---------- Pastilles / statuts ---------- */
+.status, .badge, .pill, [class^="status-"], [class*=" status-"] {
+  background: var(--q-accent-soft) !important; color: var(--q-accent-ink) !important;
+  border: 0 !important; border-radius: 999px !important; font-weight: 500 !important; animation: none !important;
+}
+.status.active-status, .status.accepted, .badge.good, .state-admitted {
+  background: var(--q-good-soft) !important; color: var(--q-good) !important;
+}
+
+/* ---------- Boutons ---------- */
+.btn, .button, .outline, .tab, .link-button {
+  border-radius: 10px !important; font-weight: 500 !important; box-shadow: none !important; text-transform: none !important;
+}
+.btn.primary, .button.primary {
+  background: var(--q-accent) !important; background-image: none !important; color: #fff !important; border: 0 !important;
+}
+.btn.primary:hover, .button.primary:hover { background: var(--q-accent-ink) !important; transform: none !important; box-shadow: none !important; }
+.btn.primary::after, .button.primary::after { display: none !important; }
+.btn.light, .button.secondary, .button:not(.primary), .outline {
+  background: #f5f6f8 !important; color: var(--q-accent) !important; border: 0 !important;
+}
+.btn.light:hover, .button:not(.primary):hover { background: #e9eaee !important; }
+.link-button { background: transparent !important; color: var(--q-accent) !important; border: 0 !important; }
+.link-button:hover { text-decoration: underline; }
+.close-button, .dialog-close { color: var(--q-muted) !important; }
+
+/* ---------- Formulaires ---------- */
+input, select, textarea {
+  background: var(--q-card) !important; color: var(--q-ink) !important; border: 1px solid var(--q-line) !important;
+  border-radius: 10px !important; box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--q-accent-soft) !important; border-color: var(--q-accent) !important;
+}
+label { color: var(--q-ink-2) !important; font-weight: 500 !important; }
+
+/* ---------- Pied de formulaire / pied de page ---------- */
+.controls { background: transparent !important; border: 0 !important; color: var(--q-muted) !important; }
+.feedback { color: var(--q-good) !important; }
+.foot, .footer, .legal-note { color: var(--q-faint) !important; }
+.footer {
+  background: var(--q-dark) !important; color: #d1d5db !important; border-radius: 0 !important;
+}
+.footer a { color: #fff !important; }
+
+/* Mouvements décoratifs retirés : le style est calme */
+.rail > *, .sidebar > * { animation: none !important; }
+.nav-item:hover { padding-left: inherit !important; }
+.nav-item:hover i { rotate: 0deg !important; scale: 1 !important; }
+
+/* ---------- Corrections ---------- */
+.layout .main { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+.help-box b, .help-box strong, .help-box p, .help-box span, .help-box div { color: var(--q-ink-2) !important; }
+.help-box p { color: var(--q-muted) !important; }
+.help-box a, .help-box button { color: var(--q-accent) !important; }
+.supporting-stats-head { padding: 4px 2px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.supporting-stats-head h2 { font-size: 15px !important; font-weight: 500 !important; }
+.supporting-stats { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.supporting-stats > *, .secondary-stats > * { padding: 14px 16px !important; }
+.university-metrics { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.metrics-heading { padding: 4px 2px !important; background: transparent !important; }
+.metrics-heading h2 { font-size: 15px !important; font-weight: 500 !important; }
+.footer { padding: 14px 20px !important; }
