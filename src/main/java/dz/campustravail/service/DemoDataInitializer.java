@@ -10,6 +10,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /** Crée les comptes et dossiers fictifs sur une base de démonstration vide. */
+/** Comptes de démonstration (mot de passe public) : désactivés par défaut, à n'activer qu'en local (app.demo-data.enabled=true). */
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "app.demo-data.enabled", havingValue = "true")
 @Component public class DemoDataInitializer implements CommandLineRunner {
     private final AppUserRepository users; private final UniversityRepository universities; private final StudentRepository students;
     private final CompanyRepository companies; private final JobOfferRepository offers; private final ApplicationRepository applications;

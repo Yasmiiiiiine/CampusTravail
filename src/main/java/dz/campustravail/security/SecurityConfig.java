@@ -11,6 +11,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.web.cors.*;
 
 /** Sécurité session, CSRF actif et mot de passe haché avec BCrypt. */
@@ -18,13 +20,24 @@ import org.springframework.web.cors.*;
 public class SecurityConfig {
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
     @Bean SecurityFilterChain filterChain(HttpSecurity http, ObjectMapper mapper) throws Exception {
-        http.cors(c -> {}).csrf(c -> c.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
+        http.cors(c -> {})
+            .addFilterBefore(new LoginRateLimiter(), UsernamePasswordAuthenticationFilter.class)
+            .headers(h -> h
+                .contentSecurityPolicy(c -> c.policyDirectives("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"))
+                .httpStrictTransportSecurity(x -> x.includeSubDomains(true).maxAgeInSeconds(63072000))
+                .frameOptions(f -> f.deny())
+                .contentTypeOptions(c -> {})
+                .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(), payment=()")))
+            .sessionManagement(m -> m.sessionFixation(f -> f.changeSessionId()).maximumSessions(3))
+            .csrf(c -> c.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> {
                 if (req.getRequestURI().startsWith("/api/")) res.sendError(401);
                 else res.sendRedirect("/login.html");
             }))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/", "/login.html", "/*.html", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/site.webmanifest", "/style.css", "/app.js", "/api/auth/csrf", "/api/auth/login", "/api/offers/**", "/error").permitAll()
+                .requestMatchers("/", "/login.html", "/*.html", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/site.webmanifest", "/style.css", "/app.js", "/api/auth/csrf", "/api/auth/login", "/error").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/offers", "/api/offers/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/university/**").hasRole("UNIVERSITY")
                 .requestMatchers("/api/company/**").hasRole("COMPANY")
