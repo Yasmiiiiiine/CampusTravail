@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "build": "esbuild vercel-site/ui-moments.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=vercel-site/ui-moments.bundle.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}
