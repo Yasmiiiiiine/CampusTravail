@@ -125,3 +125,23 @@
     });
   });
 })();
+
+  /* Interactions sur les vrais contrôles de la plateforme */
+  if (!reduced) {
+    document.querySelectorAll('.offer-card,.candidate-card,.application-card').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        if (e.pointerType !== 'mouse') return;
+        var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(700px) rotateX('+(-y*2.5)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform='';});
+    });
+  }
+  document.querySelectorAll('.step-btn,.nav-item,.tab').forEach(function(control){
+    control.addEventListener('click',function(){
+      control.classList.remove('component-pulse');void control.offsetWidth;control.classList.add('component-pulse');
+    });
+  });
+  document.querySelectorAll('input[type=range]').forEach(function(range){
+    range.addEventListener('input',function(){range.style.setProperty('--range-progress',range.value+'%');});
+  });
