@@ -228,3 +228,29 @@ tbody tr:hover{background:#f6fafc}
   .reveal,.hero-copy>*{opacity:1!important;transform:none!important;translate:0 0!important}
   html{scroll-behavior:auto}
 }
+
+/* Effets des composants du produit Campus Travail */
+:where(.search,.filter-form input,.filter-form select,.field input,.field textarea,.field select){
+  transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease),background-color .24s var(--ease);
+}
+:where(.search,.filter-form input,.filter-form select,.field input,.field textarea,.field select):focus-within,
+:where(.filter-form input,.filter-form select,.field input,.field textarea,.field select):focus{
+  border-color:#60bcb1;box-shadow:0 0 0 4px #16a8951c,0 8px 22px #102d4b0c;transform:translateY(-1px);outline:0;
+}
+.search:focus-within>span{color:var(--teal);animation:component-search .55s var(--ease)}
+@keyframes component-search{50%{transform:scale(1.22) rotate(-8deg)}}
+:where(button,.button,.btn,.outline,.tab,.nav-item,.link-button){-webkit-tap-highlight-color:transparent}
+:where(button,.button,.btn,.outline,.tab,.nav-item,.link-button):active{filter:brightness(.96)}
+:where(input[type=checkbox],input[type=radio]){accent-color:var(--teal);transition:scale .2s var(--ease)}
+:where(input[type=checkbox],input[type=radio]):checked{animation:component-check .35s var(--ease)}
+@keyframes component-check{50%{scale:1.25}}
+:where(input[type=range]){accent-color:var(--teal);cursor:grab}
+:where(input[type=range]):active{cursor:grabbing}
+.offer-card,.candidate-card,.application-card{transform-style:preserve-3d;will-change:transform}
+.filter-form label:focus-within{color:var(--blue)}
+:where(.tag,.state,.status,.demo-chip){transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+:where(.tag,.state,.status,.demo-chip):hover{transform:translateY(-2px);box-shadow:0 5px 12px #102d4b12}
+:where(.step-btn,.nav-item,.tab){position:relative;overflow:hidden}
+:where(.step-btn,.nav-item,.tab).component-pulse{animation:component-pulse .42s var(--ease)}
+@keyframes component-pulse{50%{filter:brightness(1.08);box-shadow:0 0 0 4px #16a8951b}}
+@media(prefers-reduced-motion:reduce){.offer-card,.candidate-card,.application-card{will-change:auto}}
