@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { ReactNode } from "react";
-import { BarChart, FabMenu, FilterChips, GridListToggle, ProgressBar, ReactionsBar, SemiGauge, StepTrack, enhanceSortableTable, notify, useReducedMotion } from "./index";
+import * as UM from "./index";
 
-/** Monte un composant React dans un nouvel élément et renvoie cet élément. */
+/* ───────── Utilitaires de montage ───────── */
 function mount(parent: Element | null, node: ReactNode, tag: keyof HTMLElementTagNameMap = "div", className = ""): HTMLElement | null {
   if (!parent) return null;
   const host = document.createElement(tag);
@@ -12,28 +12,44 @@ function mount(parent: Element | null, node: ReactNode, tag: keyof HTMLElementTa
   createRoot(host).render(node);
   return host;
 }
+function mountAfter(ref: Element | null, node: ReactNode, className = "umx-host"): HTMLElement | null {
+  if (!ref) return null;
+  const host = document.createElement("div");
+  host.className = className;
+  ref.insertAdjacentElement("afterend", host);
+  createRoot(host).render(node);
+  return host;
+}
+/** Carte titrée, montée à la fin d'un conteneur (une seule fois grâce à `key`). */
+function mountPanel(parent: Element | null, key: string, title: string, node: ReactNode, note?: string): void {
+  if (!parent || parent.querySelector(`[data-umx-panel="${key}"]`)) return;
+  const host = mount(parent, (
+    <section className="umx-panel umx-extra">
+      <h3>{title}{note && <small className="umx-note">{note}</small>}</h3>
+      <div className="umx-stack">{node}</div>
+    </section>
+  ), "div");
+  host?.setAttribute("data-umx-panel", key);
+}
+const $ = <T extends Element = HTMLElement>(sel: string): T | null => document.querySelector<T>(sel);
+const page = location.pathname.toLowerCase();
+const isPage = (name: string) => page.endsWith(name);
 
-/** Ctrl/⌘ + K place le focus dans un champ de recherche existant. */
+/* ───────── Éléments globaux ───────── */
 function SearchShortcut({ input }: { input: HTMLInputElement }) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); input.focus(); }
-    };
+    const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); input.focus(); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [input]);
   return null;
 }
-
-/** Tableau HTML existant rendu triable. */
 function SortableEnhancer({ table }: { table: HTMLTableElement }) {
-  useEffect(() => enhanceSortableTable(table), [table]);
+  useEffect(() => UM.enhanceSortableTable(table), [table]);
   return null;
 }
-
-/** Effets sur le DOM existant : inclinaison des cartes et boutons magnétiques (désactivés si mouvement réduit). */
 function PointerEffects() {
-  const reduced = useReducedMotion();
+  const reduced = UM.useReducedMotion();
   useEffect(() => {
     if (reduced) return;
     const cleanups: Array<() => void> = [];
@@ -50,106 +66,359 @@ function PointerEffects() {
       card.addEventListener("pointerleave", leave);
       cleanups.push(() => { card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", leave); });
     });
-    document.querySelectorAll<HTMLElement>(".hero-stage .button,.hero-stage a.primary,.header-actions .outline").forEach((btn) => {
-      const move = (e: PointerEvent) => {
-        if (e.pointerType === "touch") return;
-        const r = btn.getBoundingClientRect();
-        btn.style.setProperty("--mag-x", (e.clientX - r.left - r.width / 2) * 0.08 + "px");
-        btn.style.setProperty("--mag-y", (e.clientY - r.top - r.height / 2) * 0.08 + "px");
-      };
-      const leave = () => { btn.style.removeProperty("--mag-x"); btn.style.removeProperty("--mag-y"); };
-      btn.addEventListener("pointermove", move);
-      btn.addEventListener("pointerleave", leave);
-      cleanups.push(() => { btn.removeEventListener("pointermove", move); btn.removeEventListener("pointerleave", leave); });
-    });
-    document.querySelector(".hero-stage h1")?.classList.add("um-text-reveal");
+    $(".hero-stage h1")?.classList.add("um-text-reveal");
     return () => cleanups.forEach((fn) => fn());
   }, [reduced]);
   return null;
 }
 
-/* ───── Accueil : recherche d'offres ───── */
-function initHome() {
-  const search = document.querySelector<HTMLInputElement>("#search");
-  const grid = document.querySelector<HTMLElement>("#offerGrid");
-  const heading = document.querySelector(".offers-section .section-heading");
-  if (!grid || !heading) return;
-  if (search) mount(search.parentElement, <SearchShortcut input={search} />, "span");
-  const bar = document.createElement("div");
-  bar.className = "umx-host";
-  heading.insertAdjacentElement("afterend", bar);
-  createRoot(bar).render(
-    <>
-      <FilterChips
-        label="Filtres des offres"
-        options={["Alger", "Blida", "Oran", "CDI", "CDD"]}
-        onChange={(values) => { if (search) { search.value = values.join(" "); search.dispatchEvent(new Event("input", { bubbles: true })); } }}
-      />
-      <GridListToggle target={grid} />
-    </>,
+/** Indicateur de chargement affiché brièvement quand on change de vue (Radar, Orbit, Ring Dots, Pulse Dots, Spinner, Breath Orb, Skeleton). */
+type LoaderKind = "radar" | "orbit" | "ring" | "pulse" | "spinner" | "breath" | "skeleton";
+const LOADER_BY_VIEW: Record<string, LoaderKind> = {
+  "view-profiles": "radar", "view-dashboard": "skeleton", "view-offers": "ring", "view-applications": "pulse",
+  "view-messages": "orbit", "view-settings": "breath", "view-verification": "spinner", "view-students": "pulse", "view-overview": "skeleton",
+};
+function LoaderOverlay() {
+  const [kind, setKind] = useState<LoaderKind | null>(null);
+  const reduced = UM.useReducedMotion();
+  useEffect(() => {
+    let timer = 0;
+    const show = (k: LoaderKind, ms = 650) => { if (reduced) return; setKind(k); window.clearTimeout(timer); timer = window.setTimeout(() => setKind(null), ms); };
+    const observer = new MutationObserver((records) => {
+      for (const r of records) {
+        const el = r.target as Element;
+        if (el.classList.contains("view") && el.classList.contains("active")) show(LOADER_BY_VIEW[el.id] ?? "pulse");
+      }
+    });
+    document.querySelectorAll(".view").forEach((v) => observer.observe(v, { attributes: true, attributeFilter: ["class"] }));
+    const onStep = (e: Event) => { if ((e.target as Element).closest("#steps")) show("pulse", 450); };
+    document.addEventListener("click", onStep);
+    return () => { observer.disconnect(); document.removeEventListener("click", onStep); window.clearTimeout(timer); };
+  }, [reduced]);
+  if (!kind) return null;
+  const label = { radar: "Recherche en cours", orbit: "Chargement", ring: "Chargement des offres", pulse: "Chargement", spinner: "Vérification", breath: "Chargement", skeleton: "Chargement des indicateurs" }[kind];
+  return (
+    <div className="umx-loader" role="status" aria-label={label}>
+      <div>
+        {kind === "radar" && <UM.RadarScan />}
+        {kind === "orbit" && <UM.OrbitLoader />}
+        {kind === "ring" && <UM.RingDots />}
+        {kind === "pulse" && <UM.PulseDots />}
+        {kind === "spinner" && <UM.RadialSpinner />}
+        {kind === "breath" && <UM.BreathRings />}
+        {kind === "skeleton" && <div style={{ width: 240 }}><UM.SkeletonCard lines={3} /></div>}
+        <span>{label}…</span>
+      </div>
+    </div>
   );
-  const decorate = () => grid.querySelectorAll<HTMLElement>(".offer-card").forEach((card) => {
-    const footer = card.querySelector(".offer-bottom") ?? card;
-    if (footer.querySelector(".umx-reaction-host")) return;
-    mount(footer, <ReactionsBar />, "span", "umx-reaction-host");
-  });
-  decorate();
-  new MutationObserver(decorate).observe(grid, { childList: true });
 }
 
-/* ───── Espace étudiant : progression du dossier ───── */
+/** Barre d'onglets fixe sur mobile : navigation entre les espaces. */
+function MobileTabs() {
+  const tabs = [
+    { id: "index.html", label: "Accueil", icon: "⌂" },
+    { id: "etudiant.html", label: "Étudiant", icon: "☺" },
+    { id: "entreprise.html", label: "Entreprise", icon: "▤" },
+    { id: "universite.html", label: "Université", icon: "✎" },
+  ];
+  const current = Math.max(0, tabs.findIndex((t) => isPage(t.id)));
+  return <UM.TabBar tabs={tabs} initial={current} label="Espaces de la plateforme" onChange={(t) => { if (!isPage(t.id)) location.href = t.id; }} />;
+}
+
+function StatusFooter() {
+  return (
+    <div className="umx-status" aria-label="État du service de démonstration">
+      <UM.WifiStatus searching={false} /><UM.SignalBars strength={4} label="Disponibilité du service" /><small>Démo en ligne</small>
+    </div>
+  );
+}
+
+/** Assistant profil (aperçu local) : dictée + analyse. */
+function AssistantPreview() {
+  const [listening, setListening] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "thinking" | "done">("idle");
+  const later = UM.useTimeouts();
+  const analyse = () => { setPhase("thinking"); later(() => { setPhase("done"); UM.notify("Analyse terminée (aperçu)", "info"); }, 1800); };
+  return (
+    <div className="umx-assistant">
+      <div className="umx-assistant-voice">
+        <UM.VoiceOrb listening={listening} />
+        <UM.WaveBars active={listening} />
+        <button type="button" className="umx-btn-ghost" aria-pressed={listening} onClick={() => setListening(!listening)}>{listening ? "Arrêter la dictée" : "Dicter ma présentation"}</button>
+      </div>
+      <div className="umx-assistant-run">
+        <UM.MagneticButton label="Analyser mon profil" onClick={analyse} />
+        {phase === "thinking" && <UM.ThinkingIndicator />}
+        {phase === "done" && <p role="status">Points forts détectés : compétences techniques claires, ajoutez 2 réalisations chiffrées. <small>(Aperçu : aucune IA réelle n'est appelée.)</small></p>}
+      </div>
+    </div>
+  );
+}
+
+/** Conversation locale : envoi, indicateur de frappe, conversations balayables. */
+function ChatPreview() {
+  const [typing, setTyping] = useState(false);
+  const later = UM.useTimeouts();
+  return (
+    <div className="umx-stack">
+      <UM.MessageBubbleSender initial={["Bonjour, votre profil nous intéresse. Êtes-vous disponible jeudi ?"]} onSend={() => { setTyping(true); later(() => { setTyping(false); UM.notify("Réponse reçue (simulation)", "info"); }, 1500); }} />
+      {typing && <UM.TypingIndicator label="Le candidat écrit…" />}
+      <UM.SwipeActionRow title="Conversation · Développeur Java Junior" onArchive={() => UM.notify("Conversation archivée")} onDelete={() => UM.notify("Conversation retirée", "info")} />
+      <UM.SwipeActionRow title="Conversation · Analyste cybersécurité" onArchive={() => UM.notify("Conversation archivée")} onDelete={() => UM.notify("Conversation retirée", "info")} />
+    </div>
+  );
+}
+
+/** Préférences : regroupe les contrôles de réglage (aperçu local, rien n'est envoyé). */
+function PreferencesPanel({ withPassword = true }: { withPassword?: boolean }) {
+  return (
+    <div className="umx-prefs">
+      <UM.ToggleSwitch label="Alertes par e-mail" defaultChecked />
+      <UM.ToggleSwitch label="Résumé hebdomadaire" />
+      <UM.AnimatedCheckbox label="Afficher les aides contextuelles" defaultChecked />
+      <UM.EmailField label="E-mail de contact" />
+      {withPassword && <UM.PasswordField label="Nouveau mot de passe" />}
+      <UM.RadioGroup label="Fréquence des notifications" options={[{ id: "now", label: "Immédiate" }, { id: "day", label: "Quotidienne" }, { id: "week", label: "Hebdomadaire" }]} initial="day" />
+      <UM.SegmentedControl label="Langue" segments={["Français", "العربية", "English"]} />
+      <UM.DropdownMenu label="Wilaya" />
+      <UM.ElasticSlider label="Rayon de recherche (km)" />
+      <UM.BulgeVolumeSlider label="Volume des alertes" />
+      <UM.AlignmentControl />
+      <UM.SquircleMorph />
+      <UM.ShapeMorph />
+      <UM.ActionButton label="Enregistrer les préférences" loadingLabel="Enregistrement…" onAction={() => UM.notify("Préférences enregistrées (aperçu local)")} />
+    </div>
+  );
+}
+
+/* ───────── Connexion ───────── */
+function initLogin() {
+  const form = $("#signInForm");
+  if (!form) return;
+  mountAfter(form, (
+    <div className="umx-stack">
+      <p className="umx-note">Vérification en deux étapes (aperçu)</p>
+      <UM.OtpInput onComplete={() => UM.notify("Code accepté (démonstration)")} />
+      <UM.FaceIdScan onVerified={() => UM.notify("Identité vérifiée (démonstration)")} />
+    </div>
+  ), "umx-host umx-login");
+}
+
+/* ───────── Accueil ───────── */
+function FilterBar({ search, grid }: { search: HTMLInputElement | null; grid: HTMLElement }) {
+  const [sheet, setSheet] = useState(false);
+  const setQuery = (value: string) => { if (search) { search.value = value; search.dispatchEvent(new Event("input", { bubbles: true })); } };
+  const sort = (mode: string) => {
+    const cards = Array.from(grid.children) as HTMLElement[];
+    if (mode === "A — Z") cards.sort((a, b) => (a.textContent ?? "").localeCompare(b.textContent ?? "", "fr"));
+    cards.forEach((c) => grid.appendChild(c));
+  };
+  return (
+    <>
+      <UM.FilterChips label="Filtres des offres" options={["Alger", "Blida", "Oran", "CDI", "CDD"]} onChange={(v) => setQuery(v.join(" "))} />
+      <div className="umx-inline">
+        <UM.SegmentedControl label="Tri" segments={["Récentes", "A — Z"]} onChange={(s) => sort(s)} />
+        <button type="button" className="umx-btn-ghost" onClick={() => setSheet(true)}>Plus de filtres</button>
+        <UM.GridListToggle target={grid} />
+      </div>
+      <UM.BottomSheet open={sheet} title="Plus de filtres" onClose={() => setSheet(false)}>
+        <div className="umx-stack">
+          <UM.DropdownMenu label="Wilaya" onSelect={(v) => setQuery(v.startsWith("Toutes") ? "" : v)} />
+          <UM.RadioGroup label="Type de contrat" options={[{ id: "", label: "Tous" }, { id: "CDI", label: "CDI" }, { id: "CDD", label: "CDD" }]} initial="" onChange={(id) => setQuery(id)} />
+        </div>
+      </UM.BottomSheet>
+    </>
+  );
+}
+function initHome() {
+  const search = $<HTMLInputElement>("#search");
+  const grid = $("#offerGrid");
+  const heading = $(".offers-section .section-heading");
+  if (search) mount(search.parentElement, <SearchShortcut input={search} />, "span");
+  if (grid && heading) {
+    mountAfter(heading, <FilterBar search={search} grid={grid} />);
+    const decorate = () => grid.querySelectorAll<HTMLElement>(".offer-card").forEach((card) => {
+      const footer = card.querySelector(".offer-bottom") ?? card;
+      if (footer.querySelector(".umx-reaction-host")) return;
+      mount(footer, <span className="umx-card-actions"><UM.ReactionsBar /><UM.LikeButton initialCount={Math.floor(Math.random() * 40) + 8} label="Enregistrer l'offre" /></span>, "span", "umx-reaction-host");
+    });
+    decorate();
+    new MutationObserver(decorate).observe(grid, { childList: true });
+  }
+  mountAfter($(".trust"), (
+    <div className="umx-stack">
+      <div className="umx-inline"><strong>Entreprises partenaires</strong><UM.DotMatrix /></div>
+      <UM.StoriesStrip />
+      <UM.FollowCard />
+    </div>
+  ));
+  mountAfter($("#espace"), (
+    <div className="umx-stack"><strong>Explorer les espaces</strong><UM.CoverFlow /><UM.TiltCard title="CARTE ÉTUDIANT" footer="Amine B. · USTHB" /></div>
+  ));
+  const privacy = $(".privacy");
+  if (privacy) {
+    const host = document.createElement("section");
+    host.className = "umx-host umx-section";
+    privacy.insertAdjacentElement("beforebegin", host);
+    createRoot(host).render(<div className="umx-stack"><strong>Assistant profil (aperçu)</strong><AssistantPreview /></div>);
+  }
+}
+
+/* ───────── Espace étudiant (contenu redessiné à chaque étape) ───────── */
+function StudentRail() {
+  const [focus, setFocus] = useState(false);
+  useEffect(() => { document.body.classList.toggle("umx-focus", focus); }, [focus]);
+  return (
+    <div className="umx-stack umx-rail">
+      <UM.TiltCard title="CARTE ÉTUDIANT" footer="Amine B. · USTHB" />
+      <UM.BatteryIndicator level={100} label="Candidatures disponibles (5 sur 5)" />
+      <div className="umx-inline"><UM.CloudSync /><UM.SyncButton onSync={() => UM.notify("Dossier à jour")} /></div>
+      <UM.MiniPlayer />
+      <div className="umx-inline"><span>Pause respiration</span><UM.ArcBreath /></div>
+      <div className="umx-inline"><span>Mode focus</span><UM.PullCordSwitch label="Mode focus" onChange={setFocus} /></div>
+    </div>
+  );
+}
+function decorateStudent(content: HTMLElement) {
+  if ($("#phone")) mountPanel(content, "otp", "Vérifier mon numéro (aperçu)", <><UM.OtpInput /><UM.FaceIdScan /></>);
+  if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={71} label="Moyenne (14,2 / 20)" /><UM.PercentRing value={86} label="Crédits validés" /><UM.HeartbeatMonitor bpm={68} label="Activité du dossier" /></div>);
+  if ($("#formationList")) mountPanel(content, "formations", "Suivi des formations", <><UM.QuantityStepper label="Formations visées cette année" initial={2} min={0} max={10} /><UM.StarRating label="Niveau de satisfaction" /></>);
+  if ($("#bio")) mountPanel(content, "prefs", "Préférences de recherche (aperçu)", <><UM.RadioGroup /><UM.RangeSlider /><UM.DropdownMenu /><UM.ToggleSwitch label="Profil visible aux entreprises" defaultChecked /><UM.BrightnessSlider label="Niveau de visibilité" initial={70} /><UM.NotchSlider /></>);
+  if ($("#cvFile")) {
+    const native = $<HTMLInputElement>("#cvFile");
+    mountPanel(content, "upload", "Déposer mon CV", <UM.UploadButton onFile={(file) => {
+      window.setTimeout(() => {
+        if (!native) return;
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        native.files = dt.files;
+        native.dispatchEvent(new Event("change", { bubbles: true }));
+      }, 1400);
+    }} />);
+    native?.closest("label")?.setAttribute("hidden", "");
+  }
+  if ($("#offerSearch")) {
+    const input = $<HTMLInputElement>("#offerSearch");
+    mountPanel(content, "offerfilters", "Filtrer les offres", <><UM.FilterChips options={["Alger", "Blida", "Oran", "Stage", "CDI"]} onChange={(v) => { if (input) { input.value = v.join(" "); input.dispatchEvent(new Event("input", { bubbles: true })); } }} /><UM.SearchBar onSearch={(q) => { if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); } }} /></>);
+  }
+  if ($("#submit")) {
+    mountPanel(content, "interview", "Disponibilités pour un entretien (aperçu)", <><UM.DayPicker /><UM.PlainPicker /><UM.StarRating label="Votre avis sur la démo" /></>);
+    const btn = $("#submit");
+    if (btn && !btn.dataset.umx) { btn.dataset.umx = "1"; btn.addEventListener("click", () => UM.notify("Simulation envoyée (aucune candidature réelle)", "info")); }
+  }
+}
 function initStudent() {
-  const rail = document.querySelector<HTMLElement>("#steps");
+  const rail = $<HTMLElement>("#steps");
   if (rail) {
     const buttons = Array.from(rail.querySelectorAll<HTMLButtonElement>("button"));
-    const host = document.createElement("div");
-    host.className = "umx-host";
-    rail.insertAdjacentElement("afterend", host);
-    createRoot(host).render(<StepTrack steps={buttons.map((b) => (b.textContent ?? "Étape").trim().slice(0, 14))} initial={Math.max(0, buttons.findIndex((b) => b.classList.contains("active")))} onChange={(i) => buttons[i]?.click()} />);
+    mountAfter(rail, <UM.StepTrack steps={buttons.map((b) => (b.textContent ?? "Étape").replace(/^\S+\s*/, "").slice(0, 14) || "Étape")} initial={Math.max(0, buttons.findIndex((b) => b.classList.contains("active")))} onChange={(i) => buttons[i]?.click()} />);
+    const aside = rail.closest("aside");
+    mount(aside, <StudentRail />, "div");
   }
-  const percent = document.querySelector<HTMLElement>("#percent");
-  if (percent) {
-    const value = parseInt(percent.textContent ?? "0", 10) || 0;
-    mount(percent.closest(".progress-box")?.parentElement ?? null, <ProgressBar label="Dossier complété" current={Math.round((value / 100) * 7)} total={7} />);
+  const percent = $("#percent");
+  if (percent) mount(percent.closest(".progress-box")?.parentElement ?? null, <UM.ProgressBar label="Dossier complété" current={Math.round(((parseInt(percent.textContent ?? "0", 10) || 0) / 100) * 7)} total={7} />);
+  const content = $("#content");
+  if (content) {
+    let pending = 0;
+    const run = () => { window.clearTimeout(pending); pending = window.setTimeout(() => decorateStudent(content), 30); };
+    new MutationObserver(run).observe(content, { childList: true });
+    run();
   }
 }
 
-/* ───── Espace entreprise ───── */
+/* ───────── Espace entreprise ───────── */
+function CompanyOverview() {
+  return (
+    <div className="umx-cards">
+      <UM.LineChart title="Vues des offres" />
+      <UM.SemiGauge value={64} label="Taux de réponse" />
+      <UM.PercentRing value={62} label="Offres pourvues" />
+      <UM.HeartbeatMonitor bpm={74} label="Activité du recrutement" />
+      <UM.DotMatrix />
+    </div>
+  );
+}
+function ResetGuard() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const btn = $<HTMLElement>("#resetDemo, #resetUniversity");
+    if (!btn) return;
+    let confirmed = false;
+    const intercept = (e: Event) => {
+      if (confirmed) { confirmed = false; return; }
+      e.stopImmediatePropagation(); e.preventDefault(); setOpen(true);
+    };
+    btn.addEventListener("click", intercept, true);
+    (window as unknown as { __umxConfirm: () => void }).__umxConfirm = () => { confirmed = true; btn.click(); };
+    return () => btn.removeEventListener("click", intercept, true);
+  }, []);
+  return <UM.DialogModal open={open} title="Réinitialiser la démonstration ?" description="Toutes les actions fictives enregistrées dans ce navigateur seront effacées." confirmLabel="Réinitialiser" onCancel={() => setOpen(false)} onConfirm={() => { setOpen(false); (window as unknown as { __umxConfirm: () => void }).__umxConfirm(); }} />;
+}
 function initCompany() {
-  const table = document.querySelector<HTMLTableElement>("#recentCandidates table");
+  const table = $<HTMLTableElement>("#recentCandidates table");
   if (table) mount(table.parentElement, <SortableEnhancer table={table} />, "span");
-  const firstStat = document.querySelector("#stats article");
-  if (firstStat) mount(firstStat, <BarChart data={[2, 5, 3, 7, 4, 6, 8].map((value, i) => ({ label: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"][i], value }))} title="Candidatures sur 7 jours" />, "div");
-  const openOffer = document.querySelector<HTMLButtonElement>("#openOfferForm");
-  if (openOffer) {
-    mount(document.body, (
-      <FabMenu
-        label="Actions rapides"
-        actions={[
-          { id: "offer", label: "Publier une offre", icon: "✎", onSelect: () => openOffer.click() },
-          { id: "profiles", label: "Chercher un profil", icon: "⌕", onSelect: () => document.querySelector<HTMLElement>('[data-view="profiles"],[href="#profiles"]')?.click() },
-        ]}
-      />
-    ), "div", "umx-fab-dock");
-  }
+  const firstStat = $("#stats article");
+  if (firstStat) mount(firstStat, <UM.BarChart data={[2, 5, 3, 7, 4, 6, 8].map((value, i) => ({ label: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"][i], value }))} title="Candidatures sur 7 jours" />, "div");
+  mountAfter($(".dashboard-grid"), <CompanyOverview />, "umx-host umx-section");
+  const openOffer = $<HTMLButtonElement>("#openOfferForm");
+  mount(document.body, (
+    <UM.FabMenu label="Actions rapides" actions={[
+      { id: "offer", label: "Publier une offre", icon: "✎", onSelect: () => openOffer?.click() },
+      { id: "profiles", label: "Chercher un profil", icon: "⌕", onSelect: () => $<HTMLElement>('[data-view="profiles"],[data-jump="profiles"]')?.click() },
+    ]} />
+  ), "div", "umx-fab-dock");
+  mountPanel($("#offerForm")?.parentElement ?? $("#view-offers"), "offeropts", "Options de l'offre (aperçu)", <><UM.QuantityStepper /><UM.RadioGroup /><UM.RangeSlider /><UM.DayPicker /></>);
+  mountPanel($("#view-profiles"), "profileopts", "Affiner la recherche (aperçu)", <><UM.RangeSlider min={0} max={10} step={1} unit="ans" initialRange={[1, 5]} gap={1} /><UM.NotchSlider /><UM.FilterChips options={["Disponible", "Diplôme vérifié", "Alger", "Oran"]} /></>);
+  mountPanel($("#view-applications"), "pipeline", "Parcours de recrutement", <><UM.StepTrack steps={["Reçue", "Étude", "Admis", "Entretien", "Embauché"]} initial={2} /><UM.ProgressBar label="Candidatures traitées" current={7} total={12} /><UM.StarRating label="Évaluer le candidat" /></>);
+  const messages = $("#view-messages");
+  if (messages) mountPanel(messages, "chat", "Messagerie (aperçu local)", <ChatPreview />);
+  mountPanel($("#view-settings"), "prefs", "Préférences (aperçu)", <PreferencesPanel />);
+  mount(document.body, <ResetGuard />, "span");
 }
 
-/* ───── Espace université ───── */
+/* ───────── Espace université ───────── */
+function UniversityOverview() {
+  return (
+    <div className="umx-cards">
+      <UM.SemiGauge value={78} label="Taux de vérification" />
+      <UM.LineChart title="Diplômes vérifiés" values={[12, 18, 15, 24, 30, 28, 36]} unit="dossiers" />
+      <UM.BarChart title="Dossiers par jour" unit="dossiers" />
+      <UM.PercentRing value={84} label="Dossiers traités" />
+      <UM.HeartbeatMonitor bpm={66} label="Activité de vérification" />
+    </div>
+  );
+}
 function initUniversity() {
-  const table = document.querySelector<HTMLTableElement>("#view-students table, .view.active table");
+  const table = $<HTMLTableElement>("#view-students table");
   if (table) mount(table.parentElement, <SortableEnhancer table={table} />, "span");
-  const stats = document.querySelector("#universityStats");
-  if (stats) mount(stats.parentElement, <SemiGauge value={78} label="Taux de vérification" />, "div", "umx-host");
+  const heading = $("#view-students .view-heading");
+  mountAfter(heading, <UM.SearchBar placeholder="Rechercher un étudiant…" onSearch={(q) => {
+    const needle = q.toLowerCase();
+    document.querySelectorAll<HTMLElement>("#studentRows tr, #studentRows > *").forEach((row) => { row.hidden = !!needle && !(row.textContent ?? "").toLowerCase().includes(needle); });
+  }} />);
+  mountAfter($("#universityStats"), <UniversityOverview />, "umx-host umx-section");
+  mountPanel($("#view-verification"), "verif", "Vérification (aperçu)", <><UM.StepTrack steps={["Dépôt", "Contrôle", "Validation", "Publié"]} initial={1} /><UM.QuantityStepper label="Dossiers par lot" initial={5} min={1} max={25} /></>);
+  mountPanel($("#view-settings"), "prefs", "Préférences (aperçu)", <PreferencesPanel withPassword={false} />);
+  $("#verificationCards")?.addEventListener("click", (e) => { if ((e.target as Element).closest("button")) UM.notify("Dossier traité (simulation)", "info"); });
+  mount(document.body, <ResetGuard />, "span");
 }
 
+/* ───────── Initialisation ───────── */
 function init() {
-  const page = location.pathname.toLowerCase();
-  if (page.endsWith("etudiant.html")) initStudent();
-  else if (page.endsWith("entreprise.html")) initCompany();
-  else if (page.endsWith("universite.html")) initUniversity();
+  if (!isPage("connexion.html") && (isPage("etudiant.html") || isPage("entreprise.html") || isPage("universite.html"))) UM.applyTheme("dark");
+  if (isPage("connexion.html")) initLogin();
+  else if (isPage("etudiant.html")) initStudent();
+  else if (isPage("entreprise.html")) initCompany();
+  else if (isPage("universite.html")) initUniversity();
   else initHome();
   mount(document.body, <PointerEffects />, "span");
-  (window as unknown as { campusNotify: typeof notify }).campusNotify = notify;
+  mount(document.body, <LoaderOverlay />, "div");
+  if (!isPage("connexion.html")) {
+    mount($(".header-actions, .topbar, header.header, header"), <UM.CountBadgeButton initial={3} label="Notifications" onClick={() => UM.notify("Nouvelle notification (démo)", "info")} />, "span", "umx-bell");
+    mount(document.body, <MobileTabs />, "nav", "umx-tabbar-dock");
+    mount($("footer"), <StatusFooter />, "div");
+  }
+  (window as unknown as { campusNotify: typeof UM.notify }).campusNotify = UM.notify;
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
 else init();
