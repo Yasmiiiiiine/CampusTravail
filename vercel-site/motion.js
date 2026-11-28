@@ -124,7 +124,6 @@
       panel.classList.add('panel-enter');
     });
   });
-})();
 
   /* Interactions sur les vrais contrôles de la plateforme */
   if (!reduced) {
@@ -145,3 +144,4 @@
   document.querySelectorAll('input[type=range]').forEach(function(range){
     range.addEventListener('input',function(){range.style.setProperty('--range-progress',range.value+'%');});
   });
+})();

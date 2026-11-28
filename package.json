@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "build": "esbuild vercel-site/ui-moments.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=vercel-site/ui-moments.bundle.js"
+    "build": "esbuild vercel-site-src/ui-moments/app.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=vercel-site/ui-moments.bundle.js && esbuild vercel-site-src/ui-moments/showcase.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=vercel-site/ui-moments-showcase.bundle.js"
   },
   "dependencies": {
     "react": "^18.3.1",

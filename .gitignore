@@ -7,3 +7,5 @@ nbproject/private/
 *.iml
 uploads/
 campus-travail-cv-private/
+node_modules/
+vercel-site/*.bundle.js
