@@ -1,7 +1,11 @@
 /* Campus Travail — widgets : onglets extensibles et connexion */
 (function () {
   'use strict';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tr(map) {
+    var lang = (window.ctPreferences && window.ctPreferences.getLang()) || 'fr';
+    return map[lang] || map.fr;
+  }
 
   /* ---------- Onglets extensibles ---------- */
   var xtabs = document.querySelector('.xtabs');
@@ -49,17 +53,42 @@
       var btn = signIn.querySelector('.signin-submit');
       var label = btn.querySelector('span');
       btn.disabled = true;
-      label.textContent = 'Connexion…';
+      label.textContent = tr({ fr: 'Connexion…', en: 'Signing in…', ar: 'جاري تسجيل الدخول…' });
       setTimeout(function () {
         btn.disabled = false;
-        label.textContent = 'Se connecter';
-        showToast('Connexion de démonstration réussie — aucun compte réel n\u2019est utilisé.');
+        label.textContent = tr({ fr: 'Se connecter', en: 'Sign in', ar: 'تسجيل الدخول' });
+        showToast(tr({
+          fr: 'Connexion de démonstration réussie — aucun compte réel n\u2019est utilisé.',
+          en: 'Demo sign-in succeeded — no real account is used.',
+          ar: 'نجح تسجيل الدخول التجريبي — لم يُستخدم أي حساب حقيقي.'
+        }));
       }, 900);
     });
+    var demoMsgMap = {
+      "Google : démonstration uniquement, aucun compte réel n'est utilisé.": {
+        en: 'Google: demo only, no real account is used.',
+        ar: 'Google: للعرض التجريبي فقط، لا يُستخدم أي حساب حقيقي.'
+      },
+      "GitHub : démonstration uniquement, aucun compte réel n'est utilisé.": {
+        en: 'GitHub: demo only, no real account is used.',
+        ar: 'GitHub: للعرض التجريبي فقط، لا يُستخدم أي حساب حقيقي.'
+      },
+      "Mot de passe oublié : démonstration uniquement.": {
+        en: 'Forgot password: demo only.',
+        ar: 'نسيت كلمة المرور: للعرض التجريبي فقط.'
+      },
+      "Inscription : passez par les espaces Étudiant, Entreprise ou Université (démonstration).": {
+        en: 'Sign up: use the Student, Company or University demo portals.',
+        ar: 'إنشاء حساب: انتقل عبر فضاء الطالب أو المؤسسة أو الجامعة (عرض تجريبي).'
+      }
+    };
     document.querySelectorAll('[data-demo]').forEach(function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
-        showToast(el.getAttribute('data-demo'));
+        var raw = el.getAttribute('data-demo');
+        var lang = (window.ctPreferences && window.ctPreferences.getLang()) || 'fr';
+        var msg = (demoMsgMap[raw] && demoMsgMap[raw][lang]) || raw;
+        showToast(msg);
       });
     });
   }

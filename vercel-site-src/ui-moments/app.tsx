@@ -163,6 +163,13 @@ function ChatPreview() {
 
 /** Préférences : regroupe les contrôles de réglage (aperçu local, rien n'est envoyé). */
 function PreferencesPanel({ withPassword = true }: { withPassword?: boolean }) {
+  const ctPrefs = (window as unknown as {
+    ctPreferences?: {
+      getLang: () => string;
+      setLang: (l: string) => void;
+      setTheme: (t: "light" | "dark") => void;
+    };
+  }).ctPreferences;
   return (
     <div className="umx-prefs">
       <UM.ToggleSwitch label="Alertes par e-mail" defaultChecked />
@@ -171,7 +178,12 @@ function PreferencesPanel({ withPassword = true }: { withPassword?: boolean }) {
       <UM.EmailField label="E-mail de contact" />
       {withPassword && <UM.PasswordField label="Nouveau mot de passe" />}
       <UM.RadioGroup label="Fréquence des notifications" options={[{ id: "now", label: "Immédiate" }, { id: "day", label: "Quotidienne" }, { id: "week", label: "Hebdomadaire" }]} initial="day" />
-      <UM.SegmentedControl label="Langue" segments={["Français", "العربية", "English"]} />
+      <UM.ThemeSwitch onChange={(next) => ctPrefs?.setTheme(next)} />
+      <UM.SegmentedControl
+        label="Langue"
+        segments={["Français", "العربية", "English"]}
+        onChange={(seg) => ctPrefs?.setLang(seg === "العربية" ? "ar" : seg === "English" ? "en" : "fr")}
+      />
       <UM.DropdownMenu label="Wilaya" />
       <UM.ElasticSlider label="Rayon de recherche (km)" />
       <UM.ActionButton label="Enregistrer les préférences" loadingLabel="Enregistrement…" onAction={() => UM.notify("Préférences enregistrées (aperçu local)")} />
