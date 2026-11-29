@@ -271,7 +271,7 @@ function StudentRail() {
 }
 function decorateStudent(content: HTMLElement) {
   if ($("#phone")) mountPanel(content, "otp", "Vérifier mon numéro (aperçu)", <><UM.OtpInput /><UM.FaceIdScan /></>);
-  if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={71} label="Moyenne (14,2 / 20)" /><UM.PercentRing value={86} label="Crédits validés" /><UM.HeartbeatMonitor bpm={68} label="Activité du dossier" /></div>);
+  if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={71} label="Moyenne (14,2 / 20)" /><UM.HeartbeatMonitor bpm={68} label="Activité du dossier" /></div>);
   if ($("#offerSearch")) {
     const input = $<HTMLInputElement>("#offerSearch");
     mountPanel(content, "offerfilters", "Filtrer les offres", <><UM.FilterChips options={["Alger", "Blida", "Oran", "Stage", "CDI"]} onChange={(v) => { if (input) { input.value = v.join(" "); input.dispatchEvent(new Event("input", { bubbles: true })); } }} /><UM.SearchBar onSearch={(q) => { if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); } }} /></>);
@@ -305,7 +305,6 @@ function CompanyOverview() {
     <div className="umx-cards">
       <UM.LineChart title="Vues des offres" />
       <UM.SemiGauge value={64} label="Taux de réponse" />
-      <UM.PercentRing value={62} label="Offres pourvues" />
       <UM.HeartbeatMonitor bpm={74} label="Activité du recrutement" />
       <UM.DotMatrix />
     </div>
@@ -356,7 +355,6 @@ function UniversityOverview() {
       <UM.SemiGauge value={78} label="Taux de vérification" />
       <UM.LineChart title="Diplômes vérifiés" values={[12, 18, 15, 24, 30, 28, 36]} unit="dossiers" />
       <UM.BarChart title="Dossiers par jour" unit="dossiers" />
-      <UM.PercentRing value={84} label="Dossiers traités" />
       <UM.HeartbeatMonitor bpm={66} label="Activité de vérification" />
     </div>
   );
