@@ -125,14 +125,6 @@ function MobileTabs() {
   return <UM.TabBar tabs={tabs} initial={current} label="Espaces de la plateforme" onChange={(t) => { if (!isPage(t.id)) location.href = t.id; }} />;
 }
 
-function StatusFooter() {
-  return (
-    <div className="umx-status" aria-label="État du service de démonstration">
-      <UM.WifiStatus searching={false} /><UM.SignalBars strength={4} label="Disponibilité du service" /><small>Démo en ligne</small>
-    </div>
-  );
-}
-
 /** Assistant profil (aperçu local) : dictée + analyse. */
 function AssistantPreview() {
   const [listening, setListening] = useState(false);
@@ -305,8 +297,6 @@ function CompanyOverview() {
     <div className="umx-cards">
       <UM.LineChart title="Vues des offres" />
       <UM.SemiGauge value={64} label="Taux de réponse" />
-      <UM.HeartbeatMonitor bpm={74} label="Activité du recrutement" />
-      <UM.DotMatrix />
     </div>
   );
 }
@@ -329,8 +319,6 @@ function ResetGuard() {
 function initCompany() {
   const table = $<HTMLTableElement>("#recentCandidates table");
   if (table) mount(table.parentElement, <SortableEnhancer table={table} />, "span");
-  const firstStat = $("#stats article");
-  if (firstStat) mount(firstStat, <UM.BarChart data={[2, 5, 3, 7, 4, 6, 8].map((value, i) => ({ label: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"][i], value }))} title="Candidatures sur 7 jours" />, "div");
   mountAfter($(".dashboard-grid"), <CompanyOverview />, "umx-host umx-section");
   const openOffer = $<HTMLButtonElement>("#openOfferForm");
   mount(document.body, (
@@ -352,10 +340,8 @@ function initCompany() {
 function UniversityOverview() {
   return (
     <div className="umx-cards">
-      <UM.SemiGauge value={78} label="Taux de vérification" />
       <UM.LineChart title="Diplômes vérifiés" values={[12, 18, 15, 24, 30, 28, 36]} unit="dossiers" />
-      <UM.BarChart title="Dossiers par jour" unit="dossiers" />
-      <UM.HeartbeatMonitor bpm={66} label="Activité de vérification" />
+      <UM.SemiGauge value={78} label="Taux de vérification" />
     </div>
   );
 }
@@ -376,7 +362,6 @@ function initUniversity() {
 
 /* ───────── Initialisation ───────── */
 function init() {
-  if (!isPage("connexion.html") && (isPage("etudiant.html") || isPage("entreprise.html") || isPage("universite.html"))) UM.applyTheme("dark");
   if (isPage("connexion.html")) initLogin();
   else if (isPage("etudiant.html")) initStudent();
   else if (isPage("entreprise.html")) initCompany();
@@ -387,7 +372,6 @@ function init() {
   if (!isPage("connexion.html")) {
     mount($(".header-actions, .topbar, header.header, header"), <UM.CountBadgeButton initial={3} label="Notifications" onClick={() => UM.notify("Nouvelle notification (démo)", "info")} />, "span", "umx-bell");
     mount(document.body, <MobileTabs />, "nav", "umx-tabbar-dock");
-    mount($("footer"), <StatusFooter />, "div");
   }
   (window as unknown as { campusNotify: typeof UM.notify }).campusNotify = UM.notify;
 }
