@@ -121,3 +121,11 @@ main>.umx-host,main>.umx-section{box-sizing:border-box;width:min(1180px,calc(100
 @media(max-width:700px){.umx-section .umx-cards{grid-template-columns:1fr}}
 [data-umx-panel]{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
 .umx-section .umx-line svg{max-height:150px}.umx-line-dot{r:3px}
+/* Connexion : deuxième étape */
+.umx-login:empty{display:none}.umx-login{margin-top:14px}
+.umx-second-step{padding:16px;border:1px solid var(--umx-line);border-radius:14px;background:var(--umx-soft,#f7f8fa);animation:umxPop .25s ease-out}
+.umx-second-step strong{display:block;font-size:13px;color:var(--umx-ink)}.umx-second-step small{display:block;margin-top:2px;font-size:11.5px;color:var(--umx-muted)}
+.umx-second-step .umx-otp{justify-content:center}.umx-second-step .umx-otp input{max-width:44px;height:48px;background:#fff}
+.umx-second-step .umx-faceid{width:100%;height:44px;border-radius:12px;display:flex;gap:8px;font-size:16px;background:#fff}
+.umx-second-step .umx-faceid::after{content:"Vérifier avec Face ID";font:600 13px var(--font-ui,system-ui)}
+.umx-second-step .umx-faceid.is-verified::after{content:"Identité vérifiée"}.umx-second-step .umx-faceid.is-scanning::after{content:"Analyse…"}

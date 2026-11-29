@@ -180,16 +180,26 @@ function PreferencesPanel({ withPassword = true }: { withPassword?: boolean }) {
 }
 
 /* ───────── Connexion ───────── */
-function initLogin() {
-  const form = $("#signInForm");
-  if (!form) return;
-  mountAfter(form, (
-    <div className="umx-stack">
-      <p className="umx-note">Vérification en deux étapes (aperçu)</p>
+function LoginSecondStep({ form }: { form: HTMLElement }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const on = () => setOpen(true);
+    form.addEventListener("submit", on);
+    return () => form.removeEventListener("submit", on);
+  }, [form]);
+  if (!open) return null;
+  return (
+    <div className="umx-stack umx-second-step" role="region" aria-label="Vérification en deux étapes">
+      <div><strong>Vérification en deux étapes</strong><small>Saisissez le code à 6 chiffres reçu (démonstration)</small></div>
       <UM.OtpInput onComplete={() => UM.notify("Code accepté (démonstration)")} />
       <UM.FaceIdScan onVerified={() => UM.notify("Identité vérifiée (démonstration)")} />
     </div>
-  ), "umx-host umx-login");
+  );
+}
+function initLogin() {
+  const form = $("#signInForm");
+  if (!form) return;
+  mountAfter(form, <LoginSecondStep form={form} />, "umx-login");
 }
 
 /* ───────── Accueil ───────── */
