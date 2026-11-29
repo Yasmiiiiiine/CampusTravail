@@ -182,10 +182,6 @@ function PreferencesPanel({ withPassword = true }: { withPassword?: boolean }) {
       <UM.SegmentedControl label="Langue" segments={["Français", "العربية", "English"]} />
       <UM.DropdownMenu label="Wilaya" />
       <UM.ElasticSlider label="Rayon de recherche (km)" />
-      <UM.BulgeVolumeSlider label="Volume des alertes" />
-      <UM.AlignmentControl />
-      <UM.SquircleMorph />
-      <UM.ShapeMorph />
       <UM.ActionButton label="Enregistrer les préférences" loadingLabel="Enregistrement…" onAction={() => UM.notify("Préférences enregistrées (aperçu local)")} />
     </div>
   );
@@ -266,37 +262,16 @@ function initHome() {
 
 /* ───────── Espace étudiant (contenu redessiné à chaque étape) ───────── */
 function StudentRail() {
-  const [focus, setFocus] = useState(false);
-  useEffect(() => { document.body.classList.toggle("umx-focus", focus); }, [focus]);
   return (
     <div className="umx-stack umx-rail">
       <UM.TiltCard title="CARTE ÉTUDIANT" footer="Amine B. · USTHB" />
-      <UM.BatteryIndicator level={100} label="Candidatures disponibles (5 sur 5)" />
       <div className="umx-inline"><UM.CloudSync /><UM.SyncButton onSync={() => UM.notify("Dossier à jour")} /></div>
-      <UM.MiniPlayer />
-      <div className="umx-inline"><span>Pause respiration</span><UM.ArcBreath /></div>
-      <div className="umx-inline"><span>Mode focus</span><UM.PullCordSwitch label="Mode focus" onChange={setFocus} /></div>
     </div>
   );
 }
 function decorateStudent(content: HTMLElement) {
   if ($("#phone")) mountPanel(content, "otp", "Vérifier mon numéro (aperçu)", <><UM.OtpInput /><UM.FaceIdScan /></>);
   if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={71} label="Moyenne (14,2 / 20)" /><UM.PercentRing value={86} label="Crédits validés" /><UM.HeartbeatMonitor bpm={68} label="Activité du dossier" /></div>);
-  if ($("#formationList")) mountPanel(content, "formations", "Suivi des formations", <><UM.QuantityStepper label="Formations visées cette année" initial={2} min={0} max={10} /><UM.StarRating label="Niveau de satisfaction" /></>);
-  if ($("#bio")) mountPanel(content, "prefs", "Préférences de recherche (aperçu)", <><UM.RadioGroup /><UM.RangeSlider /><UM.DropdownMenu /><UM.ToggleSwitch label="Profil visible aux entreprises" defaultChecked /><UM.BrightnessSlider label="Niveau de visibilité" initial={70} /><UM.NotchSlider /></>);
-  if ($("#cvFile")) {
-    const native = $<HTMLInputElement>("#cvFile");
-    mountPanel(content, "upload", "Déposer mon CV", <UM.UploadButton onFile={(file) => {
-      window.setTimeout(() => {
-        if (!native) return;
-        const dt = new DataTransfer();
-        dt.items.add(file);
-        native.files = dt.files;
-        native.dispatchEvent(new Event("change", { bubbles: true }));
-      }, 1400);
-    }} />);
-    native?.closest("label")?.setAttribute("hidden", "");
-  }
   if ($("#offerSearch")) {
     const input = $<HTMLInputElement>("#offerSearch");
     mountPanel(content, "offerfilters", "Filtrer les offres", <><UM.FilterChips options={["Alger", "Blida", "Oran", "Stage", "CDI"]} onChange={(v) => { if (input) { input.value = v.join(" "); input.dispatchEvent(new Event("input", { bubbles: true })); } }} /><UM.SearchBar onSearch={(q) => { if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); } }} /></>);
@@ -310,8 +285,6 @@ function decorateStudent(content: HTMLElement) {
 function initStudent() {
   const rail = $<HTMLElement>("#steps");
   if (rail) {
-    const buttons = Array.from(rail.querySelectorAll<HTMLButtonElement>("button"));
-    mountAfter(rail, <UM.StepTrack steps={buttons.map((b) => (b.textContent ?? "Étape").replace(/^\S+\s*/, "").slice(0, 14) || "Étape")} initial={Math.max(0, buttons.findIndex((b) => b.classList.contains("active")))} onChange={(i) => buttons[i]?.click()} />);
     const aside = rail.closest("aside");
     mount(aside, <StudentRail />, "div");
   }
