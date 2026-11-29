@@ -132,8 +132,8 @@ export function CoverFlow({ items = ["Université", "Entreprise", "Étudiant", "
         const d = i - center, a = Math.abs(d);
         return (
           <button key={name} type="button" role="option" aria-selected={d === 0} tabIndex={-1} aria-label={name} onClick={() => go(i)}
-            style={{ background: covers[i % covers.length], zIndex: 10 - a, opacity: a > 2 ? 0 : 1 - a * 0.25, transform: `translateX(${d * 34}px) scale(${1 - a * 0.16}) rotateY(${d * -32}deg)` }}>
-            <span>{name.slice(0, 2)}</span>
+            style={{ background: covers[i % covers.length], zIndex: 10 - a, opacity: a > 2 ? 0 : 1 - a * 0.25, transform: `translateX(${d * 52}px) scale(${1 - a * 0.16}) rotateY(${d * -32}deg)` }}>
+            <span>{name}</span>
           </button>
         );
       })}

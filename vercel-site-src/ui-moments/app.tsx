@@ -238,25 +238,25 @@ function initHome() {
     const decorate = () => grid.querySelectorAll<HTMLElement>(".offer-card").forEach((card) => {
       const footer = card.querySelector(".offer-bottom") ?? card;
       if (footer.querySelector(".umx-reaction-host")) return;
-      mount(footer, <span className="umx-card-actions"><UM.ReactionsBar /><UM.LikeButton initialCount={Math.floor(Math.random() * 40) + 8} label="Enregistrer l'offre" /></span>, "span", "umx-reaction-host");
+      mount(footer, <span className="umx-card-actions"><UM.ReactionsBar /></span>, "span", "umx-reaction-host");
     });
     decorate();
     new MutationObserver(decorate).observe(grid, { childList: true });
   }
   mountAfter($(".trust"), (
-    <div className="umx-stack">
-      <div className="umx-inline"><strong>Entreprises partenaires</strong><UM.DotMatrix /></div>
-      <UM.StoriesStrip />
+    <div className="umx-partners">
+      <div className="umx-stack"><strong>Entreprises partenaires</strong><UM.StoriesStrip /></div>
       <UM.FollowCard />
+      <UM.DotMatrix />
     </div>
-  ));
+  ), "umx-host umx-section-home");
   mountAfter($("#espace"), (
-    <div className="umx-stack"><strong>Explorer les espaces</strong><UM.CoverFlow /><UM.TiltCard title="CARTE ÉTUDIANT" footer="Amine B. · USTHB" /></div>
-  ));
+    <div className="umx-stack umx-explore"><strong>Explorer les espaces</strong><UM.CoverFlow /></div>
+  ), "umx-host umx-section-home");
   const privacy = $(".privacy");
   if (privacy) {
     const host = document.createElement("section");
-    host.className = "umx-host umx-section";
+    host.className = "umx-host umx-section-home";
     privacy.insertAdjacentElement("beforebegin", host);
     createRoot(host).render(<div className="umx-stack"><strong>Assistant profil (aperçu)</strong><AssistantPreview /></div>);
   }
