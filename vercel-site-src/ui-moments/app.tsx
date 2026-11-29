@@ -360,6 +360,66 @@ function initUniversity() {
   mount(document.body, <ResetGuard />, "span");
 }
 
+/* ───────── Style « dashboard pro » : mini-courbes, infobulles, menu ───────── */
+function sparkPath(seed: number, down: boolean): { line: string; area: string } {
+  const pts: number[] = [];
+  let v = down ? 0.75 : 0.25;
+  for (let i = 0; i < 9; i++) {
+    const noise = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453;
+    v += ((noise - Math.floor(noise)) - 0.5) * 0.32 + (down ? -0.04 : 0.05);
+    v = Math.min(0.92, Math.max(0.08, v));
+    pts.push(v);
+  }
+  const w = 92, h = 38;
+  const xy = pts.map((y, i) => [(i / (pts.length - 1)) * w, h - y * h] as const);
+  const line = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  return { line, area: `${line} L${w},${h} L0,${h} Z` };
+}
+function enhanceDashboard() {
+  if (!document.getElementById("d-spark-defs")) {
+    const defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    defs.setAttribute("id", "d-spark-defs"); defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.setAttribute("aria-hidden", "true"); defs.style.position = "absolute";
+    defs.innerHTML = '<defs><linearGradient id="d-spark-good" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15803d" stop-opacity=".22"/><stop offset="1" stop-color="#15803d" stop-opacity="0"/></linearGradient><linearGradient id="d-spark-bad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b91c1c" stop-opacity=".2"/><stop offset="1" stop-color="#b91c1c" stop-opacity="0"/></linearGradient></defs>';
+    document.body.appendChild(defs);
+  }
+  const addSparks = () => document.querySelectorAll<HTMLElement>(".stat-card").forEach((card, i) => {
+    if (card.querySelector(".d-spark")) return;
+    const down = i % 5 === 3;
+    const { line, area } = sparkPath(i + 1, down);
+    card.insertAdjacentHTML("beforeend", `<svg class="d-spark${down ? " is-down" : ""}" viewBox="0 0 92 38" aria-hidden="true" focusable="false"><path class="area" d="${area}"/><path class="line" d="${line}"/></svg>`);
+  });
+  addSparks();
+  document.querySelectorAll<HTMLElement>(".stats").forEach((el) => new MutationObserver(addSparks).observe(el, { childList: true }));
+  document.querySelectorAll<HTMLElement>(".chart").forEach((chart) => {
+    const cols = Array.from(chart.querySelectorAll<HTMLElement>(".chart-col"));
+    const heights = cols.map((c) => parseFloat(c.querySelector<HTMLElement>("i")?.style.height ?? "0"));
+    const activate = (idx: number) => cols.forEach((c, k) => c.classList.toggle("is-active", k === idx));
+    cols.forEach((col, k) => {
+      const label = col.querySelector("small")?.textContent ?? "";
+      const tip = document.createElement("span");
+      tip.className = "d-tip";
+      tip.textContent = `${label} : ${Math.round(heights[k] / 10)}`;
+      col.style.setProperty("--h", heights[k] + "%");
+      col.tabIndex = 0;
+      col.setAttribute("aria-label", `${label} : ${Math.round(heights[k] / 10)} candidatures (données fictives)`);
+      col.appendChild(tip);
+      col.addEventListener("mouseenter", () => activate(k));
+      col.addEventListener("focus", () => activate(k));
+    });
+    activate(heights.indexOf(Math.max(...heights)));
+  });
+  const side = $("aside.sidebar");
+  if (side) {
+    const nav = side.querySelector("nav");
+    if (nav) {
+      const items = Array.from(nav.querySelectorAll<HTMLElement>(".nav-item"));
+      mountAfter(side.querySelector(".brand"), <UM.SearchBar placeholder="Rechercher…" onSearch={(q) => { const n = q.trim().toLowerCase(); items.forEach((it) => { it.hidden = !!n && !(it.textContent ?? "").toLowerCase().includes(n); }); }} />, "d-side-search");
+    }
+    const who = isPage("universite.html") ? { i: "U1", n: "USTHB", m: "admin@usthb.dz" } : { i: "TA", n: "TechAlger Solutions", m: "rh@techalger.dz" };
+    mount(side, <><span aria-hidden="true">{who.i}</span><div><b>{who.n}</b><small>{who.m}</small></div></>, "div", "d-user");
+  }
+}
+
 /* ───────── Initialisation ───────── */
 function init() {
   if (isPage("connexion.html")) initLogin();
@@ -367,6 +427,7 @@ function init() {
   else if (isPage("entreprise.html")) initCompany();
   else if (isPage("universite.html")) initUniversity();
   else initHome();
+  if (isPage("etudiant.html") || isPage("entreprise.html") || isPage("universite.html")) enhanceDashboard();
   mount(document.body, <PointerEffects />, "span");
   mount(document.body, <LoaderOverlay />, "div");
   if (!isPage("connexion.html")) {
