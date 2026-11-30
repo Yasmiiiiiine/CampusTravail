@@ -1,0 +1,88 @@
+/* Campus Travail — Interactions inspirées de la vidéo (3 piliers & réseau Algérie) */
+(function () {
+  'use strict';
+
+  function initPillars() {
+    var btns = document.querySelectorAll('.pillar-btn[data-pillar]');
+    var panes = document.querySelectorAll('.vw-pane[data-pane]');
+    if (!btns.length || !panes.length) return;
+
+    var order = ['universite', 'diplome', 'entreprise'];
+    var idx = 0;
+    var timer = null;
+
+    function activate(key) {
+      btns.forEach(function (b) {
+        var on = b.getAttribute('data-pillar') === key;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panes.forEach(function (p) {
+        p.classList.toggle('active', p.getAttribute('data-pane') === key);
+      });
+      var pos = order.indexOf(key);
+      if (pos >= 0) idx = pos;
+    }
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        activate(b.getAttribute('data-pillar'));
+        if (timer) { clearInterval(timer); timer = null; }
+      });
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(function () {
+        idx = (idx + 1) % order.length;
+        activate(order[idx]);
+      }, 4200);
+    }
+  }
+
+  function initAlgeriaNetwork() {
+    var cities = document.querySelectorAll('.dz-city[data-city]');
+    var items = document.querySelectorAll('.feed-item[data-city]');
+    if (cities.length && items.length) {
+      var list = ['Oran', 'Alger', 'Tizi Ouzou', 'Ghardaïa'];
+      var i = 0;
+      function focusCity(name) {
+        cities.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-city') === name); });
+        items.forEach(function (it) { it.classList.toggle('active', it.getAttribute('data-city') === name); });
+      }
+      items.forEach(function (it) {
+        it.addEventListener('click', function () { focusCity(it.getAttribute('data-city')); });
+      });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () {
+          i = (i + 1) % list.length;
+          focusCity(list[i]);
+        }, 2800);
+      }
+    }
+
+    var dots = document.querySelectorAll('.quota-dot[data-step]');
+    var label = document.getElementById('quotaLabel');
+    if (dots.length && label) {
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () {
+          var n = parseInt(d.getAttribute('data-step'), 10) || 1;
+          dots.forEach(function (x) {
+            var v = parseInt(x.getAttribute('data-step'), 10) || 0;
+            x.classList.toggle('on', v <= n);
+          });
+          label.textContent = n + ' / 5';
+        });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initPillars();
+      initAlgeriaNetwork();
+    });
+  } else {
+    initPillars();
+    initAlgeriaNetwork();
+  }
+})();

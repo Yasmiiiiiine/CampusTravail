@@ -47,6 +47,25 @@
     'Langue': { en: 'Language', ar: 'اللغة' },
 
     // Titres de pages
+    'TROIS PILIERS · UNE MÊME AMBITION': { en: 'THREE PILLARS · ONE AMBITION', ar: 'ثلاث ركائز · طموح واحد' },
+    'Voir le parcours': { en: 'See the journey', ar: 'اكتشف المسار' },
+    'TROIS ESPACES · UN SEUL PARCOURS': { en: 'THREE SPACES · ONE JOURNEY', ar: 'ثلاثة فضاءات · مسار واحد' },
+    'Trois piliers.': { en: 'Three pillars.', ar: 'ثلاث ركائز.' },
+    'Une même ambition.': { en: 'One ambition.', ar: 'طموح واحد.' },
+    'Du premier jour à l\'université jusqu\'au premier entretien en entreprise, chaque espace porte le flambeau d\'une nouvelle génération de talents algériens.': {
+      en: 'From day one at university to the first company interview, each space carries the torch for a new generation of Algerian talent.',
+      ar: 'من الجامعة إلى أول مقابلة عمل، يحمل كل فضاء مشعل جيل جديد من الكفاءات الجزائرية.'
+    },
+    'PARTOUT EN ALGÉRIE': { en: 'ACROSS ALGERIA', ar: 'في كل أنحاء الجزائر' },
+    'Des diplômés vérifiés. Des entreprises qui recrutent.': { en: 'Verified graduates. Companies hiring.', ar: 'خريجون موثقون. مؤسسات توظف.' },
+    'Des entretiens qui s\'organisent partout en Algérie, avec une règle simple : cinq candidatures actives maximum pour postuler avec intention.': {
+      en: 'Interviews scheduled across Algeria, with one simple rule: five active applications maximum to apply with purpose.',
+      ar: 'مقابلات عمل عبر كل الجزائر، بقاعدة بسيطة: خمس ترشحات نشطة كحد أقصى للتقديم بجدية.'
+    },
+    '5 candidatures actives maximum': { en: '5 active applications maximum', ar: '5 ترشحات نشطة كحد أقصى' },
+    'Candidature envoyée': { en: 'Application sent', ar: 'تم إرسال الترشح' },
+    'Entretien planifié': { en: 'Interview scheduled', ar: 'تمت برمجة المقابلة' },
+    'Profil consulté': { en: 'Profile viewed', ar: 'تمت معاينة الملف' },
     'Campus Travail — Démonstration': { en: 'Campus Travail — Demo', ar: 'Campus Travail — عرض توضيحي' },
     'Connexion — Campus Travail': { en: 'Sign in — Campus Travail', ar: 'تسجيل الدخول — Campus Travail' },
     'Espace étudiant — Campus Travail': { en: 'Student Portal — Campus Travail', ar: 'فضاء الطالب — Campus Travail' },

@@ -1,0 +1,425 @@
+/* Campus Travail — Expérience front-end inspirée de la vidéo (Aube sur Maqam Echahid, 3 piliers, réseau Algérie) */
+
+/* ---- Hero : halo d'aube dorée + emblème Maqam Echahid animé ---- */
+.hero-dawn-emblem {
+  position: absolute;
+  top: -12px;
+  right: 14px;
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.36) 0%, rgba(15, 42, 71, 0.94) 68%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 18px 40px rgba(10, 26, 48, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  overflow: hidden;
+  animation: dawnFloat 5s ease-in-out infinite alternate;
+}
+.hero-dawn-emblem svg {
+  width: 78px;
+  height: 78px;
+  overflow: visible;
+}
+.hero-dawn-emblem .dawn-pillar {
+  transform-origin: center bottom;
+  animation: pillarRise 1.1s var(--ease, cubic-bezier(.2,.7,.3,1)) both;
+}
+.hero-dawn-emblem .dawn-pillar.p2 { animation-delay: .12s; }
+.hero-dawn-emblem .dawn-pillar.p3 { animation-delay: .22s; }
+.hero-dawn-emblem .dawn-flame {
+  transform-origin: 260px 452px;
+  animation: flamePulse 2.2s ease-in-out infinite alternate;
+}
+.hero-dawn-emblem .dawn-star {
+  transform-origin: 260px 8px;
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+.hero-dawn-emblem .dawn-horizon {
+  position: absolute;
+  inset: auto 10px 8px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fbbf24, #14b8a6, transparent);
+  opacity: .75;
+}
+@keyframes dawnFloat { from { translate: 0 0; } to { translate: 0 -8px; } }
+@keyframes pillarRise { from { opacity: 0; transform: scaleY(.35); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes flamePulse {
+  0% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 6px rgba(245,158,11,.6)); }
+  100% { transform: scale(1.09) translateY(-2px); filter: drop-shadow(0 0 14px rgba(249,115,22,.95)); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: .55; transform: scale(.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+}
+
+/* ---- Section 1 : Trois piliers. Une même ambition. ---- */
+.video-pillars-section {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 22% 85%, rgba(245, 158, 11, 0.16), transparent 44%),
+              radial-gradient(circle at 82% 20%, rgba(20, 184, 166, 0.15), transparent 48%),
+              linear-gradient(155deg, #09192e 0%, #0f2744 52%, #133154 100%);
+  color: #f8fafc;
+  padding: 86px max(calc((100% - 1140px) / 2), 5%);
+}
+.video-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 42%, rgba(251,191,36,.45) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 46% 14%, rgba(255,255,255,.45) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 67% 28%, rgba(45,212,191,.5) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 16%, rgba(255,255,255,.5) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 91% 62%, rgba(251,191,36,.4) 50%, transparent 100%);
+  animation: starsDrift 18s linear infinite alternate;
+}
+@keyframes starsDrift { from { opacity: .65; transform: translateY(0); } to { opacity: 1; transform: translateY(-6px); } }
+
+.video-pillars-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  gap: 44px;
+  align-items: center;
+}
+.video-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+.video-pillars-copy h2 {
+  font: 800 clamp(28px, 3.8vw, 40px)/1.12 var(--font-display, 'Figtree', sans-serif);
+  margin: 12px 0 14px;
+  color: #ffffff;
+  letter-spacing: -.03em;
+}
+.video-pillars-copy h2 em {
+  font-style: normal;
+  background: linear-gradient(120deg, #fbbf24, #f59e0b 55%, #2dd4bf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.video-pillars-copy > p {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 0 0 24px;
+  max-width: 48ch;
+}
+
+/* Les 3 piliers interactifs inspirés de Maqam Echahid */
+.pillars-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: end;
+  padding: 20px 18px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+.pillar-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+.pillar-btn:hover { background: rgba(255, 255, 255, 0.06); transform: translateY(-2px); }
+.pillar-bar {
+  width: 34px;
+  border-radius: 14px 14px 4px 4px;
+  background: rgba(226, 232, 240, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  position: relative;
+  transition: all .4s cubic-bezier(.2,.7,.3,1);
+}
+.pillar-btn[data-pillar="universite"] .pillar-bar { height: 74px; }
+.pillar-btn[data-pillar="diplome"] .pillar-bar { height: 104px; }
+.pillar-btn[data-pillar="entreprise"] .pillar-bar { height: 84px; }
+.pillar-btn.active { color: #ffffff; }
+.pillar-btn.active .pillar-bar {
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
+  border-color: #fde68a;
+  box-shadow: 0 0 26px rgba(245, 158, 11, 0.55);
+}
+.pillar-btn.active .pillar-bar::after {
+  content: "✦";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fde68a;
+  font-size: 13px;
+  animation: starTwinkle 1.8s ease-in-out infinite;
+}
+.pillar-btn span {
+  font: 700 13px var(--font-display, 'Figtree', sans-serif);
+  letter-spacing: .01em;
+}
+
+/* Fenêtre de démonstration inspirée de la vidéo */
+.video-window {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 18px;
+  box-shadow: 0 28px 70px rgba(4, 12, 24, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.video-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #64748b;
+}
+.video-dots { display: flex; gap: 6px; }
+.video-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: #cbd5e1; }
+.video-dots i:nth-child(1) { background: #f87171; }
+.video-dots i:nth-child(2) { background: #fbbf24; }
+.video-dots i:nth-child(3) { background: #34d399; }
+.video-window-url {
+  background: #ffffff;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+.video-window-body { padding: 22px; min-height: 270px; }
+.vw-pane { display: none; animation: vwFade .35s ease; }
+.vw-pane.active { display: block; }
+@keyframes vwFade { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.vw-pane h3 { margin: 0 0 4px; font: 800 18px var(--font-display, 'Figtree', sans-serif); color: #0f2a47; }
+.vw-sub { margin: 0 0 16px; font-size: 12.5px; color: #64748b; }
+.vw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  margin-top: 9px;
+  background: #f8fafc;
+}
+.vw-row b { font-size: 13px; color: #0f2a47; display: block; }
+.vw-row small { font-size: 11.5px; color: #64748b; }
+.vw-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.vw-badge.ok { background: #dcfce7; color: #166534; }
+.vw-badge.wait { background: #fef3c7; color: #92400e; }
+.vw-badge.new { background: #e0f2fe; color: #075985; }
+.vw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.vw-chips span {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1px solid #cffafe;
+}
+.vw-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.vw-slot {
+  padding: 9px 8px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+}
+.vw-slot.picked {
+  background: #0f2a47;
+  color: #fbbf24;
+  border-color: #0f2a47;
+}
+
+/* ---- Section 2 : Partout en Algérie + 5 candidatures max ---- */
+.algeria-section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 84px 30px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 44px;
+  align-items: center;
+}
+.algeria-map-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 26px;
+  background: linear-gradient(155deg, #0b1e36 0%, #112d4e 100%);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(15, 42, 71, 0.22);
+  overflow: hidden;
+}
+.algeria-map-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dz-outline {
+  fill: rgba(20, 184, 166, 0.08);
+  stroke: #fbbf24;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.3));
+}
+.dz-link {
+  stroke: rgba(251, 191, 36, 0.55);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+  animation: routeFlow 14s linear infinite;
+}
+@keyframes routeFlow { to { stroke-dashoffset: -120; } }
+.dz-city-dot {
+  fill: #fbbf24;
+  transition: r .25s ease, fill .25s ease;
+}
+.dz-city-pulse {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.dz-city.active .dz-city-dot { fill: #2dd4bf; }
+.dz-city.active .dz-city-pulse {
+  animation: cityPing 1.8s ease-out infinite;
+}
+@keyframes cityPing {
+  0% { r: 5; opacity: .9; }
+  100% { r: 20; opacity: 0; }
+}
+.dz-city text {
+  fill: #e2e8f0;
+  font: 600 11px var(--font-ui, 'Figtree', sans-serif);
+}
+.dz-city.active text { fill: #fde68a; font-weight: 800; }
+
+.algeria-copy h2 {
+  font: 800 clamp(26px, 3.4vw, 36px)/1.15 var(--font-display, 'Figtree', sans-serif);
+  color: var(--navy, #0f2a47);
+  margin: 10px 0 12px;
+  letter-spacing: -.03em;
+}
+.algeria-copy > p {
+  color: var(--muted, #64748b);
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+
+.quota-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.quota-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.quota-head b { font-size: 14px; color: var(--navy, #0f2a47); }
+.quota-head span { font-size: 12px; font-weight: 700; color: #d97706; }
+.quota-circles {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.quota-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font: 800 13px var(--font-display, 'Figtree', sans-serif);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .2s ease, background .25s ease, border-color .25s ease, color .25s ease;
+}
+.quota-dot.on {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-color: #d97706;
+  color: #0f2a47;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+  transform: scale(1.06);
+}
+.feed-list { display: grid; gap: 8px; }
+.feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 13px;
+  transition: border-color .25s ease, transform .25s ease;
+}
+.feed-item.active {
+  border-color: #f59e0b;
+  transform: translateX(4px);
+}
+.feed-item b { color: var(--navy, #0f2a47); display: block; font-size: 13px; }
+.feed-item small { color: var(--muted, #64748b); font-size: 11px; }
+
+/* ---- Mode sombre ---- */
+[data-theme="dark"] .video-window { background: #132238; color: #e2e8f0; border-color: #243b55; }
+[data-theme="dark"] .video-window-bar { background: #0d1a2c; border-color: #243b55; }
+[data-theme="dark"] .video-window-url { background: #162840; border-color: #2c4666; color: #cbd5e1; }
+[data-theme="dark"] .vw-pane h3, [data-theme="dark"] .vw-row b { color: #f8fafc; }
+[data-theme="dark"] .vw-row { background: #182b45; border-color: #274060; }
+[data-theme="dark"] .vw-slot { background: #182b45; border-color: #2c4666; color: #cbd5e1; }
+[data-theme="dark"] .vw-slot.picked { background: #fbbf24; color: #0f2a47; border-color: #fbbf24; }
+[data-theme="dark"] .quota-box { background: #112238; border-color: #223854; }
+[data-theme="dark"] .quota-dot { background: #172b45; border-color: #334e70; color: #94a3b8; }
+[data-theme="dark"] .feed-item { background: #112238; border-color: #223854; }
+[data-theme="dark"] .algeria-copy h2, [data-theme="dark"] .quota-head b, [data-theme="dark"] .feed-item b { color: #f8fafc; }
+
+@media (max-width: 860px) {
+  .video-pillars-grid, .algeria-section { grid-template-columns: 1fr; gap: 28px; }
+  .hero-dawn-emblem { width: 88px; height: 88px; top: -6px; right: 6px; }
+  .hero-dawn-emblem svg { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dawn-emblem, .dawn-pillar, .dawn-flame, .dawn-star, .video-stars, .dz-link, .dz-city-pulse {
+    animation: none !important;
+  }
+}
