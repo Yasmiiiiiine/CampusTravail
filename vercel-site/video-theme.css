@@ -1,12 +1,12 @@
 /* Campus Travail — Expérience front-end inspirée de la vidéo (Aube sur Maqam Echahid, 3 piliers, réseau Algérie) */
 
-/* ---- Hero : carte centrale épurée et professionnelle ---- */
-.hero-summary-card {
+/* ---- Hero : Explorer les espaces (Cover Flow interactif) ---- */
+.hero-explore-card {
   position: relative;
   z-index: 3;
-  width: min(370px, 100%);
-  padding: 22px;
-  border-radius: 18px;
+  width: min(410px, 100%);
+  padding: 22px 20px;
+  border-radius: 20px;
   background: rgba(10, 26, 46, 0.78);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -14,6 +14,39 @@
   color: #f8fafc;
   opacity: 1 !important;
   animation: none !important;
+}
+.hero-explore-inner {
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.hero-explore-head strong {
+  display: block;
+  font: 700 16px var(--font-display, 'Figtree', sans-serif);
+  color: #ffffff;
+}
+.hero-explore-head small {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+.hero-explore-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #1b4f8a, #14b8a6);
+  color: #ffffff;
+  font: 700 13px var(--font-ui, 'Figtree', sans-serif);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hero-explore-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(20, 184, 166, 0.4);
 }
 .hs-head {
   display: flex;

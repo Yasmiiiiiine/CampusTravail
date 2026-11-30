@@ -255,18 +255,37 @@ function initHome() {
     decorate();
     new MutationObserver(decorate).observe(grid, { childList: true });
   }
-  mountAfter($(".trust"), (
-    <div className="umx-partners">
-      <div className="umx-stack"><strong>Entreprises partenaires</strong><UM.StoriesStrip /></div>
-      <UM.FollowCard />
-      <UM.DotMatrix />
+const SPACE_TARGETS = [
+  { label: "Université", href: "universite.html", cta: "Ouvrir l'espace Université →" },
+  { label: "Entreprise", href: "entreprise.html", cta: "Ouvrir l'espace Entreprise →" },
+  { label: "Étudiant", href: "etudiant.html", cta: "Ouvrir l'espace Étudiant →" },
+  { label: "Emploi", href: "#offres", cta: "Découvrir les offres →" },
+];
+
+function HeroExplore() {
+  const [active, setActive] = useState(1);
+  const target = SPACE_TARGETS[active] ?? SPACE_TARGETS[1];
+  const handleSelect = (idx: number) => {
+    if (idx === active && target) {
+      window.location.href = target.href;
+      return;
+    }
+    setActive(idx);
+  };
+  return (
+    <div className="umx-stack hero-explore-inner">
+      <div className="hero-explore-head">
+        <strong>Explorer les espaces</strong>
+        <small>Cliquez sur une carte pour ouvrir son interface</small>
+      </div>
+      <UM.CoverFlow onSelect={handleSelect} />
+      <a className="hero-explore-cta" href={target.href}>{target.cta}</a>
     </div>
-  ), "umx-host umx-section-home");
-  const mapExplore = $("#mapExploreHost");
-  if (mapExplore) {
-    createRoot(mapExplore).render(
-      <div className="umx-stack umx-explore"><strong>Explorer les espaces</strong><UM.CoverFlow /></div>
-    );
+  );
+}
+  const heroExplore = $("#heroExploreHost");
+  if (heroExplore) {
+    createRoot(heroExplore).render(<HeroExplore />);
   }
   const privacy = $(".privacy");
   if (privacy) {
