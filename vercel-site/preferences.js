@@ -66,6 +66,10 @@
     'Candidature envoyée': { en: 'Application sent', ar: 'تم إرسال الترشح' },
     'Entretien planifié': { en: 'Interview scheduled', ar: 'تمت برمجة المقابلة' },
     'Profil consulté': { en: 'Profile viewed', ar: 'تمت معاينة الملف' },
+    'Réseau national reliant les pôles universitaires, les diplômés et les entreprises d\'Oran à Tamanrasset.': {
+      en: 'National network connecting universities, graduates and companies from Oran to Tamanrasset.',
+      ar: 'شبكة وطنية تربط الأقطاب الجامعية والخريجين والمؤسسات من وهران إلى تمنراست.'
+    },
     'Campus Travail — Démonstration': { en: 'Campus Travail — Demo', ar: 'Campus Travail — عرض توضيحي' },
     'Connexion — Campus Travail': { en: 'Sign in — Campus Travail', ar: 'تسجيل الدخول — Campus Travail' },
     'Espace étudiant — Campus Travail': { en: 'Student Portal — Campus Travail', ar: 'فضاء الطالب — Campus Travail' },

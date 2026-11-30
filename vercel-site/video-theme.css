@@ -375,6 +375,15 @@
   font: 600 11px var(--font-ui, 'Figtree', sans-serif);
 }
 .dz-city.active text { fill: #fde68a; font-weight: 800; }
+.dz-caption {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+  text-align: center;
+}
 
 .algeria-copy h2 {
   font: 800 clamp(26px, 3.4vw, 36px)/1.15 var(--font-display, 'Figtree', sans-serif);
