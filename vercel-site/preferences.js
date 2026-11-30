@@ -66,9 +66,9 @@
     'Candidature envoyée': { en: 'Application sent', ar: 'تم إرسال الترشح' },
     'Entretien planifié': { en: 'Interview scheduled', ar: 'تمت برمجة المقابلة' },
     'Profil consulté': { en: 'Profile viewed', ar: 'تمت معاينة الملف' },
-    'Réseau national reliant les pôles universitaires, les diplômés et les entreprises d\'Oran à Tamanrasset.': {
-      en: 'National network connecting universities, graduates and companies from Oran to Tamanrasset.',
-      ar: 'شبكة وطنية تربط الأقطاب الجامعية والخريجين والمؤسسات من وهران إلى تمنراست.'
+    'Réseau national reliant les universités, les diplômés et les entreprises à travers toutes les wilayas d\'Algérie.': {
+      en: 'National network connecting universities, graduates and companies across all wilayas of Algeria.',
+      ar: 'شبكة وطنية تربط الجامعات والخريجين والمؤسسات عبر جميع ولايات الجزائر.'
     },
     'Campus Travail — Démonstration': { en: 'Campus Travail — Demo', ar: 'Campus Travail — عرض توضيحي' },
     'Connexion — Campus Travail': { en: 'Sign in — Campus Travail', ar: 'تسجيل الدخول — Campus Travail' },
