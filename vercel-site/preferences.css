@@ -26,10 +26,23 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
-  border-radius: 10px;
+  padding: 3px 4px 3px 8px;
+  border-radius: 999px;
   background: var(--ct-pref-soft);
   border: 1px solid var(--ct-pref-border);
+  box-shadow: inset 0 1px 2px rgba(15, 42, 71, 0.05);
+}
+
+.ct-icon-globe {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #0d9488;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  margin-inline-end: 3px;
 }
 
 .ct-lang button {
@@ -39,24 +52,25 @@
   color: var(--ct-pref-muted);
   font-family: var(--font-ui, system-ui, sans-serif);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: .03em;
   line-height: 1;
-  padding: 6px 8px;
-  border-radius: 7px;
+  padding: 7px 10px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease;
   white-space: nowrap;
 }
 
 .ct-lang button:hover {
   color: var(--ct-pref-ink);
-  background: rgba(15, 42, 71, 0.06);
+  background: rgba(15, 42, 71, 0.07);
 }
 
 .ct-lang button[aria-pressed="true"] {
-  background: var(--ct-pref-bg);
-  color: var(--ct-pref-ink);
-  box-shadow: 0 1px 3px rgba(15, 42, 71, 0.12);
+  background: linear-gradient(120deg, #0f2a47, #1b4f8a);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 42, 71, 0.22);
 }
 
 .ct-theme-btn {
@@ -64,36 +78,53 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 10px;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
   border: 1px solid var(--ct-pref-border);
   background: var(--ct-pref-bg);
   color: var(--ct-pref-ink);
   font-family: var(--font-ui, system-ui, sans-serif);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+  box-shadow: 0 2px 8px rgba(15, 42, 71, 0.06);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
   white-space: nowrap;
 }
 
 .ct-theme-btn:hover {
-  border-color: var(--ct-pref-accent);
+  border-color: #14b8a6;
   background: var(--ct-pref-soft);
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.16);
 }
 
 .ct-theme-btn svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
+  transition: transform .3s ease;
 }
+
+.ct-theme-btn:hover svg {
+  transform: rotate(-18deg) scale(1.1);
+}
+
+.ct-icon-moon { stroke: #1b4f8a !important; }
+.ct-icon-sun { stroke: #f59e0b !important; }
+
+[data-theme="dark"] .ct-lang button[aria-pressed="true"] {
+  background: linear-gradient(120deg, #14b8a6, #0d9488);
+  color: #09192e;
+  box-shadow: 0 3px 12px rgba(20, 184, 166, 0.3);
+}
+[data-theme="dark"] .ct-icon-globe { stroke: #2dd4bf; }
 
 .ct-prefs-slot {
   display: inline-flex;

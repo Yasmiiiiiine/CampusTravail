@@ -827,8 +827,15 @@
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', kind === 'sun' ? 'ct-icon-sun' : 'ct-icon-moon');
-    if (kind === 'sun') {
+    svg.setAttribute('class', kind === 'sun' ? 'ct-icon-sun' : kind === 'globe' ? 'ct-icon-globe' : 'ct-icon-moon');
+    if (kind === 'globe') {
+      var gc = document.createElementNS(ns, 'circle');
+      gc.setAttribute('cx', '12'); gc.setAttribute('cy', '12'); gc.setAttribute('r', '9');
+      svg.appendChild(gc);
+      var gp1 = document.createElementNS(ns, 'path');
+      gp1.setAttribute('d', 'M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18');
+      svg.appendChild(gp1);
+    } else if (kind === 'sun') {
       var c = document.createElementNS(ns, 'circle');
       c.setAttribute('cx', '12'); c.setAttribute('cy', '12'); c.setAttribute('r', '4');
       svg.appendChild(c);
@@ -858,6 +865,7 @@
     langGroup.className = 'ct-lang';
     langGroup.setAttribute('role', 'group');
     langGroup.setAttribute('aria-label', t('Choisir la langue'));
+    langGroup.appendChild(createSvgIcon('globe'));
 
     var langs = [
       { code: 'fr', label: 'FR', title: 'Français' },
