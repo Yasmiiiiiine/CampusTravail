@@ -262,9 +262,12 @@ function initHome() {
       <UM.DotMatrix />
     </div>
   ), "umx-host umx-section-home");
-  mountAfter($("#espace"), (
-    <div className="umx-stack umx-explore"><strong>Explorer les espaces</strong><UM.CoverFlow /></div>
-  ), "umx-host umx-section-home");
+  const mapExplore = $("#mapExploreHost");
+  if (mapExplore) {
+    createRoot(mapExplore).render(
+      <div className="umx-stack umx-explore"><strong>Explorer les espaces</strong><UM.CoverFlow /></div>
+    );
+  }
   const privacy = $(".privacy");
   if (privacy) {
     const host = document.createElement("section");

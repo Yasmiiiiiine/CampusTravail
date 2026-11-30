@@ -454,6 +454,28 @@
   border-color: #f59e0b;
   transform: translateX(4px);
 }
+.map-explore-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.map-explore-box .umx-explore {
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+.map-explore-box .umx-explore strong {
+  font-size: 14px;
+  color: var(--navy, #0f2a47);
+}
+[data-theme="dark"] .map-explore-box {
+  background: #112238;
+  border-color: #223854;
+}
+[data-theme="dark"] .map-explore-box .umx-explore strong {
+  color: #f8fafc;
+}
 .feed-item b { color: var(--navy, #0f2a47); display: block; font-size: 13px; }
 .feed-item small { color: var(--muted, #64748b); font-size: 11px; }
 
