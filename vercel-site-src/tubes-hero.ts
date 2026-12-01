@@ -51,6 +51,40 @@ function hslToHex(h: number, s: number, l: number): string {
   return `#${hex(f(0))}${hex(f(8))}${hex(f(4))}`.toUpperCase();
 }
 
+/**
+ * Écran tactile : le doigt n'interagit jamais avec l'effet (il ne gêne pas le défilement).
+ * À la place, un « curseur virtuel » parcourt la scène tout seul : l'effet bouge de lui-même.
+ */
+function startAutoMotion(stage: HTMLElement, canvas: HTMLCanvasElement): void {
+  let visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+    }).observe(stage);
+  }
+  const fire = (type: string, x: number, y: number): void => {
+    const init = { bubbles: true, cancelable: true, clientX: x, clientY: y, view: window };
+    try {
+      canvas.dispatchEvent(new PointerEvent(type === "mousemove" ? "pointermove" : type, { ...init, pointerType: "mouse", isPrimary: true }));
+    } catch {
+      /* PointerEvent indisponible */
+    }
+    canvas.dispatchEvent(new MouseEvent("mousemove", init));
+  };
+  const start = performance.now();
+  const tick = (now: number): void => {
+    if (visible && !document.hidden) {
+      const rect = canvas.getBoundingClientRect();
+      const t = (now - start) / 1000;
+      const x = rect.left + rect.width * (0.5 + 0.38 * Math.sin(t * 0.55) + 0.08 * Math.sin(t * 1.9));
+      const y = rect.top + rect.height * (0.5 + 0.3 * Math.sin(t * 0.83 + 1.2) + 0.06 * Math.cos(t * 1.7));
+      fire("mousemove", x, y);
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 async function mountStage(stage: HTMLElement, factory: TubesFactory): Promise<void> {
   const canvas = stage.querySelector<HTMLCanvasElement>("canvas.tubes-canvas");
   if (!canvas) return;
@@ -69,6 +103,7 @@ async function mountStage(stage: HTMLElement, factory: TubesFactory): Promise<vo
     return;
   }
   stage.classList.add("tubes-ready");
+  if (window.matchMedia("(hover: none), (pointer: coarse)").matches) startAutoMotion(stage, canvas);
 
   const counter = stage.querySelector<HTMLElement>("[data-tubes-count]");
   let cycles = 0;

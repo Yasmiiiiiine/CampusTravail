@@ -29,6 +29,34 @@ function hslToHex(h, s, l) {
     const hex = (x) => Math.round(x * 255).toString(16).padStart(2, "0");
     return `#${hex(f(0))}${hex(f(8))}${hex(f(4))}`.toUpperCase();
 }
+function startAutoMotion(stage, canvas) {
+    let visible = true;
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+            visible = entries.some((entry) => entry.isIntersecting);
+        }).observe(stage);
+    }
+    const fire = (x, y) => {
+        const init = { bubbles: true, cancelable: true, clientX: x, clientY: y, view: window };
+        try {
+            canvas.dispatchEvent(new PointerEvent("pointermove", Object.assign({}, init, { pointerType: "mouse", isPrimary: true })));
+        }
+        catch (_a) { /* PointerEvent indisponible */ }
+        canvas.dispatchEvent(new MouseEvent("mousemove", init));
+    };
+    const start = performance.now();
+    const tick = (now) => {
+        if (visible && !document.hidden) {
+            const rect = canvas.getBoundingClientRect();
+            const t = (now - start) / 1000;
+            const x = rect.left + rect.width * (0.5 + 0.38 * Math.sin(t * 0.55) + 0.08 * Math.sin(t * 1.9));
+            const y = rect.top + rect.height * (0.5 + 0.3 * Math.sin(t * 0.83 + 1.2) + 0.06 * Math.cos(t * 1.7));
+            fire(x, y);
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
 async function mountStage(stage, factory) {
     const canvas = stage.querySelector("canvas.tubes-canvas");
     if (!canvas)
@@ -48,6 +76,8 @@ async function mountStage(stage, factory) {
         return;
     }
     stage.classList.add("tubes-ready");
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches)
+        startAutoMotion(stage, canvas);
     const counter = stage.querySelector("[data-tubes-count]");
     let cycles = 0;
     stage.addEventListener("click", (event) => {
