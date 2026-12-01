@@ -90,8 +90,6 @@ async function initTubes(): Promise<void> {
   const stages = Array.from(document.querySelectorAll<HTMLElement>("[data-tubes]"));
   if (stages.length === 0) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // Écran tactile : fond 3D décoratif seulement (dégradé) — il ne doit jamais gêner le défilement au doigt.
-  if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
 
   let factory: TubesFactory;
   try {

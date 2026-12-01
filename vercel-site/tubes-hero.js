@@ -69,9 +69,6 @@ async function initTubes() {
         return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
         return;
-    // Écran tactile : fond 3D décoratif seulement (dégradé) — il ne doit jamais gêner le défilement au doigt.
-    if (window.matchMedia("(hover: none), (pointer: coarse)").matches)
-        return;
     let factory;
     try {
         const mod = (await import(/* webpackIgnore: true */ CDN_URL));
