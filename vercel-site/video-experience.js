@@ -43,7 +43,7 @@
     var cities = document.querySelectorAll('.dz-city[data-city]');
     var items = document.querySelectorAll('.feed-item[data-city]');
     if (cities.length && items.length) {
-      var list = ['Oran', 'Alger', 'Tizi Ouzou', 'Ghardaïa'];
+      var list = ['Alger', 'Ghardaïa', 'Tamanrasset'];
       var i = 0;
       function focusCity(name) {
         cities.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-city') === name); });

@@ -57,15 +57,17 @@
       ar: 'من الجامعة إلى أول مقابلة عمل، يحمل كل فضاء مشعل جيل جديد من الكفاءات الجزائرية.'
     },
     'PARTOUT EN ALGÉRIE': { en: 'ACROSS ALGERIA', ar: 'في كل أنحاء الجزائر' },
-    'Des diplômés vérifiés. Des entreprises qui recrutent.': { en: 'Verified graduates. Companies hiring.', ar: 'خريجون موثقون. مؤسسات توظف.' },
-    'Des entretiens qui s\'organisent partout en Algérie, avec une règle simple : cinq candidatures actives maximum pour postuler avec intention.': {
-      en: 'Interviews scheduled across Algeria, with one simple rule: five active applications maximum to apply with purpose.',
-      ar: 'مقابلات عمل عبر كل الجزائر، بقاعدة بسيطة: خمس ترشحات نشطة كحد أقصى للتقديم بجدية.'
+    'Un seul réseau pour relier les 58 wilayas.': { en: 'One network connecting all 58 wilayas.', ar: 'شبكة واحدة تربط الولايات الـ58.' },
+    'Chaque pôle universitaire se connecte aux recruteurs locaux et nationaux, du littoral jusqu\'au grand sud, avec des échanges directs et sans intermédiaire.': {
+      en: 'Each university hub connects with local and national recruiters, from the coast to the deep south, directly and transparently.',
+      ar: 'يتواصل كل قطب جامعي مع المؤسسات المحلية والوطنية، من الشمال إلى أقصى الجنوب، بشكل مباشر وبدون وسيط.'
     },
-    '5 candidatures actives maximum': { en: '5 active applications maximum', ar: '5 ترشحات نشطة كحد أقصى' },
-    'Candidature envoyée': { en: 'Application sent', ar: 'تم إرسال الترشح' },
-    'Entretien planifié': { en: 'Interview scheduled', ar: 'تمت برمجة المقابلة' },
-    'Profil consulté': { en: 'Profile viewed', ar: 'تمت معاينة الملف' },
+    'Pôles du Nord': { en: 'Northern hubs', ar: 'أقطاب الشمال' },
+    'Alger · Oran · Tizi Ouzou · Constantine': { en: 'Algiers · Oran · Tizi Ouzou · Constantine', ar: 'الجزائر · وهران · تيزي وزو · قسنطينة' },
+    'Centre & Oasis': { en: 'Centre & Oasis', ar: 'الوسط والواحات' },
+    'Ghardaïa et pôles régionaux': { en: 'Ghardaia and regional hubs', ar: 'غرداية والأقطاب الجهوية' },
+    'Grand Sud': { en: 'Deep South', ar: 'الجنوب الكبير' },
+    'Tamanrasset et wilayas du sud': { en: 'Tamanrasset and southern wilayas', ar: 'تمنراست وولايات الجنوب' },
     'Réseau national reliant les universités, les diplômés et les entreprises à travers toutes les wilayas d\'Algérie.': {
       en: 'National network connecting universities, graduates and companies across all wilayas of Algeria.',
       ar: 'شبكة وطنية تربط الجامعات والخريجين والمؤسسات عبر جميع ولايات الجزائر.'
