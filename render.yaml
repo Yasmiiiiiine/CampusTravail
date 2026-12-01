@@ -13,6 +13,7 @@ services:
     name: campus-travail-api
     runtime: docker
     dockerfilePath: ./Dockerfile.vercel
+    healthCheckPath: /
     plan: free
     envVars:
       - key: DB_URL
@@ -27,3 +28,9 @@ services:
         fromDatabase:
           name: campus-travail-db
           property: password
+      - key: APP_CORS_ALLOWED_ORIGIN
+        value: https://campus-travail.vercel.app
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: CV_STORAGE_DIR
+        value: /var/campus-travail-cv-private

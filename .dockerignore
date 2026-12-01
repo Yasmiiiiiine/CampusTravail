@@ -1,6 +1,9 @@
 .git
+node_modules
 target
 uploads
 campus-travail-cv-private
+docs
+presentation
 .env
 *.log

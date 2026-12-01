@@ -1,18 +1,25 @@
-# Image officielle Vercel pour conteneuriser l'application Spring Boot.
+# Image Docker pour conteneuriser l'application Spring Boot + front-end statique.
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /build
 COPY pom.xml .
 COPY src ./src
-# Sur Vercel, la page publique est le prototype interactif avec données locales.
-COPY vercel-site/index.html src/main/resources/static/index.html
-COPY vercel-site/style.css src/main/resources/static/style.css
-COPY vercel-site/app.js src/main/resources/static/app.js
+# Copie complète du site public et de ses ressources (CSS, JS, logos, pages)
+COPY vercel-site/ src/main/resources/static/
 RUN mvn -B -DskipTests clean package
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-ENV PORT=80
+ENV PORT=8080
 ENV CV_STORAGE_DIR=/var/campus-travail-cv-private
-COPY --from=build /build/target/campus-travail-0.1.0-SNAPSHOT.jar /app/campus-travail.jar
-EXPOSE 80
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/campus-travail.jar"]
+
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser \
+    && mkdir -p /var/campus-travail-cv-private \
+    && chown -R appuser:appgroup /app /var/campus-travail-cv-private
+
+COPY --from=build --chown=appuser:appgroup /build/target/campus-travail-0.1.0-SNAPSHOT.jar /app/campus-travail.jar
+USER appuser
+
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:${PORT}/ || exit 1
+ENTRYPOINT ["sh", "-c", "exec java -XX:MaxRAMPercentage=75 -jar /app/campus-travail.jar"]
