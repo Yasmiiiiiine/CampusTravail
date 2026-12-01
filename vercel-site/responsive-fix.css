@@ -21,7 +21,7 @@ html {
   text-size-adjust: 100%;
   overscroll-behavior-y: auto;
 }
-html, body { height: auto; min-height: 0; }
+html, body { height: auto; min-height: 0; max-width: 100%; overflow-x: clip; }
 body {
   overflow-x: clip;           /* pas de défilement horizontal parasite */
   overflow-y: visible;        /* ne jamais bloquer le défilement vertical */
@@ -69,8 +69,9 @@ h1, h2, h3, p, li, td, th, a, span { overflow-wrap: anywhere; }
 
   .header {
     height: auto; min-height: 56px; padding: 8px 12px;
-    gap: 8px; flex-wrap: nowrap; overflow: visible;
+    gap: 8px; flex-wrap: wrap; overflow: visible;
   }
+  .progres-header .header-actions { max-width: none; flex-wrap: wrap; }
   /* La navigation est déjà fournie par la barre du bas : on libère l'en-tête. */
   .header .xtabs { display: none !important; }
   .header .logo { max-width: 46px; overflow: hidden; }
