@@ -153,40 +153,22 @@ function renderAiAnalysis(targetId) {
   const res = window.ctMatch.analyzeStudent(data);
   const lang = ctLang();
   const domainNames = res.domains.slice(0, 2).map(d => d.label[lang] || d.label.fr);
-  host.innerHTML = `<div class="ct-ai-result"><div class="ct-ai-score"><strong>${res.readiness}%</strong><small>${ctTr({ fr: 'Préparation du profil', en: 'Profile readiness', ar: 'جاهزية الملف' })}</small></div><div class="ct-ai-details"><div><b>${ctTr({ fr: 'Domaine(s) détecté(s) :', en: 'Detected domain(s):', ar: 'المجالات المكتشفة:' })}</b> <span class="ct-ai-chips">${domainNames.map(n => `<span>${esc(n)}</span>`).join('')}</span></div><p>${esc(res.tips[0] || '')}</p></div></div>`;
+  const docCount = (data.cv ? 1 : 0) + (data.transcript ? 1 : 0) + (data.formations ? data.formations.length : 0);
+  const docNote = ctTr({
+    fr: `Documents & pièces analysés : ${data.cv ? 'CV (' + esc(data.cv) + ')' : 'CV manquant'} · Relevé / parcours (14,20/20) · ${data.formations.length} formation(s) · ${data.selected.length} offre(s)`,
+    en: `Analyzed documents & records: ${data.cv ? 'CV (' + esc(data.cv) + ')' : 'Missing CV'} · Transcript/track (14.20/20) · ${data.formations.length} training(s) · ${data.selected.length} offer(s)`,
+    ar: `الوثائق والبيانات المحللة: ${data.cv ? 'السيرة الذاتية (' + esc(data.cv) + ')' : 'السيرة الذاتية مفقودة'} · كشف النقاط (14.20/20) · ${data.formations.length} تكوينات · ${data.selected.length} عروض`
+  });
+  host.innerHTML = `<div class="ct-ai-result"><div class="ct-ai-score"><strong>${res.readiness}%</strong><small>${ctTr({ fr: 'Score global du dossier', en: 'Overall file score', ar: 'جاهزية الملف الكامل' })}</small></div><div class="ct-ai-details"><div><b>${ctTr({ fr: 'Domaine(s) détecté(s) :', en: 'Detected domain(s):', ar: 'المجالات المكتشفة:' })}</b> <span class="ct-ai-chips">${domainNames.map(n => `<span>${esc(n)}</span>`).join('')}</span></div><p>${docNote}</p><p>${esc(res.tips[0] || '')}</p></div></div>`;
 }
 
 function profile() {
   content.innerHTML = panel(
-    ctTr({ fr: 'Assistant IA · Analyse du profil', en: 'AI Assistant · Profile analysis', ar: 'المساعد الذكي · تحليل الملف' }),
-    ctTr({ fr: 'Dictez votre présentation ou lancez l’analyse IA pour identifier votre domaine et trier les offres adaptées.', en: 'Dictate your summary or run AI analysis to detect your domain and rank matching offers.', ar: 'أملِ نبذتك أو شغّل التحليل الذكي لتحديد مجالك وفرز العروض المناسبة.' }),
-    ctTr({ fr: 'IA locale', en: 'Local AI', ar: 'ذكاء محلي' }),
-    `<div class="ct-ai-bar"><div class="ct-ai-voice"><span class="ct-ai-orb" aria-hidden="true"></span><span class="ct-ai-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="aiDictate" class="btn light" type="button">${ctTr({ fr: 'Dicter ma présentation', en: 'Dictate summary', ar: 'إملاء النبذة' })}</button></div><button id="aiAnalyze" class="btn teal" type="button">${ctTr({ fr: 'Analyser mon profil', en: 'Analyze my profile', ar: 'تحليل ملفي' })}</button></div><div id="aiProfileOut"></div>`
-  ) + panel(
     ctTr({ fr: 'Profil professionnel', en: 'Professional profile', ar: 'الملف المهني' }),
     ctTr({ fr: 'Compétences et expériences fictives présentées pour découvrir le parcours.', en: 'Fictional skills and experience presented to preview the flow.', ar: 'مهارات وخبرات تجريبية لاستعراض المسار.' }),
     ctTr({ fr: 'Brouillon local', en: 'Local draft', ar: 'مسودة محلية' }),
     `<div class="grid"><div class="field full"><label for="bio">${ctTr({ fr: 'Présentation', en: 'Summary', ar: 'نبذة شخصية' })}</label><textarea id="bio">${esc(data.bio)}</textarea></div><div class="field full"><label for="skillInput">${ctTr({ fr: 'Ajouter une compétence', en: 'Add a skill', ar: 'إضافة مهارة' })}</label><div style="display:flex;gap:8px"><input id="skillInput" placeholder="${ctTr({ fr: 'Ex. JavaScript', en: 'e.g. JavaScript', ar: 'مثال: JavaScript' })}"><button id="addSkill" class="btn teal" type="button">${ctTr({ fr: 'Ajouter', en: 'Add', ar: 'إضافة' })}</button></div><div class="chips" id="skillTags"></div></div><div class="field"><label for="languages">${ctTr({ fr: 'Langues', en: 'Languages', ar: 'اللغات' })}</label><input id="languages" value="${esc(data.languages.join(', '))}"></div><div class="field"><label for="city">${ctTr({ fr: 'Ville', en: 'City', ar: 'المدينة' })}</label><input id="city" value="${esc(data.city)}"></div><div class="field full"><label for="experience">${ctTr({ fr: 'Expériences', en: 'Experience', ar: 'الخبرات' })}</label><textarea id="experience">${esc(data.experience)}</textarea></div></div>`
   );
-  renderAiAnalysis('aiProfileOut');
-  $('aiAnalyze').onclick = () => {
-    renderAiAnalysis('aiProfileOut');
-    msg(ctTr({ fr: 'Analyse IA terminée : vos offres seront triées selon votre domaine.', en: 'AI analysis complete: offers will be sorted by your domain.', ar: 'اكتمل التحليل الذكي: سيتم فرز العروض حسب مجالك.' }));
-  };
-  $('aiDictate').onclick = () => {
-    const sample = ctTr({
-      fr: 'Diplômé en génie logiciel, spécialisé en Java, Spring Boot et SQL, motivé pour rejoindre une équipe technique en Algérie.',
-      en: 'Software engineering graduate specializing in Java, Spring Boot and SQL, eager to join a tech team in Algeria.',
-      ar: 'خريج هندسة البرمجيات، متخصص في Java وSpring Boot وSQL، متحمس للانضمام إلى فريق تقني في الجزائر.'
-    });
-    if (!data.bio || data.bio.length < 25) {
-      data.bio = sample;
-      $('bio').value = sample;
-      save();
-    }
-    renderAiAnalysis('aiProfileOut');
-    msg(ctTr({ fr: 'Présentation mise à jour et analysée.', en: 'Summary updated and analyzed.', ar: 'تم تحديث النبذة وتحليلها.' }));
-  };
   const tags = $('skillTags');
   const draw = () => {
     tags.replaceChildren();
@@ -198,7 +180,7 @@ function profile() {
       b.type = 'button';
       b.textContent = '×';
       b.setAttribute('aria-label', ctTr({ fr: 'Retirer ', en: 'Remove ', ar: 'إزالة ' }) + s);
-      b.onclick = () => { data.skills.splice(i, 1); save(); draw(); renderAiAnalysis('aiProfileOut'); };
+      b.onclick = () => { data.skills.splice(i, 1); save(); draw(); };
       t.append(b);
       tags.append(t);
     });
@@ -210,13 +192,11 @@ function profile() {
     $('skillInput').value = '';
     save();
     draw();
-    renderAiAnalysis('aiProfileOut');
   };
   $('skillInput').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('addSkill').click(); } };
   ['bio', 'languages', 'city', 'experience'].forEach(id => $(id).oninput = e => {
     data[id] = id === 'languages' ? e.target.value.split(',').map(v => v.trim()).filter(Boolean) : e.target.value;
     save();
-    renderAiAnalysis('aiProfileOut');
   });
 }
 
@@ -241,21 +221,21 @@ function documents() {
 
 function offerStep() {
   let domainOnly = true;
-  let matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
+  const matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
+  const primaryLabel = matchPack ? (matchPack.analysis.primaryDomain.label[ctLang()] || matchPack.analysis.primaryDomain.label.fr) : '';
+  const matchCount = matchPack ? matchPack.ranked.filter(r => r.compatible).length : offers.length;
   content.innerHTML = panel(
     ctTr({ fr: 'Offres adaptées à votre profil', en: 'Offers tailored to your profile', ar: 'عروض مناسبة لملفك' }),
-    ctTr({ fr: 'Analysez votre profil pour filtrer et classer automatiquement les offres qui correspondent à votre domaine.', en: 'Analyze your profile to automatically filter and rank offers matching your domain.', ar: 'حلّل ملفك لفرز وترتيب العروض المناسبة لمجالك تلقائياً.' }),
+    ctTr({ fr: 'Tri automatique selon votre domaine et vos compétences. Aucun employeur réel ne reçoit ces choix.', en: 'Automatically filtered by your domain and skills. No real employer receives these selections.', ar: 'فرز تلقائي حسب مجالك ومهاراتك. لا يتلقى أي مشغّل هذه الاختيارات.' }),
     `${data.selected.length} / 5`,
-    `<div class="ct-ai-bar" style="margin-bottom:12px"><div class="ct-ai-voice"><span class="ct-ai-orb" aria-hidden="true"></span><span class="ct-ai-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="aiDictateOffers" class="btn light" type="button">${ctTr({ fr: 'Dicter ma présentation', en: 'Dictate summary', ar: 'إملاء النبذة' })}</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="aiAnalyzeOffers" class="btn teal" type="button">${ctTr({ fr: 'Analyser mon profil', en: 'Analyze my profile', ar: 'تحليل ملفي' })}</button><button id="toggleDomainOffers" type="button" class="ct-ai-toggle">${ctTr({ fr: 'Voir toutes les offres', en: 'Show all offers', ar: 'عرض كل العروض' })}</button></div></div><div id="aiOffersOut" style="margin-bottom:12px"></div><input id="offerSearch" class="search" placeholder="${ctTr({ fr: 'Rechercher un poste, une compétence ou une ville…', en: 'Search a role, skill or city…', ar: 'ابحث عن منصب، مهارة أو مدينة…' })}"><div id="offerList" class="offer-list" style="margin-top:11px"></div>`
+    `<div class="ct-ai-banner"><div><b>✦ ${ctTr({ fr: 'Tri IA actif', en: 'AI matching active', ar: 'الفرز الذكي مفعّل' })}</b> · ${esc(primaryLabel)} (${matchCount})</div><button id="toggleDomainOffers" type="button" class="ct-ai-toggle">${ctTr({ fr: 'Voir toutes les offres', en: 'Show all offers', ar: 'عرض كل العروض' })}</button></div><input id="offerSearch" class="search" placeholder="${ctTr({ fr: 'Rechercher un poste, une compétence ou une ville…', en: 'Search a role, skill or city…', ar: 'ابحث عن منصب، مهارة أو مدينة…' })}"><div id="offerList" class="offer-list" style="margin-top:11px"></div>`
   ) + panel(
     ctTr({ fr: 'Mes offres choisies', en: 'My selected offers', ar: 'عروضي المختارة' }),
     ctTr({ fr: 'Ajoutez une courte lettre fictive pour chaque choix.', en: 'Add a short fictional cover note for each selection.', ar: 'أضف رسالة تحفيز تجريبية قصيرة لكل اختيار.' }),
     ctTr({ fr: 'Enregistré localement', en: 'Saved locally', ar: 'محفوظ محلياً' }),
     '<div id="selectedOffers"></div>'
   );
-  renderAiAnalysis('aiOffersOut');
   const render = () => {
-    matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
     const q = $('offerSearch').value.toLowerCase(), list = $('offerList');
     list.replaceChildren();
     const items = matchPack ? matchPack.ranked.filter(r => !domainOnly || r.compatible) : offers.map(o => ({ offer: o, compatible: true, matchPct: 85, matchedDomain: null }));
@@ -308,22 +288,6 @@ function offerStep() {
       sel.append(box);
     });
   };
-  $('aiAnalyzeOffers').onclick = () => {
-    renderAiAnalysis('aiOffersOut');
-    render();
-    msg(ctTr({ fr: 'Profil analysé : offres triées selon votre domaine.', en: 'Profile analyzed: offers sorted by your domain.', ar: 'تم تحليل الملف وفرز العروض حسب مجالك.' }));
-  };
-  $('aiDictateOffers').onclick = () => {
-    const sample = ctTr({
-      fr: 'Diplômé en génie logiciel, spécialisé en Java, Spring Boot et SQL, motivé pour rejoindre une équipe technique en Algérie.',
-      en: 'Software engineering graduate specializing in Java, Spring Boot and SQL, eager to join a tech team in Algeria.',
-      ar: 'خريج هندسة البرمجيات، متخصص في Java وSpring Boot وSQL، متحمس للانضمام إلى فريق تقني في الجزائر.'
-    });
-    if (!data.bio || data.bio.length < 25) { data.bio = sample; save(); }
-    renderAiAnalysis('aiOffersOut');
-    render();
-    msg(ctTr({ fr: 'Présentation prise en compte et offres actualisées.', en: 'Summary applied and offers updated.', ar: 'تم اعتماد النبذة وتحديث العروض.' }));
-  };
   $('toggleDomainOffers').onclick = () => {
     domainOnly = !domainOnly;
     $('toggleDomainOffers').textContent = domainOnly
@@ -338,11 +302,31 @@ function offerStep() {
 function review() {
   const skillsLabel = ctLang() === 'en' ? `${data.skills.length} skill(s)` : ctLang() === 'ar' ? `${data.skills.length} مهارة` : `${data.skills.length} compétence(s)`;
   content.innerHTML = panel(
+    ctTr({ fr: 'Assistant IA · Analyse complète du dossier', en: 'AI Assistant · Full file analysis', ar: 'المساعد الذكي · تحليل شامل للملف' }),
+    ctTr({ fr: 'Analyse l’ensemble des documents et informations envoyés (CV, bulletins, formations, compétences et offres).', en: 'Analyzes all submitted documents and details (CV, transcripts, training, skills and offers).', ar: 'يحلل جميع الوثائق والبيانات المرسلة (السيرة الذاتية، كشوف النقاط، التكوينات، المهارات والعروض).' }),
+    ctTr({ fr: 'IA locale', en: 'Local AI', ar: 'ذكاء محلي' }),
+    `<div class="ct-ai-bar"><div class="ct-ai-voice"><span class="ct-ai-orb" aria-hidden="true"></span><span class="ct-ai-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="aiDictateReview" class="btn light" type="button">${ctTr({ fr: 'Dicter ma présentation', en: 'Dictate summary', ar: 'إملاء النبذة' })}</button></div><button id="aiAnalyzeReview" class="btn teal" type="button">${ctTr({ fr: 'Analyser mon profil', en: 'Analyze my profile', ar: 'تحليل ملفي' })}</button></div><div id="aiReviewOut"></div>`
+  ) + panel(
     ctTr({ fr: 'Résumé de votre dossier', en: 'Application file summary', ar: 'ملخص ملفك' }),
     ctTr({ fr: 'Toutes les données de cette page sont fictives et locales.', en: 'All data on this page is fictional and local.', ar: 'جميع البيانات في هذه الصفحة تجريبية ومحلية.' }),
     data.submitted ? ctTr({ fr: 'Déjà envoyé', en: 'Already sent', ar: 'تم الإرسال مسبقاً' }) : ctTr({ fr: 'À vérifier', en: 'To review', ar: 'للمراجعة' }),
     `<div class="review"><b>${ctTr({ fr: 'Profil', en: 'Profile', ar: 'الملف' })}</b><span>${ctTr({ fr: 'Amine B. · Master Génie logiciel', en: 'Amine B. · Master Software Engineering', ar: 'أمين ب. · ماستر هندسة البرمجيات' })}</span></div><div class="review"><b>${ctTr({ fr: 'Compétences', en: 'Skills', ar: 'المهارات' })}</b><span>${skillsLabel}</span></div><div class="review"><b>${ctTr({ fr: 'CV de démo', en: 'Demo CV', ar: 'السيرة الذاتية' })}</b><span>${esc(data.cv || ctTr({ fr: 'Aucun', en: 'None', ar: 'لا يوجد' }))}</span></div><div class="review"><b>${ctTr({ fr: 'Offres sélectionnées', en: 'Selected offers', ar: 'العروض المختارة' })}</b><span>${data.selected.length} / 5</span></div><div class="locked" style="margin-top:12px">${ctTr({ fr: 'Appuyer sur « Simuler l’envoi » ne crée pas de vraie candidature. Le prototype connecté et ses comptes se trouvent dans l’application Spring Boot séparée.', en: 'Clicking "Simulate submission" does not create a real application. The connected prototype and its accounts are in the separate Spring Boot app.', ar: 'الضغط على «محاكاة الإرسال» لا ينشئ ترشحاً حقيقياً. النموذج المتصل وحساباته موجودان في تطبيق Spring Boot المنفصل.' })}</div><label class="consent"><input id="consent" type="checkbox" ${data.consent ? 'checked' : ''}> ${ctTr({ fr: 'Je comprends qu’il s’agit d’une simulation avec des données fictives.', en: 'I understand this is a simulation using fictional data.', ar: 'أفهم أن هذه محاكاة تعتمد على بيانات تجريبية.' })}</label><label class="consent"><input id="share" type="checkbox" ${data.share ? 'checked' : ''}> ${ctTr({ fr: 'J’accepte de partager ce profil fictif dans cette démonstration locale.', en: 'I agree to share this fictional profile within this local demo.', ar: 'أوافق على مشاركة هذا الملف التجريبي ضمن هذا العرض المحلي.' })}</label><button id="submit" class="btn primary" ${data.selected.length && !data.submitted ? '' : 'disabled'}>${ctTr({ fr: 'Simuler l’envoi des candidatures', en: 'Simulate sending applications', ar: 'محاكاة إرسال الترشحات' })}</button>`
   );
+  renderAiAnalysis('aiReviewOut');
+  $('aiAnalyzeReview').onclick = () => {
+    renderAiAnalysis('aiReviewOut');
+    msg(ctTr({ fr: 'Analyse complète du dossier (CV, relevé, compétences et offres) terminée.', en: 'Full file analysis (CV, transcript, skills and offers) complete.', ar: 'اكتمل التحليل الشامل للملف (السيرة، كشف النقاط، المهارات والعروض).' }));
+  };
+  $('aiDictateReview').onclick = () => {
+    const sample = ctTr({
+      fr: 'Diplômé en génie logiciel, spécialisé en Java, Spring Boot et SQL, motivé pour rejoindre une équipe technique en Algérie.',
+      en: 'Software engineering graduate specializing in Java, Spring Boot and SQL, eager to join a tech team in Algeria.',
+      ar: 'خريج هندسة البرمجيات، متخصص في Java وSpring Boot وSQL، متحمس للانضمام إلى فريق تقني في الجزائر.'
+    });
+    if (!data.bio || data.bio.length < 25) { data.bio = sample; save(); }
+    renderAiAnalysis('aiReviewOut');
+    msg(ctTr({ fr: 'Présentation ajoutée et dossier réanalysé.', en: 'Summary added and file re-analyzed.', ar: 'تمت إضافة النبذة وإعادة تحليل الملف.' }));
+  };
   $('consent').onchange = e => { data.consent = e.target.checked; save(); };
   $('share').onchange = e => { data.share = e.target.checked; save(); };
   $('submit').onclick = () => {
