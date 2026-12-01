@@ -147,13 +147,46 @@ function formations() {
   };
 }
 
+function renderAiAnalysis(targetId) {
+  const host = $(targetId);
+  if (!host || !window.ctMatch) return;
+  const res = window.ctMatch.analyzeStudent(data);
+  const lang = ctLang();
+  const domainNames = res.domains.slice(0, 2).map(d => d.label[lang] || d.label.fr);
+  host.innerHTML = `<div class="ct-ai-result"><div class="ct-ai-score"><strong>${res.readiness}%</strong><small>${ctTr({ fr: 'Préparation du profil', en: 'Profile readiness', ar: 'جاهزية الملف' })}</small></div><div class="ct-ai-details"><div><b>${ctTr({ fr: 'Domaine(s) détecté(s) :', en: 'Detected domain(s):', ar: 'المجالات المكتشفة:' })}</b> <span class="ct-ai-chips">${domainNames.map(n => `<span>${esc(n)}</span>`).join('')}</span></div><p>${esc(res.tips[0] || '')}</p></div></div>`;
+}
+
 function profile() {
   content.innerHTML = panel(
+    ctTr({ fr: 'Assistant IA · Analyse du profil', en: 'AI Assistant · Profile analysis', ar: 'المساعد الذكي · تحليل الملف' }),
+    ctTr({ fr: 'Dictez votre présentation ou lancez l’analyse IA pour identifier votre domaine et trier les offres adaptées.', en: 'Dictate your summary or run AI analysis to detect your domain and rank matching offers.', ar: 'أملِ نبذتك أو شغّل التحليل الذكي لتحديد مجالك وفرز العروض المناسبة.' }),
+    ctTr({ fr: 'IA locale', en: 'Local AI', ar: 'ذكاء محلي' }),
+    `<div class="ct-ai-bar"><div class="ct-ai-voice"><span class="ct-ai-orb" aria-hidden="true"></span><span class="ct-ai-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="aiDictate" class="btn light" type="button">${ctTr({ fr: 'Dicter ma présentation', en: 'Dictate summary', ar: 'إملاء النبذة' })}</button></div><button id="aiAnalyze" class="btn teal" type="button">${ctTr({ fr: 'Analyser mon profil', en: 'Analyze my profile', ar: 'تحليل ملفي' })}</button></div><div id="aiProfileOut"></div>`
+  ) + panel(
     ctTr({ fr: 'Profil professionnel', en: 'Professional profile', ar: 'الملف المهني' }),
     ctTr({ fr: 'Compétences et expériences fictives présentées pour découvrir le parcours.', en: 'Fictional skills and experience presented to preview the flow.', ar: 'مهارات وخبرات تجريبية لاستعراض المسار.' }),
     ctTr({ fr: 'Brouillon local', en: 'Local draft', ar: 'مسودة محلية' }),
     `<div class="grid"><div class="field full"><label for="bio">${ctTr({ fr: 'Présentation', en: 'Summary', ar: 'نبذة شخصية' })}</label><textarea id="bio">${esc(data.bio)}</textarea></div><div class="field full"><label for="skillInput">${ctTr({ fr: 'Ajouter une compétence', en: 'Add a skill', ar: 'إضافة مهارة' })}</label><div style="display:flex;gap:8px"><input id="skillInput" placeholder="${ctTr({ fr: 'Ex. JavaScript', en: 'e.g. JavaScript', ar: 'مثال: JavaScript' })}"><button id="addSkill" class="btn teal" type="button">${ctTr({ fr: 'Ajouter', en: 'Add', ar: 'إضافة' })}</button></div><div class="chips" id="skillTags"></div></div><div class="field"><label for="languages">${ctTr({ fr: 'Langues', en: 'Languages', ar: 'اللغات' })}</label><input id="languages" value="${esc(data.languages.join(', '))}"></div><div class="field"><label for="city">${ctTr({ fr: 'Ville', en: 'City', ar: 'المدينة' })}</label><input id="city" value="${esc(data.city)}"></div><div class="field full"><label for="experience">${ctTr({ fr: 'Expériences', en: 'Experience', ar: 'الخبرات' })}</label><textarea id="experience">${esc(data.experience)}</textarea></div></div>`
   );
+  renderAiAnalysis('aiProfileOut');
+  $('aiAnalyze').onclick = () => {
+    renderAiAnalysis('aiProfileOut');
+    msg(ctTr({ fr: 'Analyse IA terminée : vos offres seront triées selon votre domaine.', en: 'AI analysis complete: offers will be sorted by your domain.', ar: 'اكتمل التحليل الذكي: سيتم فرز العروض حسب مجالك.' }));
+  };
+  $('aiDictate').onclick = () => {
+    const sample = ctTr({
+      fr: 'Diplômé en génie logiciel, spécialisé en Java, Spring Boot et SQL, motivé pour rejoindre une équipe technique en Algérie.',
+      en: 'Software engineering graduate specializing in Java, Spring Boot and SQL, eager to join a tech team in Algeria.',
+      ar: 'خريج هندسة البرمجيات، متخصص في Java وSpring Boot وSQL، متحمس للانضمام إلى فريق تقني في الجزائر.'
+    });
+    if (!data.bio || data.bio.length < 25) {
+      data.bio = sample;
+      $('bio').value = sample;
+      save();
+    }
+    renderAiAnalysis('aiProfileOut');
+    msg(ctTr({ fr: 'Présentation mise à jour et analysée.', en: 'Summary updated and analyzed.', ar: 'تم تحديث النبذة وتحليلها.' }));
+  };
   const tags = $('skillTags');
   const draw = () => {
     tags.replaceChildren();
@@ -165,7 +198,7 @@ function profile() {
       b.type = 'button';
       b.textContent = '×';
       b.setAttribute('aria-label', ctTr({ fr: 'Retirer ', en: 'Remove ', ar: 'إزالة ' }) + s);
-      b.onclick = () => { data.skills.splice(i, 1); save(); draw(); };
+      b.onclick = () => { data.skills.splice(i, 1); save(); draw(); renderAiAnalysis('aiProfileOut'); };
       t.append(b);
       tags.append(t);
     });
@@ -177,11 +210,13 @@ function profile() {
     $('skillInput').value = '';
     save();
     draw();
+    renderAiAnalysis('aiProfileOut');
   };
   $('skillInput').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('addSkill').click(); } };
   ['bio', 'languages', 'city', 'experience'].forEach(id => $(id).oninput = e => {
     data[id] = id === 'languages' ? e.target.value.split(',').map(v => v.trim()).filter(Boolean) : e.target.value;
     save();
+    renderAiAnalysis('aiProfileOut');
   });
 }
 
@@ -205,11 +240,15 @@ function documents() {
 }
 
 function offerStep() {
+  let domainOnly = true;
+  const matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
+  const primaryLabel = matchPack ? (matchPack.analysis.primaryDomain.label[ctLang()] || matchPack.analysis.primaryDomain.label.fr) : '';
+  const matchCount = matchPack ? matchPack.ranked.filter(r => r.compatible).length : offers.length;
   content.innerHTML = panel(
-    ctTr({ fr: 'Offres fictives', en: 'Fictional offers', ar: 'عروض تجريبية' }),
-    ctTr({ fr: 'Ajoutez jusqu’à cinq offres à votre liste de démonstration. Aucun employeur ne recevra ces choix.', en: 'Add up to five offers to your demo list. No employer will receive these selections.', ar: 'أضف حتى خمسة عروض إلى قائمتك التجريبية. لن يتلقى أي مشغّل هذه الاختيارات.' }),
+    ctTr({ fr: 'Offres adaptées à votre profil', en: 'Offers tailored to your profile', ar: 'عروض مناسبة لملفك' }),
+    ctTr({ fr: 'Tri automatique selon votre domaine et vos compétences. Aucun employeur réel ne reçoit ces choix.', en: 'Automatically filtered by your domain and skills. No real employer receives these selections.', ar: 'فرز تلقائي حسب مجالك ومهاراتك. لا يتلقى أي مشغّل هذه الاختيارات.' }),
     `${data.selected.length} / 5`,
-    `<input id="offerSearch" class="search" placeholder="${ctTr({ fr: 'Rechercher un poste, une compétence ou une ville…', en: 'Search a role, skill or city…', ar: 'ابحث عن منصب، مهارة أو مدينة…' })}"><div id="offerList" class="offer-list" style="margin-top:11px"></div>`
+    `<div class="ct-ai-banner"><div><b>✦ ${ctTr({ fr: 'Tri IA actif', en: 'AI matching active', ar: 'الفرز الذكي مفعّل' })}</b> · ${esc(primaryLabel)} (${matchCount})</div><button id="toggleDomainOffers" type="button" class="ct-ai-toggle">${ctTr({ fr: 'Voir toutes les offres', en: 'Show all offers', ar: 'عرض كل العروض' })}</button></div><input id="offerSearch" class="search" placeholder="${ctTr({ fr: 'Rechercher un poste, une compétence ou une ville…', en: 'Search a role, skill or city…', ar: 'ابحث عن منصب، مهارة أو مدينة…' })}"><div id="offerList" class="offer-list" style="margin-top:11px"></div>`
   ) + panel(
     ctTr({ fr: 'Mes offres choisies', en: 'My selected offers', ar: 'عروضي المختارة' }),
     ctTr({ fr: 'Ajoutez une courte lettre fictive pour chaque choix.', en: 'Add a short fictional cover note for each selection.', ar: 'أضف رسالة تحفيز تجريبية قصيرة لكل اختيار.' }),
@@ -219,10 +258,15 @@ function offerStep() {
   const render = () => {
     const q = $('offerSearch').value.toLowerCase(), list = $('offerList');
     list.replaceChildren();
-    offers.filter(o => `${o.title.fr} ${o.title.en} ${o.title.ar} ${o.city.fr} ${o.city.en} ${o.city.ar} ${o.skills}`.toLowerCase().includes(q)).forEach(o => {
+    const items = matchPack ? matchPack.ranked.filter(r => !domainOnly || r.compatible) : offers.map(o => ({ offer: o, compatible: true, matchPct: 85, matchedDomain: null }));
+    items.filter(({ offer: o }) => `${o.title.fr} ${o.title.en} ${o.title.ar} ${o.city.fr} ${o.city.en} ${o.city.ar} ${o.skills}`.toLowerCase().includes(q)).forEach(({ offer: o, compatible, matchPct, matchedDomain }) => {
       const c = document.createElement('article');
       c.className = 'offer';
-      c.innerHTML = `<div><h3>${esc(ctTr(o.title))}</h3><p>${esc(o.company)} · ${esc(ctTr(o.city))} · ${esc(o.type)}</p><div class="offer-tags"><span>${esc(ctTr(o.level))}</span><span>${esc(o.skills)}</span></div></div>`;
+      const domTxt = matchedDomain ? (matchedDomain[ctLang()] || matchedDomain.fr) : '';
+      const badgeHtml = compatible
+        ? `<span class="ct-match-badge ok">✦ ${matchPct}%${domTxt ? ' · ' + esc(domTxt) : ''}</span>`
+        : `<span class="ct-match-badge off">${ctTr({ fr: 'Hors domaine', en: 'Outside domain', ar: 'خارج التخصص' })}</span>`;
+      c.innerHTML = `<div><h3>${esc(ctTr(o.title))} ${badgeHtml}</h3><p>${esc(o.company)} · ${esc(ctTr(o.city))} · ${esc(o.type)}</p><div class="offer-tags"><span>${esc(ctTr(o.level))}</span><span>${esc(o.skills)}</span></div></div>`;
       const b = document.createElement('button');
       b.type = 'button';
       const isAdded = data.selected.some(x => x.id === o.id);
@@ -263,6 +307,13 @@ function offerStep() {
       box.append(rem, lab);
       sel.append(box);
     });
+  };
+  $('toggleDomainOffers').onclick = () => {
+    domainOnly = !domainOnly;
+    $('toggleDomainOffers').textContent = domainOnly
+      ? ctTr({ fr: 'Voir toutes les offres', en: 'Show all offers', ar: 'عرض كل العروض' })
+      : ctTr({ fr: 'Uniquement mon domaine', en: 'My domain only', ar: 'مجالي فقط' });
+    render();
   };
   $('offerSearch').oninput = render;
   render();

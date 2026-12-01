@@ -287,13 +287,6 @@ function HeroExplore() {
   if (heroExplore) {
     createRoot(heroExplore).render(<HeroExplore />);
   }
-  const privacy = $(".privacy");
-  if (privacy) {
-    const host = document.createElement("section");
-    host.className = "umx-host umx-section-home";
-    privacy.insertAdjacentElement("beforebegin", host);
-    createRoot(host).render(<div className="umx-stack"><strong>Assistant profil (aperçu)</strong><AssistantPreview /></div>);
-  }
 }
 
 /* ───────── Espace étudiant (contenu redessiné à chaque étape) ───────── */

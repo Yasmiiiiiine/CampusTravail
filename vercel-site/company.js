@@ -153,31 +153,62 @@ function renderPipelineSummary() {
   }).join('');
 }
 
+let compatibleOnly = true;
+
 function profileTable() {
-  const rows = data.profiles.filter(p => p.available).slice(0, 4);
+  const avail = data.profiles.filter(p => p.available);
+  const pack = window.ctMatch ? window.ctMatch.rankProfilesForCompany(avail, data.offers, data.customNeed) : null;
+  const rows = (pack ? pack.ranked.filter(r => r.compatible).map(r => r.profile) : avail).slice(0, 4);
   const arrow = ctLang() === 'ar' ? '←' : '→';
   $('recentCandidates').innerHTML = rows.map(p => `<tr><td><span class="person"><i class="initials">${p.initials}</i>${esc(p.name)}</span></td><td>${esc(txt(p.title))}</td><td><span class="badge available">${ctTr({ fr: 'Disponible', en: 'Available', ar: 'متاح' })}</span></td><td><span class="badge ${p.verified ? 'verified' : ''}">${p.verified ? ctTr({ fr: 'Vérifié', en: 'Verified', ar: 'موثّق' }) : ctTr({ fr: 'À vérifier', en: 'To verify', ar: 'قيد التحقق' })}</span></td><td><button class="link-button" data-profile="${p.id}">${ctTr({ fr: 'Voir', en: 'View', ar: 'عرض' })} ${arrow}</button></td></tr>`).join('') || `<tr><td colspan="5">${ctTr({ fr: 'Aucun profil disponible dans cette démo.', en: 'No available profiles in this demo.', ar: 'لا توجد ملفات متاحة في هذا العرض.' })}</td></tr>`;
 }
 
-function profileCard(p) {
-  const match = Math.max(72, 97 - p.id.charCodeAt(0) % 18);
+function profileCard(item) {
+  const p = item.profile || item;
+  const match = item.matchPct || Math.max(72, 97 - p.id.charCodeAt(0) % 18);
+  const domTxt = item.matchedDomain ? (item.matchedDomain[ctLang()] || item.matchedDomain.fr) : '';
   const arrow = ctLang() === 'ar' ? '←' : '→';
-  return `<article class="candidate-card"><div class="candidate-head"><i class="initials">${p.initials}</i><div><h3>${esc(p.name)}</h3><p>${esc(txt(p.title))}</p></div></div><div class="candidate-meta">${esc(txt(p.degree))}<br>⌖ ${esc(txt(p.city))} · ${ctTr({ fr: 'Disponible', en: 'Available', ar: 'متاح' })}</div><div class="candidate-skills">${p.skills.map(s => `<span>${esc(s)}</span>`).join('')}</div><div class="candidate-foot"><span class="match">${p.verified ? ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }) : ctTr({ fr: 'Vérification en attente', en: 'Verification pending', ar: 'بانتظار التوثيق' })} · ${match}%</span><button data-profile="${p.id}">${ctTr({ fr: 'Consulter', en: 'Inspect', ar: 'معاينة' })} ${arrow}</button></div></article>`;
+  const matchBadge = item.compatible !== false
+    ? `<span class="ct-match-badge ok">✦ ${match}%${domTxt ? ' · ' + esc(domTxt) : ''}</span>`
+    : `<span class="ct-match-badge off">${ctTr({ fr: 'Hors spécialité', en: 'Outside specialty', ar: 'خارج التخصص' })}</span>`;
+  return `<article class="candidate-card"><div class="candidate-head"><i class="initials">${p.initials}</i><div><h3>${esc(p.name)}</h3><p>${esc(txt(p.title))}</p></div></div><div class="candidate-meta">${esc(txt(p.degree))}<br>⌖ ${esc(txt(p.city))} · ${ctTr({ fr: 'Disponible', en: 'Available', ar: 'متاح' })}</div><div class="candidate-skills">${p.skills.map(s => `<span>${esc(s)}</span>`).join('')}</div><div class="candidate-foot"><span class="match">${p.verified ? ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }) : ctTr({ fr: 'Vérification en attente', en: 'Verification pending', ar: 'بانتظار التوثيق' })} · ${matchBadge}</span><button data-profile="${p.id}">${ctTr({ fr: 'Consulter', en: 'Inspect', ar: 'معاينة' })} ${arrow}</button></div></article>`;
 }
 
 function renderProfiles() {
   const form = new FormData($('profileFilters'));
   const q = (form.get('query') || '').toLowerCase();
   const city = form.get('city') || '', level = form.get('level') || '';
-  const list = data.profiles.filter(p => {
+  const avail = data.profiles.filter(p => p.available);
+  const pack = window.ctMatch ? window.ctMatch.rankProfilesForCompany(avail, data.offers, data.customNeed) : null;
+  const banner = $('companyNeedsBanner');
+  if (banner && pack) {
+    const doms = pack.needs.domains.slice(0, 3).map(d => d.label[ctLang()] || d.label.fr);
+    banner.innerHTML = `<div class="ct-ai-needs-info"><b>✦ ${ctTr({ fr: 'Analyse des besoins de l’entreprise :', en: 'Company needs analysis:', ar: 'تحليل احتياجات المؤسسة:' })}</b> <span class="ct-ai-chips">${doms.map(n => `<span>${esc(n)}</span>`).join('') || `<span>${ctTr({ fr: 'Toutes spécialités', en: 'All specialties', ar: 'كل التخصصات' })}</span>`}</span></div><div class="ct-ai-needs-form"><input id="companyNeedInput" value="${esc(data.customNeed || '')}" placeholder="${ctTr({ fr: 'Préciser un besoin (ex. Java, Data, Réseaux)…', en: 'Specify a need (e.g. Java, Data, Networks)…', ar: 'حدّد حاجة (مثال: Java، بيانات، شبكات)…' })}"><button id="analyzeNeedsBtn" type="button" class="btn teal small">${ctTr({ fr: 'Analyser nos besoins', en: 'Analyze needs', ar: 'تحليل الاحتياجات' })}</button></div>`;
+    $('analyzeNeedsBtn').onclick = () => {
+      data.customNeed = $('companyNeedInput').value.trim();
+      save();
+      renderProfiles();
+      toast(ctTr({ fr: 'Besoins analysés : candidats triés automatiquement.', en: 'Needs analyzed: candidates sorted automatically.', ar: 'تم تحليل الاحتياجات وفرز المترشحين تلقائياً.' }));
+    };
+    $('companyNeedInput').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('analyzeNeedsBtn').click(); } };
+  }
+  const source = pack ? pack.ranked.filter(r => !compatibleOnly || r.compatible) : avail.map(p => ({ profile: p, compatible: true, matchPct: 85 }));
+  const list = source.filter(({ profile: p }) => {
     const pCity = p.cityFr || txt(p.city);
     const pDeg = typeof p.degree === 'object' ? `${p.degree.fr} ${p.degree.en} ${p.degree.ar}` : p.degree;
     const hay = `${p.name} ${typeof p.title === 'object' ? `${p.title.fr} ${p.title.en} ${p.title.ar}` : p.title} ${pDeg} ${typeof p.city === 'object' ? `${p.city.fr} ${p.city.en} ${p.city.ar}` : p.city} ${p.skills.join(' ')}`.toLowerCase();
-    return p.available && (!city || pCity === city) && (!level || (p.degreeKey || pDeg).includes(level)) && (!q || hay.includes(q));
+    return (!city || pCity === city) && (!level || (p.degreeKey || pDeg).includes(level)) && (!q || hay.includes(q));
   });
-  $('candidateGrid').innerHTML = list.map(profileCard).join('') || `<div class="card empty-state"><h3>${ctTr({ fr: 'Aucun profil trouvé', en: 'No profiles found', ar: 'لم يتم العثور على أي ملف' })}</h3><p>${ctTr({ fr: 'Modifiez les filtres et réessayez.', en: 'Adjust the filters and try again.', ar: 'عدّل الفلاتر وحاول مجدداً.' })}</p></div>`;
+  $('candidateGrid').innerHTML = list.map(profileCard).join('') || `<div class="card empty-state"><h3>${ctTr({ fr: 'Aucun profil compatible trouvé', en: 'No matching profiles found', ar: 'لم يتم العثور على أي ملف مطابق' })}</h3><p>${ctTr({ fr: 'Ajustez vos besoins ou affichez tous les profils.', en: 'Adjust your needs or show all profiles.', ar: 'عدّل الاحتياجات أو اعرض كل الملفات.' })}</p></div>`;
   const lang = ctLang();
-  $('resultCount').textContent = lang === 'en' ? `${list.length} profile(s) match these criteria` : lang === 'ar' ? `${list.length} ملف مطابق لهذه المعايير` : `${list.length} profil(s) correspondent à ces critères`;
+  $('resultCount').textContent = lang === 'en' ? `${list.length} matching graduate(s)` : lang === 'ar' ? `${list.length} خريج مطابق لاحتياجاتكم` : `${list.length} diplômé(s) compatible(s) avec vos besoins`;
+  const tog = $('toggleCompatibleProfiles');
+  if (tog) {
+    tog.textContent = compatibleOnly
+      ? ctTr({ fr: 'Voir tous les profils', en: 'Show all profiles', ar: 'عرض كل الملفات' })
+      : ctTr({ fr: 'Compatibles uniquement', en: 'Compatible only', ar: 'المطابقون فقط' });
+    tog.onclick = () => { compatibleOnly = !compatibleOnly; renderProfiles(); };
+  }
 }
 
 function renderOffers() {
