@@ -82,6 +82,50 @@
 [data-theme="dark"] .ct-match-badge.ok { color: #6ee7b7; }
 [data-theme="dark"] .ct-ai-banner { color: #e2e8f0; }
 
+/* ---------- Auth PROGRES & bouton Installer PWA ---------- */
+.ct-auth-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
+  border-radius: 12px; background: var(--ct-pref-soft); border: 1px solid var(--ct-pref-border);
+  margin: 14px 0 12px;
+}
+.ct-auth-tabs button {
+  appearance: none; border: 0; background: transparent; color: var(--ct-pref-muted);
+  font: 700 12.5px var(--font-ui, system-ui, sans-serif); padding: 9px 10px;
+  border-radius: 9px; cursor: pointer; transition: background .2s ease, color .2s ease;
+}
+.ct-auth-tabs button.active {
+  background: #0f2a47; color: #ffffff; box-shadow: 0 3px 10px rgba(15, 42, 71, 0.2);
+}
+.ct-auth-msg { font-size: 12.5px; font-weight: 600; margin: 6px 0 10px; min-height: 18px; }
+.ct-auth-msg.err { color: #dc2626; }
+.ct-auth-msg.ok { color: #0d9488; }
+.ct-demo-fills {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px;
+  font-size: 11.5px; color: var(--ct-pref-muted);
+}
+.ct-demo-fills button {
+  border: 1px solid var(--ct-pref-border); background: var(--ct-pref-soft);
+  color: var(--ct-pref-ink); border-radius: 999px; padding: 4px 10px;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.ct-demo-fills button:hover { border-color: #14b8a6; }
+.ct-progres-note {
+  padding: 11px 13px; border-radius: 11px; margin-bottom: 12px;
+  background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.32);
+  font-size: 12px; color: var(--ct-pref-ink);
+}
+.ct-progres-note b { display: block; margin-bottom: 2px; }
+.ct-progres-status {
+  margin-top: 12px; padding: 11px 13px; border-radius: 11px; font-size: 12px;
+  display: grid; gap: 4px;
+}
+.ct-progres-status.wait { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); }
+.ct-progres-status.ok { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); }
+.ct-progres-status a { color: #0d9488; font-weight: 700; text-decoration: none; }
+.ct-install-btn { border-color: #14b8a6 !important; color: #0f766e !important; font-weight: 700 !important; }
+[data-theme="dark"] .ct-install-btn { color: #5eead4 !important; }
+[data-theme="dark"] .ct-auth-tabs button.active { background: #14b8a6; color: #09192e; }
+
 /* ---------- Barre de préférences (Langue + Thème) ---------- */
 .ct-prefs {
   display: inline-flex;

@@ -120,7 +120,17 @@ function renderStudents() {
   $('studentCount').textContent = lang === 'en' ? `${rows.length} student(s)` : lang === 'ar' ? `${rows.length} طالب` : `${rows.length} étudiant(s)`;
 }
 
+function renderAccountRequests() {
+  const wrap = $('accountRequestsWrap');
+  if (!wrap) return;
+  let reqs = [];
+  try { reqs = JSON.parse(localStorage.getItem('ct-reg-requests') || '[]'); } catch (e) {}
+  if (!reqs.length) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = `<article class="card" style="margin-bottom:14px"><div class="card-head"><div><h3>${ctTr({ fr: 'Demandes d’ouverture de compte (modèle PROGRES)', en: 'Account registration requests (PROGRES model)', ar: 'طلبات فتح الحسابات (نموذج PROGRES)' })}</h3><p>${ctTr({ fr: 'L’accès à l’application est débloqué après validation par l’université.', en: 'App access is unlocked after university validation.', ar: 'يُفتح الحساب في التطبيق بعد مصادقة الجامعة.' })}</p></div></div><div class="candidate-grid">${reqs.map(r => `<article class="candidate-card"><div class="candidate-head"><i class="initials">${esc((r.name || 'CT').slice(0, 2).toUpperCase())}</i><div><h3>${esc(r.name)}</h3><p>${esc(r.specialty)} · ${esc(r.university)}</p></div></div><div class="candidate-meta">Matricule / RC : <b>${esc(r.matricule)}</b><br>${esc(r.email)}</div>${r.status === 'verified' ? `<span class="badge verified">✓ ${ctTr({ fr: 'Compte activé', en: 'Account activated', ar: 'الحساب مفعّل' })}</span>` : `<button class="button primary" data-approve-req="${r.id}">${ctTr({ fr: 'Vérifier & Activer le compte', en: 'Verify & Activate account', ar: 'تحقق وتفعيل الحساب' })}</button>`}</article>`).join('')}</div></article>`;
+}
+
 function renderVerification() {
+  renderAccountRequests();
   const pending = students.filter(s => !s.verified);
   $('verificationCards').innerHTML = pending.map(s => `<article class="candidate-card"><div class="candidate-head"><i class="initials">${esc(s.first[0] + s.last[0])}</i><div><h3>${esc(s.first)} ${esc(s.last)}</h3><p>${esc(trDeg(s.degree))} · ${esc(trSpec(s.specialty))}</p></div></div><div class="candidate-meta">${ctTr({ fr: 'Année d’obtention :', en: 'Graduation year:', ar: 'سنة التخرج:' })} ${s.year}<br>${ctTr({ fr: 'Université : USTHB (démo)', en: 'University: USTHB (demo)', ar: 'الجامعة: USTHB (تجريبي)' })}</div><button class="button primary" data-verify="${s.id}">${ctTr({ fr: 'Confirmer le diplôme fictif', en: 'Confirm fictional degree', ar: 'تأكيد الشهادة التجريبية' })}</button></article>`).join('') || `<article class="card empty-state"><h3>${ctTr({ fr: 'Aucun dossier en attente', en: 'No pending records', ar: 'لا توجد ملفات معلقة' })}</h3><p>${ctTr({ fr: 'Tous les profils de démonstration sont vérifiés.', en: 'All demo profiles are verified.', ar: 'جميع الملفات التجريبية موثّقة.' })}</p></article>`;
 }
@@ -145,6 +155,25 @@ document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click'
 $('studentFilters').addEventListener('submit', e => { e.preventDefault(); renderStudents(); });
 $('studentFilters').addEventListener('input', renderStudents);
 document.body.addEventListener('click', e => {
+  const reqBtn = e.target.closest('[data-approve-req]');
+  if (reqBtn) {
+    const id = Number(reqBtn.dataset.approveReq);
+    try {
+      const reqs = JSON.parse(localStorage.getItem('ct-reg-requests') || '[]');
+      const target = reqs.find(r => r.id === id);
+      if (target) {
+        target.status = 'verified';
+        localStorage.setItem('ct-reg-requests', JSON.stringify(reqs));
+        renderAccountRequests();
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = ctTr({ fr: 'Compte vérifié et activé : l’utilisateur peut maintenant se connecter.', en: 'Account verified and activated: user can now sign in.', ar: 'تم التحقق وتفعيل الحساب: يمكن للمستخدم الآن تسجيل الدخول.' });
+        document.body.append(toast);
+        setTimeout(() => toast.remove(), 2600);
+      }
+    } catch (err) {}
+    return;
+  }
   const b = e.target.closest('[data-verify]');
   if (b) {
     toggleVerification(b.dataset.verify);
