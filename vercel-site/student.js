@@ -241,21 +241,21 @@ function documents() {
 
 function offerStep() {
   let domainOnly = true;
-  const matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
-  const primaryLabel = matchPack ? (matchPack.analysis.primaryDomain.label[ctLang()] || matchPack.analysis.primaryDomain.label.fr) : '';
-  const matchCount = matchPack ? matchPack.ranked.filter(r => r.compatible).length : offers.length;
+  let matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
   content.innerHTML = panel(
     ctTr({ fr: 'Offres adaptées à votre profil', en: 'Offers tailored to your profile', ar: 'عروض مناسبة لملفك' }),
-    ctTr({ fr: 'Tri automatique selon votre domaine et vos compétences. Aucun employeur réel ne reçoit ces choix.', en: 'Automatically filtered by your domain and skills. No real employer receives these selections.', ar: 'فرز تلقائي حسب مجالك ومهاراتك. لا يتلقى أي مشغّل هذه الاختيارات.' }),
+    ctTr({ fr: 'Analysez votre profil pour filtrer et classer automatiquement les offres qui correspondent à votre domaine.', en: 'Analyze your profile to automatically filter and rank offers matching your domain.', ar: 'حلّل ملفك لفرز وترتيب العروض المناسبة لمجالك تلقائياً.' }),
     `${data.selected.length} / 5`,
-    `<div class="ct-ai-banner"><div><b>✦ ${ctTr({ fr: 'Tri IA actif', en: 'AI matching active', ar: 'الفرز الذكي مفعّل' })}</b> · ${esc(primaryLabel)} (${matchCount})</div><button id="toggleDomainOffers" type="button" class="ct-ai-toggle">${ctTr({ fr: 'Voir toutes les offres', en: 'Show all offers', ar: 'عرض كل العروض' })}</button></div><input id="offerSearch" class="search" placeholder="${ctTr({ fr: 'Rechercher un poste, une compétence ou une ville…', en: 'Search a role, skill or city…', ar: 'ابحث عن منصب، مهارة أو مدينة…' })}"><div id="offerList" class="offer-list" style="margin-top:11px"></div>`
+    `<div class="ct-ai-bar" style="margin-bottom:12px"><div class="ct-ai-voice"><span class="ct-ai-orb" aria-hidden="true"></span><span class="ct-ai-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button id="aiDictateOffers" class="btn light" type="button">${ctTr({ fr: 'Dicter ma présentation', en: 'Dictate summary', ar: 'إملاء النبذة' })}</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="aiAnalyzeOffers" class="btn teal" type="button">${ctTr({ fr: 'Analyser mon profil', en: 'Analyze my profile', ar: 'تحليل ملفي' })}</button><button id="toggleDomainOffers" type="button" class="ct-ai-toggle">${ctTr({ fr: 'Voir toutes les offres', en: 'Show all offers', ar: 'عرض كل العروض' })}</button></div></div><div id="aiOffersOut" style="margin-bottom:12px"></div><input id="offerSearch" class="search" placeholder="${ctTr({ fr: 'Rechercher un poste, une compétence ou une ville…', en: 'Search a role, skill or city…', ar: 'ابحث عن منصب، مهارة أو مدينة…' })}"><div id="offerList" class="offer-list" style="margin-top:11px"></div>`
   ) + panel(
     ctTr({ fr: 'Mes offres choisies', en: 'My selected offers', ar: 'عروضي المختارة' }),
     ctTr({ fr: 'Ajoutez une courte lettre fictive pour chaque choix.', en: 'Add a short fictional cover note for each selection.', ar: 'أضف رسالة تحفيز تجريبية قصيرة لكل اختيار.' }),
     ctTr({ fr: 'Enregistré localement', en: 'Saved locally', ar: 'محفوظ محلياً' }),
     '<div id="selectedOffers"></div>'
   );
+  renderAiAnalysis('aiOffersOut');
   const render = () => {
+    matchPack = window.ctMatch ? window.ctMatch.rankOffersForStudent(data, offers) : null;
     const q = $('offerSearch').value.toLowerCase(), list = $('offerList');
     list.replaceChildren();
     const items = matchPack ? matchPack.ranked.filter(r => !domainOnly || r.compatible) : offers.map(o => ({ offer: o, compatible: true, matchPct: 85, matchedDomain: null }));
@@ -307,6 +307,22 @@ function offerStep() {
       box.append(rem, lab);
       sel.append(box);
     });
+  };
+  $('aiAnalyzeOffers').onclick = () => {
+    renderAiAnalysis('aiOffersOut');
+    render();
+    msg(ctTr({ fr: 'Profil analysé : offres triées selon votre domaine.', en: 'Profile analyzed: offers sorted by your domain.', ar: 'تم تحليل الملف وفرز العروض حسب مجالك.' }));
+  };
+  $('aiDictateOffers').onclick = () => {
+    const sample = ctTr({
+      fr: 'Diplômé en génie logiciel, spécialisé en Java, Spring Boot et SQL, motivé pour rejoindre une équipe technique en Algérie.',
+      en: 'Software engineering graduate specializing in Java, Spring Boot and SQL, eager to join a tech team in Algeria.',
+      ar: 'خريج هندسة البرمجيات، متخصص في Java وSpring Boot وSQL، متحمس للانضمام إلى فريق تقني في الجزائر.'
+    });
+    if (!data.bio || data.bio.length < 25) { data.bio = sample; save(); }
+    renderAiAnalysis('aiOffersOut');
+    render();
+    msg(ctTr({ fr: 'Présentation prise en compte et offres actualisées.', en: 'Summary applied and offers updated.', ar: 'تم اعتماد النبذة وتحديث العروض.' }));
   };
   $('toggleDomainOffers').onclick = () => {
     domainOnly = !domainOnly;
