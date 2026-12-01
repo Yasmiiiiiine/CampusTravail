@@ -54,11 +54,11 @@
               <label for="loginRole">Espace</label>
               <div class="p-pill">
                 <svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-                <select id="loginRole"><option value="student">Étudiant / Diplômé</option><option value="company">Entreprise</option><option value="university">Université (Scolarité)</option></select>
+                <select id="loginRole"><option value="student">Étudiant / Diplômé</option><option value="company">Entreprise</option></select>
               </div>
             </div>
             <div class="p-field">
-              <label for="authEmail">Entrez votre numéro d’inscription ou e-mail</label>
+              <label for="authEmail" id="loginIdLabel">N° d’inscription PROGRES ou e-mail</label>
               <div class="p-pill">
                 <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <input type="text" id="authEmail" required placeholder="2025-USTHB-104 ou nom@usthb.dz" autocomplete="username">
@@ -83,7 +83,7 @@
         </div>
 
         <div id="paneRegister" hidden>
-          <div class="ct-progres-note progres-info">
+          <div class="ct-progres-note progres-info" id="regInfoNote">
             <b>Ouverture soumise à validation universitaire</b>
             <span>Votre compte sur l’application est activé uniquement après vérification de votre dossier par l’université (système PROGRES).</span>
           </div>
@@ -93,30 +93,34 @@
               <div class="p-pill"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><select id="regRole"><option value="student">Étudiant / Diplômé</option><option value="company">Entreprise</option></select></div>
             </div>
             <div class="p-field">
-              <label for="regName">Nom complet (ou Entreprise)</label>
+              <label for="regName" id="regNameLabel">Nom complet</label>
               <div class="p-pill"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" id="regName" required placeholder="Ex. Yasmine R."></div>
             </div>
             <div class="p-field">
-              <label for="regMatricule">N° d’inscription PROGRES / BAC (ou RC)</label>
+              <label for="regMatricule" id="regMatLabel">N° d’inscription PROGRES / BAC</label>
               <div class="p-pill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg><input type="text" id="regMatricule" required placeholder="Ex. 2025-USTHB-218"></div>
             </div>
-            <div class="p-field">
+            <div class="p-field" id="regUniField">
               <label for="regUniversity">Université de rattachement</label>
               <div class="p-pill"><svg viewBox="0 0 24 24"><path d="m22 9-10-4L2 9l10 4 10-4z"/><path d="M6 11.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"/></svg><select id="regUniversity"><option>USTHB · Alger</option><option>Université d’Alger 1</option><option>Université Oran 1</option><option>Université Constantine 1</option><option>Université Akli Mohand Oulhadj · Bouira</option></select></div>
             </div>
-            <div class="p-field">
-              <label for="regSpecialty">Spécialité / Domaine</label>
-              <div class="p-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><input type="text" id="regSpecialty" required placeholder="Ex. Génie logiciel, Data Science…"></div>
+            <div class="p-field" id="regWilayaField" hidden>
+              <label for="regWilaya">Wilaya / Siège social</label>
+              <div class="p-pill"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><select id="regWilaya"><option>Alger</option><option>Oran</option><option>Blida</option><option>Constantine</option><option>Bouira</option><option>Tizi Ouzou</option><option>Ghardaïa</option><option>Tamanrasset</option></select></div>
             </div>
             <div class="p-field">
-              <label for="regEmail">Adresse e-mail</label>
-              <div class="p-pill"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input type="email" id="regEmail" required placeholder="nom@exemple.dz"></div>
+              <label for="regSpecialty" id="regSpecLabel">Spécialité / Diplôme</label>
+              <div class="p-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><input type="text" id="regSpecialty" required placeholder="Ex. Master Génie logiciel, Data Science…"></div>
+            </div>
+            <div class="p-field">
+              <label for="regEmail" id="regEmailLabel">Adresse e-mail</label>
+              <div class="p-pill"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input type="email" id="regEmail" required placeholder="nom@usthb.dz"></div>
             </div>
             <div class="p-field">
               <label for="regPassword">Mot de passe souhaité</label>
               <div class="p-pill"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="regPassword" required placeholder="••••••••"></div>
             </div>
-            <button type="submit" class="p-submit">Envoyer la demande à l’université</button>
+            <button type="submit" class="p-submit" id="regSubmitBtn">Envoyer la demande à l’université</button>
           </form>
           <div id="regStatusBox"></div>
           <div class="signin-foot progres-foot-link">
