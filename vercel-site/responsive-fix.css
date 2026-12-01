@@ -1,0 +1,115 @@
+/* =====================================================================
+   Campus Travail — correctifs d'affichage (PC + mobile) et défilement tactile
+   À charger EN DERNIER dans chaque page.
+   ===================================================================== */
+
+/* ---- 1. Défilement tactile ------------------------------------------
+   Cause du blocage : le canvas 3D du héro avait « touch-action: none » et
+   le texte du héro laissait passer le toucher vers lui ; le doigt posé sur
+   le héro ne pouvait donc plus faire défiler la page.                    */
+.tubes-canvas { touch-action: pan-y !important; }
+
+@media (hover: none), (pointer: coarse) {
+  /* Sur écran tactile, le fond 3D est purement décoratif. */
+  .tubes-canvas { pointer-events: none !important; cursor: auto !important; }
+  .hero-stage .hero,
+  .space-banner > *:not(canvas):not(.tubes-scrim) { pointer-events: auto !important; }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: auto;
+}
+html, body { height: auto; min-height: 0; }
+body {
+  overflow-x: clip;           /* pas de défilement horizontal parasite */
+  overflow-y: visible;        /* ne jamais bloquer le défilement vertical */
+  -webkit-overflow-scrolling: touch;
+}
+/* Tap réactif : pas de délai ni de zoom au double-toucher sur les contrôles */
+a, button, [role="button"], .xtab, .nav-item, .step-btn, .pillar-btn, input, select, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(20, 184, 166, .18);
+}
+/* Les zones à défilement horizontal ne bloquent pas le défilement vertical */
+.xtabs, .table-wrap, .role-switch, .space-switch, .sidebar nav[data-campus-navigation], .steps {
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+}
+
+/* ---- 2. Éléments fluides (aucun débordement) ------------------------ */
+img, svg, video, canvas, iframe { max-width: 100%; }
+img, video { height: auto; }
+.table-wrap, .table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { max-width: 100%; }
+h1, h2, h3, p, li, td, th, a, span { overflow-wrap: anywhere; }
+.hero, .hero-copy, .hero-art, .layout, main, section { min-width: 0; }
+
+/* ---- 3. En-tête (PC) ------------------------------------------------ */
+.header { gap: 12px; }
+.header .logo, .header .brand { flex: 0 0 auto; }
+.header .xtabs { min-width: 0; }
+.header-actions { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; }
+
+@media (min-width: 1025px) {
+  .hero { min-height: min(640px, 80vh); }
+}
+
+/* ---- 4. Tablette ---------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr !important; padding: 48px 24px 36px; min-height: 0; }
+  .hero-art { max-width: 560px; width: 100%; margin-inline: auto; }
+  .trust { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ---- 5. Mobile ------------------------------------------------------ */
+@media (max-width: 760px) {
+  .demo-strip { padding: 8px 12px; font-size: 10px; letter-spacing: .06em; line-height: 1.35; }
+
+  .header {
+    height: auto; min-height: 56px; padding: 8px 12px;
+    gap: 8px; flex-wrap: nowrap; overflow: visible;
+  }
+  /* La navigation est déjà fournie par la barre du bas : on libère l'en-tête. */
+  .header .xtabs { display: none !important; }
+  .header .logo { max-width: 46px; overflow: hidden; }
+  .header .logo-img { height: 34px; width: auto; }
+  .header-actions { margin-inline-start: auto; gap: 6px; max-width: calc(100vw - 80px); }
+  .header-actions .outline { padding: 8px 10px; font-size: 11.5px; white-space: nowrap; }
+
+  .hero { padding: 36px 20px 28px; gap: 22px; overflow: visible; }
+  .hero h1 { font-size: clamp(32px, 9.5vw, 44px); line-height: 1.12; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .hero-actions .button { min-height: 44px; }
+  .hero-art { margin-top: 4px; }
+  .hero-explore-card { max-width: 100%; }
+  .hero-art .orbit { display: none; }       /* décor : inutile et gênant sur petit écran */
+
+  .trust { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; padding: 20px 16px; }
+
+  /* Place pour la barre du bas (+ zone de sécurité iPhone/Android) */
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .umx-fab-dock { bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  .space-banner { border-radius: 14px; }
+  .layout { padding-inline: 10px; }
+  .footer { flex-wrap: wrap; gap: 6px 14px; }
+
+  /* Boutons et champs faciles à toucher (≥ 44 px) ; 16 px évite le zoom iOS */
+  button, .button, .btn, .outline, .nav-item, .step-btn, .pillar-btn { min-height: 44px; }
+  input, select, textarea { font-size: 16px; min-height: 44px; }
+}
+
+@media (max-width: 380px) {
+  .header-actions .outline { padding: 7px 8px; font-size: 11px; }
+  .ct-lang button { padding: 5px 5px; }
+}
+
+/* Écrans larges : contenu centré, jamais étiré */
+@media (min-width: 1600px) {
+  .hero, .layout { max-width: 1320px; }
+}
+
+/* Sens de lecture arabe : mêmes garanties */
+[dir="rtl"] .header-actions { margin-inline-start: 0; margin-inline-end: auto; }
