@@ -74,7 +74,7 @@
       if ($('regNameLabel')) $('regNameLabel').textContent = isCo ? 'Raison sociale de l’entreprise' : 'Nom complet';
       if ($('regName')) $('regName').placeholder = isCo ? 'Ex. TechAlger Solutions' : 'Ex. Yasmine R.';
       if ($('regMatLabel')) $('regMatLabel').textContent = isCo ? 'N° Registre de Commerce (RC / NIF)' : 'N° d’inscription PROGRES / BAC';
-      if ($('regMatricule')) $('regMatricule').placeholder = isCo ? 'Ex. RC-16-0094821' : 'Ex. 2025-USTHB-218';
+      if ($('regMatricule')) $('regMatricule').placeholder = isCo ? 'Ex. RC-16-0094821' : 'Ex. 2024matricule';
       if ($('regSpecLabel')) $('regSpecLabel').textContent = isCo ? 'Secteur & spécialités recherchées' : 'Spécialité / Diplôme';
       if ($('regSpecialty')) $('regSpecialty').placeholder = isCo ? 'Ex. Informatique, Data Science, Réseaux' : 'Ex. Master Génie logiciel, Data Science…';
       if ($('regEmailLabel')) $('regEmailLabel').textContent = isCo ? 'E-mail professionnel RH' : 'Adresse e-mail';
