@@ -112,7 +112,11 @@ export function BottomSheet({ open, title = "Options rapides", onClose, children
         aria-label={title}
         aria-hidden={!open}
         style={{ transform: open ? `translateY(${dragY}px)` : undefined, transition: start.current === null ? undefined : "none" }}
-        onPointerDown={(e) => { start.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerDown={(e) => {
+          if ((e.target as HTMLElement).closest("button, input, select, a, ul, [role='listbox'], [role='radio']")) return;
+          start.current = e.clientY;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
         onPointerMove={(e) => { if (start.current !== null) setDragY(Math.max(0, e.clientY - start.current)); }}
         onPointerUp={() => { const far = dragY > 40; start.current = null; setDragY(0); if (far) onClose(); }}
         onPointerCancel={() => { start.current = null; setDragY(0); }}
