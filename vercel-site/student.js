@@ -28,7 +28,7 @@ const offers = [
 ];
 
 const blank = {
-  identity: { phone: '', wilaya: 'Alger', commune: '', address: '' },
+  identity: { lastName: 'B.', firstName: 'Amine', email: 'amine.demo@campustravail.dz', phone: '', wilaya: 'Alger', commune: '', address: '' },
   formations: [],
   skills: ['Java', 'Spring Boot', 'SQL', 'Git'],
   languages: ['Arabe', 'Français', 'Anglais'],
@@ -91,14 +91,14 @@ function identity() {
     ctTr({ fr: 'Informations du profil de démonstration', en: 'Demo profile details', ar: 'معلومات الملف التجريبي' }),
     ctTr({ fr: 'Identité fictive préremplie pour essayer la plateforme.', en: 'Pre-filled fictional identity to try out the platform.', ar: 'هوية تجريبية مملوءة مسبقاً لتجربة المنصة.' }),
     ctTr({ fr: 'Compte fictif', en: 'Fictional account', ar: 'حساب تجريبي' }),
-    `<div class="grid"><div class="field"><label>${ctTr({ fr: 'Nom', en: 'Last name', ar: 'اللقب' })}</label><input value="B." readonly></div><div class="field"><label>${ctTr({ fr: 'Prénom', en: 'First name', ar: 'الاسم' })}</label><input value="Amine" readonly></div><div class="field"><label>${ctTr({ fr: 'E-mail', en: 'Email', ar: 'البريد الإلكتروني' })}</label><input value="amine.demo@campustravail.dz" readonly></div><div class="field"><label for="phone">${ctTr({ fr: 'Téléphone fictif', en: 'Fictional phone', ar: 'رقم هاتف تجريبي' })}</label><input id="phone" value="${esc(d.phone)}" placeholder="05, 06, 07…"></div><div class="field"><label for="wilaya">${ctTr({ fr: 'Wilaya', en: 'Province (Wilaya)', ar: 'الولاية' })}</label><input id="wilaya" value="${esc(d.wilaya)}"></div><div class="field"><label for="commune">${ctTr({ fr: 'Commune', en: 'Municipality', ar: 'البلدية' })}</label><input id="commune" value="${esc(d.commune)}"></div><div class="field full"><label for="address">${ctTr({ fr: 'Adresse (facultative)', en: 'Address (optional)', ar: 'العنوان (اختياري)' })}</label><input id="address" value="${esc(d.address)}"></div></div>`
+    `<div class="grid"><div class="field"><label for="lastName">${ctTr({ fr: 'Nom', en: 'Last name', ar: 'اللقب' })}</label><input id="lastName" value="${esc(d.lastName ?? 'B.')}"></div><div class="field"><label for="firstName">${ctTr({ fr: 'Prénom', en: 'First name', ar: 'الاسم' })}</label><input id="firstName" value="${esc(d.firstName ?? 'Amine')}"></div><div class="field"><label for="email">${ctTr({ fr: 'E-mail', en: 'Email', ar: 'البريد الإلكتروني' })}</label><input id="email" type="email" value="${esc(d.email ?? 'amine.demo@campustravail.dz')}"></div><div class="field"><label for="phone">${ctTr({ fr: 'Téléphone fictif', en: 'Fictional phone', ar: 'رقم هاتف تجريبي' })}</label><input id="phone" value="${esc(d.phone)}" placeholder="05, 06, 07…"></div><div class="field"><label for="wilaya">${ctTr({ fr: 'Wilaya', en: 'Province (Wilaya)', ar: 'الولاية' })}</label><input id="wilaya" value="${esc(d.wilaya)}"></div><div class="field"><label for="commune">${ctTr({ fr: 'Commune', en: 'Municipality', ar: 'البلدية' })}</label><input id="commune" value="${esc(d.commune)}"></div><div class="field full"><label for="address">${ctTr({ fr: 'Adresse (facultative)', en: 'Address (optional)', ar: 'العنوان (اختياري)' })}</label><input id="address" value="${esc(d.address)}"></div></div>`
   ) + panel(
     ctTr({ fr: 'Protection des données', en: 'Data protection', ar: 'حماية البيانات' }),
     ctTr({ fr: 'Aucune information de cette page n’est envoyée à Campus Travail.', en: 'No data on this page is sent to Campus Travail.', ar: 'لا يتم إرسال أي معلومات من هذه الصفحة إلى Campus Travail.' }),
     ctTr({ fr: 'Démo locale', en: 'Local demo', ar: 'عرض محلي' }),
     `<div class="locked">${ctTr({ fr: 'Les changements restent dans le stockage du navigateur utilisé. Effacez les données du navigateur pour réinitialiser la démonstration.', en: 'Changes stay in your browser storage. Clear browser data to reset the demo.', ar: 'تبقى التغييرات في تخزين المتصفح المستخدم. امسح بيانات المتصفح لإعادة ضبط العرض.' })}</div>`
   );
-  ['phone', 'wilaya', 'commune', 'address'].forEach(k => $(k).oninput = e => { data.identity[k] = e.target.value; save(); });
+  ['lastName', 'firstName', 'email', 'phone', 'wilaya', 'commune', 'address'].forEach(k => $(k).oninput = e => { data.identity[k] = e.target.value; save(); });
 }
 
 function academic() {

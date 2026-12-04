@@ -332,7 +332,6 @@ function initStudent() {
 function CompanyOverview() {
   return (
     <div className="umx-cards">
-      <UM.LineChart title="Vues des offres" />
       <UM.SemiGauge value={64} label="Taux de réponse" />
     </div>
   );
@@ -377,7 +376,6 @@ function initCompany() {
 function UniversityOverview() {
   return (
     <div className="umx-cards">
-      <UM.LineChart title="Diplômes vérifiés" values={[12, 18, 15, 24, 30, 28, 36]} unit="dossiers" />
       <UM.SemiGauge value={78} label="Taux de vérification" />
     </div>
   );

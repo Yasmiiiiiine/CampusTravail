@@ -55,7 +55,8 @@ body .topbar h1,body .heading h1,body .space-banner h1{color:var(--d-ink)!import
 body .topbar p,body .heading p,body .space-banner p{color:var(--d-muted)!important}
 .breadcrumb,.crumb{color:var(--d-faint)!important;font-size:11px!important}.breadcrumb b{color:var(--d-text)!important}
 body .eyebrow,body .space-banner .eyebrow{color:var(--d-muted)!important;letter-spacing:.1em!important;font-weight:600!important}
-body .company-pill,body .demo-profile{background:#fff!important;border:1px solid var(--d-line)!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;color:var(--d-text)!important}
+body .company-pill,body .demo-profile{background:#fff!important;border:1px solid var(--d-line)!important;border-radius:999px!important;box-shadow:0 2px 8px rgba(16,24,40,.06)!important;color:var(--d-text)!important;padding:5px 14px 5px 6px!important;display:inline-flex!important;align-items:center!important;gap:9px!important;white-space:nowrap;flex-shrink:0}
+body .demo-profile small{font-size:10.5px!important;font-weight:500!important;color:var(--d-muted)!important;padding-inline-start:8px;border-inline-start:1px solid var(--d-line);line-height:1}
 body .company-logo{background:var(--d-tray)!important;color:var(--d-dark)!important}
 body .demo-note,body .alert{background:#fff!important;border:1px solid var(--d-line)!important;border-left:3px solid var(--d-dark)!important;border-radius:10px!important;color:var(--d-muted)!important;box-shadow:none!important}
 body .demo-note b,body .alert b{color:var(--d-ink)}
