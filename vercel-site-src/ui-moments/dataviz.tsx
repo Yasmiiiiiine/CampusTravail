@@ -89,11 +89,12 @@ export function LineChart({ values = [120, 141, 136, 162, 158, 184, 191], labels
 }
 
 /* ───────── V1-36 · Gauge ───────── */
-export function SemiGauge({ value, label = "Taux de vérification" }: { value: number; label?: string }) {
-  const v = clamp(value);
+export function SemiGauge({ value, max = 100, label = "Taux de vérification", displayValue }: { value: number; max?: number; label?: string; displayValue?: string }) {
+  const v = clamp((value / max) * 100);
+  const shown = displayValue ?? (max === 100 ? String(Math.round(v)) : `${String(value).replace(".", ",")} / ${max}`);
   const arc = Math.PI * 42;
   return (
-    <div className="umx-gauge" role="img" aria-label={`${label} : ${Math.round(v)} sur 100`}>
+    <div className="umx-gauge" role="img" aria-label={`${label} : ${shown}`}>
       <svg width="120" height="72" viewBox="0 0 110 68" aria-hidden="true">
         <path d="M 13 56 A 42 42 0 0 1 97 56" className="umx-gauge-bg" />
         <path d="M 13 56 A 42 42 0 0 1 97 56" className="umx-gauge-fg" strokeDasharray={arc} strokeDashoffset={arc * (1 - v / 100)} />
@@ -101,7 +102,7 @@ export function SemiGauge({ value, label = "Taux de vérification" }: { value: n
           <line x1="55" y1="56" x2="55" y2="24" /><circle cx="55" cy="56" r="4" />
         </g>
       </svg>
-      <span>{label} : <b>{Math.round(v)}</b></span>
+      <span>{label} : <b>{shown}</b></span>
     </div>
   );
 }
