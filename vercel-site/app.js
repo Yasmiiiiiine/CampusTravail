@@ -53,7 +53,7 @@ function renderOffers(query = '') {
     const applied = apps.some(a => a.offer === o.id && a.statusKey !== 'withdrawn');
     const card = document.createElement('article');
     card.className = 'offer-card';
-    card.innerHTML = `<div class="offer-top"><span class="company-mark">${o.mark}</span><span class="tag">${o.type}</span></div><h3>${ctTr(o.title)}</h3><p class="company">${o.company}</p><div class="offer-meta"><span>⌖ ${ctTr(o.city)}</span><span>${ctTr(o.level)}</span></div><div class="offer-actions"><small>${ctTr(o.field)}</small><button data-apply="${o.id}" ${applied ? 'disabled' : ''}>${applied ? ctTr({ fr: 'Candidature envoyée', en: 'Application sent', ar: 'تم إرسال الترشح' }) : ctTr({ fr: 'Consulter', en: 'View', ar: 'معاينة' })} ${applied ? '' : arrow}</button></div>`;
+    card.innerHTML = `<div class="offer-top"><span class="company-mark">${o.mark}</span><span class="tag">${o.type}</span></div><h3>${ctTr(o.title)}</h3><p class="company">${o.company}</p><div class="offer-meta"><span>⌖ ${ctTr(o.city)}</span><span>${ctTr(o.level)}</span></div><div class="offer-actions"><small>${ctTr(o.field)}</small></div>`;
     root.append(card);
   });
   if (!root.childElementCount) {
