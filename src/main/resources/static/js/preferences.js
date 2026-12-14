@@ -186,7 +186,7 @@
 
   function getTheme() {
     var saved = readStorage(THEME_KEY);
-    return (saved && VALID_THEMES[saved]) ? saved : 'light';
+    return (saved && VALID_THEMES[saved]) ? saved : 'dark';
   }
 
   function getLang() {

@@ -610,7 +610,7 @@
   function getTheme() {
     var saved = readStorage(THEME_KEY);
     if (saved && VALID_THEMES[saved]) return saved;
-    return 'light';
+    return 'dark'; /* style Progrès : sombre par défaut */
   }
 
   function getLang() {

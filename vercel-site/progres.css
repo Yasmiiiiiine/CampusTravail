@@ -1,0 +1,563 @@
+/* =====================================================================
+   Campus Travail — Style « Progrès »
+   Reprend le langage visuel de l'application mobile Student Portal :
+   • fond marine #0b1623, cartes arrondies, vert teal du logo (#14B8A6 / #2DD4BF), textes clairs
+   • en-tête vert plein, bouton rond translucide
+   • tuiles vertes (icône + libellé), onglets en pilules, barre de navigation basse
+   • carte « décision » avec liseré vert, chiffres verts / rouges
+   • bandeaux d'information jaune pâle, champs à contour vert
+   À charger EN DERNIER sur : étudiant, entreprise, université
+   (vercel-site) et sur les pages de l'application Spring.
+   ===================================================================== */
+
+:root {
+  --pg-bg: #0b1623;
+  --pg-surface: #122132;
+  --pg-surface-2: #17283c;
+  --pg-green: #0d9488;
+  --pg-green-deep: #0f766e;
+  --pg-green-bright: #2dd4bf;
+  --pg-green-soft: #0f3037;
+  --pg-green-line: rgba(45, 212, 191, .5);
+  --pg-ink: #f8fafc;
+  --pg-text: #e6edf5;
+  --pg-muted: #b9c7d6;
+  --pg-line: #23374d;
+  --pg-bad: #ff5a5a;
+  --pg-bad-soft: #3a1a1d;
+  --pg-warn-bg: #fdf1c4;
+  --pg-warn-ink: #7a5a00;
+  --pg-warn-line: #ecd98a;
+  --pg-radius: 16px;
+  --pg-radius-lg: 22px;
+  --pg-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+  --pg-on-green: #ffffff;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --pg-bg: #eef4f8;
+  --pg-surface: #ffffff;
+  --pg-surface-2: #f3f8f6;
+  --pg-green-soft: #dcf3f0;
+  --pg-green-line: rgba(13, 148, 136, .6);
+  --pg-ink: #0f2a47;
+  --pg-text: #27394d;
+  --pg-muted: #526477;
+  --pg-line: #dce4ee;
+  --pg-bad: #d93636;
+  --pg-bad-soft: #fde8e8;
+  --pg-shadow: 0 10px 28px rgba(16, 60, 48, .10);
+  color-scheme: light;
+}
+
+:root[data-theme][data-theme] {
+  /* Les anciennes feuilles lisent ces variables : on les redirige. */
+  --navy: var(--pg-ink);
+  --blue: var(--pg-green);
+  --teal: var(--pg-green-bright);
+  --bg: var(--pg-bg);
+  --ink: var(--pg-text);
+  --text: var(--pg-text);
+  --muted: var(--pg-muted);
+  --line: var(--pg-line);
+  --white: var(--pg-surface);
+  --shadow: var(--pg-shadow);
+  --radius: var(--pg-radius);
+
+  body {
+    background: var(--pg-bg) !important;
+    color: var(--pg-text) !important;
+  }
+
+  h1, h2, h3, h4 { color: var(--pg-ink); }
+  a { color: var(--pg-green-bright); }
+
+  /* ---------- Bandeau de démonstration ------------------------------ */
+  .public-bar, .demo-strip {
+    background: var(--pg-green-soft) !important;
+    color: var(--pg-green-bright) !important;
+    border-bottom: 1px solid var(--pg-line);
+  }
+
+  /* ---------- En-tête vert (comme « Student Portal ») --------------- */
+  .header, .top {
+    background: var(--pg-green) !important;
+    color: var(--pg-on-green) !important;
+    border: 0 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+    min-height: 64px;
+  }
+  .header .demo-profile, .header .demo-profile small,
+  .top .nav a, .top .brand { color: var(--pg-on-green) !important; }
+  .header .demo-profile i {
+    background: rgba(255, 255, 255, .22) !important;
+    color: #fff !important;
+  }
+  .header .demo-profile small { opacity: .8; }
+  .top .nav a {
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-weight: 600;
+    opacity: .92;
+    transition: background .15s;
+  }
+  .top .nav a:hover { background: rgba(255, 255, 255, .18); opacity: 1; }
+  .top button, .top button.secondary {
+    background: rgba(255, 255, 255, .2);
+    color: #fff;
+    border-radius: 999px;
+    padding: 9px 16px;
+  }
+  .top button:hover { background: rgba(255, 255, 255, .32); transform: none; }
+
+  /* Bouton thème (soleil) et langue : pastille ronde translucide */
+  .ct-theme-btn, .ct-lang button {
+    border-radius: 999px !important;
+  }
+  .header .ct-theme-btn, .top .ct-theme-btn, .topbar .ct-theme-btn {
+    background: rgba(255, 255, 255, .2) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+  }
+
+  /* ---------- Bandeaux verts (titre de page) ------------------------- */
+  .heading.space-banner, .topbar.space-banner {
+    background: linear-gradient(135deg, var(--pg-green), var(--pg-green-deep)) !important;
+    color: #fff !important;
+    border-radius: var(--pg-radius-lg);
+    padding: 22px 24px !important;
+    margin: 0 0 16px;
+    box-shadow: 0 12px 26px rgba(13, 148, 136, .22);
+    overflow: hidden;
+  }
+  .space-banner .tubes-canvas, .space-banner .tubes-scrim { display: none !important; }
+  .space-banner h1, .space-banner p, .space-banner .eyebrow, .space-banner .count,
+  .space-banner .breadcrumb, .space-banner .breadcrumb b, .space-banner .breadcrumb span {
+    color: #fff !important;
+  }
+  .space-banner p, .space-banner .breadcrumb { opacity: 1; }
+  .space-banner .count {
+    background: rgba(255, 255, 255, .2);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 700;
+  }
+  .space-banner .company-pill {
+    background: rgba(255, 255, 255, .18) !important;
+    border: 0 !important;
+    border-radius: 14px;
+    color: #fff;
+  }
+  .space-banner .company-pill b, .space-banner .company-pill small,
+  .space-banner .company-pill > a { color: #fff !important; }
+  .space-banner .company-logo { background: rgba(255, 255, 255, .25) !important; color: #fff !important; }
+
+  /* ---------- Surfaces / cartes ------------------------------------- */
+  .layout > .main { border: 0 !important; box-shadow: none !important; padding-top: 0 !important; background: transparent !important; }
+  .rail, .card, .panel, .candidate-card, .offer-card, .offer, .item,
+  .application-card, .document, .company-pill, dialog {
+    background: var(--pg-surface) !important;
+    border: 1px solid var(--pg-line) !important;
+    border-radius: var(--pg-radius) !important;
+    color: var(--pg-text);
+    box-shadow: var(--pg-shadow);
+  }
+  .card h2, .card h3, .panel h2, .panel h3, .offer h3, .offer-card h3,
+  .candidate-head h3, .view-heading h2, .settings-card h3, .security-card h3,
+  dialog h2 { color: var(--pg-ink) !important; }
+  .card p, .panel p, .card-head p, .view-heading p, .legal-note,
+  .candidate-head p, .offer-card p, .company-pill small { color: var(--pg-muted) !important; }
+
+  /* Carte « décision » : liseré vert à gauche */
+  .progress-box, .security-card, .settings-card, .selected, .demo {
+    background: var(--pg-green-soft) !important;
+    border: 1px solid var(--pg-green-line) !important;
+    border-left: 5px solid var(--pg-green) !important;
+    border-radius: var(--pg-radius) !important;
+    color: var(--pg-ink) !important;
+    box-shadow: none;
+  }
+  .progress-box strong { color: var(--pg-ink); font-size: 12px; }
+  .progress-box small { color: var(--pg-muted) !important; }
+  .demo { color: var(--pg-green-bright) !important; padding: 12px 16px; }
+
+  /* ---------- Tuiles de statistiques (tuiles vertes de l'accueil) ---- */
+  .stat-card {
+    background: linear-gradient(160deg, var(--pg-green), var(--pg-green-deep)) !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    color: #fff !important;
+    box-shadow: 0 10px 24px rgba(13, 148, 136, .25) !important;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(13, 148, 136, .35) !important; }
+  .stat-head { color: #ffffff !important; font-weight: 600; opacity: .95; }
+  .stat-icon { background: rgba(255, 255, 255, .22) !important; color: #fff !important; border-radius: 50% !important; }
+  .stat-value { color: #fff !important; }
+  .stat-card, .stat-card small, .stat-card span, .stat-card p, .stat-card div, .stat-card strong, .stat-card b { color: #fff !important; }
+  .stat-card .stat-icon, .stat-card .stat-icon * { color: #fff !important; }
+  .stat-change { color: #e6fffb !important; }
+
+  /* ---------- Anneau de progression --------------------------------- */
+  .ring {
+    background:
+      radial-gradient(closest-side, var(--pg-green-soft) 78%, transparent 80% 99%),
+      conic-gradient(var(--pg-green-bright) calc(var(--p) * 1%), rgba(255, 255, 255, .12) 0) !important;
+  }
+  .ring b { color: var(--pg-green-bright); font-size: 12px; }
+
+  /* ---------- Étapes = onglets en pilules --------------------------- */
+  .rail-title, .side-caption, .space-switch > span, .role-switch > span {
+    color: var(--pg-muted) !important;
+  }
+  .step-btn {
+    border-radius: 14px !important;
+    color: var(--pg-text) !important;
+    background: transparent !important;
+    border: 1.5px solid transparent !important;
+    transition: background .15s, border-color .15s;
+  }
+  .step-btn:hover { background: var(--pg-surface-2) !important; }
+  .step-btn .n {
+    border: 1.5px solid var(--pg-green-line) !important;
+    color: var(--pg-green-bright) !important;
+    background: transparent !important;
+  }
+  .step-btn.active {
+    background: var(--pg-green) !important;
+    color: #fff !important;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(13, 148, 136, .3);
+  }
+  .step-btn.active .n { background: #fff !important; border-color: #fff !important; color: var(--pg-green-deep) !important; }
+  .step-btn.done .n { background: var(--pg-green-soft) !important; border-color: var(--pg-green) !important; color: var(--pg-green-bright) !important; }
+
+  /* Sélecteur d'espace : pilules (comme 2026/2027 · 2025/2026) */
+  .space-switch, .role-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+  .space-switch > span, .role-switch > span { flex: 0 0 100%; font-size: 10px; letter-spacing: .12em; }
+  .space-switch a, .role-switch a {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 14px !important;
+    border: 1.5px solid var(--pg-green-line) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--pg-green-bright) !important;
+    font-weight: 700;
+    font-size: 11.5px;
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .space-switch a:hover, .role-switch a:hover { background: var(--pg-green-soft) !important; }
+  .space-switch a.active, .role-switch a.active,
+  .space-switch a[aria-current="page"], .role-switch a[aria-current="page"] {
+    background: var(--pg-green) !important;
+    border-color: var(--pg-green) !important;
+    color: #fff !important;
+  }
+
+  /* ---------- Barre latérale (entreprise / université) -------------- */
+  .sidebar {
+    background: var(--pg-surface) !important;
+    border-right: 1px solid var(--pg-line);
+    color: var(--pg-text);
+  }
+  .nav-item {
+    color: var(--pg-text) !important;
+    border-radius: 14px !important;
+    height: 44px !important;
+    font-weight: 600;
+    transition: background .15s;
+  }
+  .nav-item:hover { background: var(--pg-surface-2) !important; }
+  .nav-item i {
+    background: var(--pg-green-soft) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    color: var(--pg-green-bright) !important;
+    font-weight: 700;
+  }
+  .nav-item.active {
+    background: var(--pg-green) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 18px rgba(13, 148, 136, .28);
+  }
+  .nav-item.active i { background: rgba(255, 255, 255, .22) !important; color: #fff !important; }
+  .soon { color: var(--pg-muted) !important; }
+  .help-box {
+    background: var(--pg-green-soft) !important;
+    border: 1px solid var(--pg-green-line) !important;
+    border-radius: var(--pg-radius) !important;
+  }
+  .help-box b { color: var(--pg-ink) !important; }
+  .help-box p { color: var(--pg-muted) !important; }
+  .help-box a { color: var(--pg-green-bright) !important; }
+  .side-foot { color: var(--pg-muted) !important; border-color: var(--pg-line) !important; }
+
+  /* ---------- Formulaires : contour vert, coins 14 px ---------------- */
+  input, select, textarea,
+  .field input, .field select, .field textarea, .search,
+  .filter-form input, .filter-form select,
+  .form-grid input, .form-grid select, .form-grid textarea,
+  .row input, .application-card select {
+    background: var(--pg-surface-2) !important;
+    color: var(--pg-ink) !important;
+    border: 1.5px solid var(--pg-green-line) !important;
+    border-radius: 14px !important;
+    min-height: 46px;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+  }
+  textarea { min-height: 90px; }
+  input:focus, select:focus, textarea:focus {
+    outline: 0;
+    border-color: var(--pg-green-bright) !important;
+    box-shadow: 0 0 0 3px rgba(25, 194, 154, .22) !important;
+  }
+  input::placeholder, textarea::placeholder { color: var(--pg-muted); }
+  input[type="checkbox"], input[type="radio"] { min-height: 0; accent-color: var(--pg-green); }
+  label, .field label, .filter-form label, .form-grid label { color: var(--pg-text) !important; font-weight: 600; }
+
+  /* ---------- Boutons ------------------------------------------------ */
+  .btn, .button, .top button, button.secondary {
+    border-radius: 16px !important;
+    min-height: 46px;
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  .btn.primary, .button.primary {
+    background: var(--pg-green) !important;
+    color: #fff !important;
+    box-shadow: 0 10px 22px rgba(13, 148, 136, .28);
+  }
+  .btn.primary:hover, .button.primary:hover { background: var(--pg-green-deep) !important; transform: translateY(-1px); }
+  .btn.primary:disabled, .button.primary:disabled { opacity: .55; box-shadow: none; }
+  /* Bouton contour (« View My Reservations ») */
+  .btn.light, .btn.teal, button.secondary:not(.top button) {
+    background: transparent !important;
+    border: 2px solid var(--pg-green) !important;
+    color: var(--pg-green-bright) !important;
+  }
+  .btn.light:hover, .btn.teal:hover { background: var(--pg-green-soft) !important; }
+  .link-button, .demo-note button, .candidate-foot button { color: var(--pg-green-bright) !important; }
+  .close-button, .dialog-close { background: var(--pg-surface-2) !important; color: var(--pg-muted) !important; }
+
+  /* ---------- Pastilles, statuts, badges ----------------------------- */
+  .badge, .chip, .pill, .status, .demo-chip, .candidate-skills span,
+  .offer-tags span, .dialog-skills span, .period {
+    background: var(--pg-green-soft) !important;
+    color: var(--pg-green-bright) !important;
+    border: 1px solid var(--pg-green-line) !important;
+    border-radius: 999px !important;
+    font-weight: 700;
+  }
+  .badge.good, .badge.available, .status.accepted, .status.hired, .active-status, .match {
+    background: var(--pg-green) !important;
+    border-color: var(--pg-green) !important;
+    color: #fff !important;
+  }
+  .badge.gold, .badge.verified, .status.interview, .status.review, .status.shortlist {
+    background: var(--pg-warn-bg) !important;
+    border-color: var(--pg-warn-line) !important;
+    color: var(--pg-warn-ink) !important;
+  }
+  .status.rejected {
+    background: var(--pg-bad-soft) !important;
+    border-color: var(--pg-bad) !important;
+    color: var(--pg-bad) !important;
+  }
+  .initials, .company-logo {
+    background: var(--pg-green-soft) !important;
+    color: var(--pg-green-bright) !important;
+  }
+
+  /* ---------- Tableaux (relevé de notes) ----------------------------- */
+  table { border-collapse: separate; border-spacing: 0 6px; }
+  th {
+    color: var(--pg-muted) !important;
+    font-size: 10.5px !important;
+    letter-spacing: .1em;
+    border-bottom: 1px solid var(--pg-line) !important;
+  }
+  td {
+    color: var(--pg-text) !important;
+    border: 0 !important;
+    background: var(--pg-surface-2);
+    font-size: 12px !important;
+  }
+  td:first-child { border-radius: 12px 0 0 12px; border-left: 3px solid var(--pg-green) !important; }
+  td:last-child { border-radius: 0 12px 12px 0; }
+  td .person, td b { color: var(--pg-ink); }
+  td.num-good, .num-good { color: var(--pg-green-bright) !important; font-weight: 700; }
+  td.num-bad, .num-bad { color: var(--pg-bad) !important; font-weight: 700; }
+
+  /* ---------- Colonnes de pipeline & graphiques ---------------------- */
+  .pipeline-column { background: var(--pg-surface-2) !important; border-radius: var(--pg-radius) !important; }
+  .column-head { color: var(--pg-text) !important; }
+  .column-head b { background: var(--pg-green) !important; color: #fff !important; border-radius: 50% !important; }
+  .pipeline-track { background: var(--pg-line) !important; }
+  .pipeline-track i, .chart-col i {
+    background: linear-gradient(0deg, var(--pg-green-deep), var(--pg-green-bright)) !important;
+  }
+  .pipeline-track i { background: linear-gradient(90deg, var(--pg-green-deep), var(--pg-green-bright)) !important; }
+  .chart { background: repeating-linear-gradient(to bottom, transparent 0, transparent 34px, var(--pg-line) 35px) !important; border-color: var(--pg-line) !important; }
+  .pipeline-row label, .pipeline-row b, .chart-col small, .chart-legend { color: var(--pg-muted) !important; }
+
+  /* ---------- Bandeaux d'information jaune pâle ---------------------- */
+  .alert, .demo-note, .notice {
+    background: var(--pg-warn-bg) !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    color: var(--pg-warn-ink) !important;
+    padding: 13px 16px !important;
+    font-weight: 500;
+  }
+  .alert b, .demo-note b, .notice b { color: var(--pg-warn-ink) !important; }
+  .alert p, .demo-note p, .notice p, .alert span:not(:first-child), .demo-note span:not(:first-child) { color: var(--pg-warn-ink) !important; }
+  .demo-note > span {
+    border: 2px solid var(--pg-warn-ink) !important;
+    color: var(--pg-warn-ink) !important;
+    font-weight: 700;
+  }
+  .alert::before {
+    content: "i";
+    display: inline-grid;
+    place-items: center;
+    width: 20px; height: 20px;
+    margin-right: 9px;
+    border: 2px solid var(--pg-warn-ink);
+    border-radius: 50%;
+    font: 700 11px/1 var(--font-ui);
+    vertical-align: middle;
+  }
+
+  /* ---------- Barre d'actions (précédent / suivant) ------------------ */
+  .controls {
+    background: var(--pg-surface) !important;
+    border: 1px solid var(--pg-line) !important;
+    border-radius: var(--pg-radius) !important;
+    padding: 12px 14px !important;
+    margin-top: 12px;
+  }
+  .controls span, .foot, .foot span, .footer, .footer span { color: var(--pg-muted) !important; }
+  .foot a, .footer a { color: var(--pg-green-bright) !important; }
+  .footer, .rail-note, .locked, .empty, .empty-state { border-color: var(--pg-line) !important; }
+  .rail-note, .locked, .empty {
+    background: var(--pg-surface-2) !important;
+    color: var(--pg-muted) !important;
+    border-radius: 14px;
+  }
+  .feedback { color: var(--pg-green-bright); }
+  .feedback.error { color: var(--pg-bad); }
+
+  /* ---------- Dialogues & notifications ------------------------------ */
+  dialog { box-shadow: 0 24px 80px rgba(0, 0, 0, .55) !important; }
+  dialog::backdrop { background: rgba(8, 10, 12, .72); }
+  .toast { background: var(--pg-green) !important; color: #fff !important; border-radius: 14px !important; }
+
+  /* ---------- Applications Spring : cartes-tuiles ------------------- */
+  .wrap > .grid > .card:hover { border-color: var(--pg-green) !important; transform: translateY(-2px); transition: .18s; }
+  .wrap > h1 { font-size: 24px; }
+  .muted { color: var(--pg-muted) !important; }
+  .foot a { color: var(--pg-green-bright); }
+
+  /* ---------- Barre basse existante (Accueil · Étudiant · …) --------- */
+  .umx-tabbar-dock { background: linear-gradient(transparent, var(--pg-bg) 45%) !important; }
+  .umx-tabbar {
+    background: var(--pg-surface-2) !important;
+    border: 1px solid var(--pg-line);
+    border-radius: 24px !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+    max-width: 420px !important;
+  }
+  .umx-tabbar button { color: var(--pg-muted) !important; }
+  .umx-tabbar button[aria-selected="true"] { color: #fff !important; }
+  .umx-tabbar-pill {
+    background: var(--pg-green) !important;
+    border-radius: 19px !important;
+    box-shadow: 0 8px 18px rgba(13, 148, 136, .35) !important;
+  }
+  .umx-fab-main { background: var(--pg-green) !important; box-shadow: 0 8px 20px rgba(13, 148, 136, .45) !important; }
+  .umx-host, .umx-panel { background: var(--pg-surface) !important; border-color: var(--pg-line) !important; }
+
+  /* ====================================================================
+     MOBILE : barre de navigation basse « Home · Cards · Profile »
+     ==================================================================== */
+  @media (max-width: 760px) {
+    body { padding-bottom: 96px; }
+
+    /* En-tête vert en haut : le logo de la barre latérale */
+    .shell > .sidebar { display: contents; }
+    .sidebar .brand {
+      display: flex !important;
+      justify-content: center;
+      background: var(--pg-green);
+      padding: 14px 16px !important;
+      margin: 0;
+    }
+    .sidebar .side-caption, .sidebar .help-box, .sidebar .side-foot { display: none !important; }
+
+    /* Onglets d'espace sous l'en-tête */
+    .sidebar .role-switch {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 14px 14px 4px;
+      background: var(--pg-bg);
+    }
+    .sidebar .role-switch > span { display: none; }
+    .sidebar .role-switch a { flex: 1 0 auto; }
+
+    /* Le menu de l'espace devient une rangée d'onglets en pilules */
+    .sidebar > nav:not(.role-switch) {
+      display: flex !important;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px 4px;
+      background: var(--pg-bg);
+      scrollbar-width: none;
+    }
+    .sidebar > nav:not(.role-switch)::-webkit-scrollbar { display: none; }
+    .sidebar > nav:not(.role-switch) .nav-item {
+      flex: 0 0 auto;
+      width: auto !important;
+      min-width: max-content;
+      height: 40px !important;
+      padding: 0 14px !important;
+      gap: 8px;
+      border: 1.5px solid var(--pg-green-line) !important;
+      border-radius: 999px !important;
+      font-size: 12px !important;
+      white-space: nowrap;
+    }
+    .sidebar > nav:not(.role-switch) .nav-item i { width: 22px; height: 22px; font-size: 9px; }
+    .sidebar > nav:not(.role-switch) .nav-item.active { border-color: var(--pg-green) !important; }
+    .sidebar > nav:not(.role-switch) .soon { display: none; }
+    /* le changement d'espace passe par la barre basse */
+    .sidebar .role-switch { display: none !important; }
+
+    .main { padding-left: 14px !important; padding-right: 14px !important; }
+    .topbar.space-banner, .heading.space-banner { border-radius: 20px; padding: 18px !important; margin-top: 14px; }
+    .toast { bottom: 108px; }
+
+    /* Étapes de l'étudiant : pilules défilantes */
+    .rail { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+    .steps { gap: 8px; padding-bottom: 6px; }
+    .step-btn {
+      min-width: max-content !important;
+      border: 1.5px solid var(--pg-green-line) !important;
+      border-radius: 999px !important;
+      padding: 8px 14px !important;
+    }
+    .controls {
+      position: sticky; bottom: 10px;
+      margin: 12px 0 0 !important;
+      box-shadow: var(--pg-shadow);
+    }
+
+    /* Application Spring : en-tête compact */
+    .top { padding: 10px 14px !important; }
+    .top .nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    .top .nav a { white-space: nowrap; }
+  }
+}
