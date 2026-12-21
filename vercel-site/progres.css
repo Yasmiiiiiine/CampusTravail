@@ -699,7 +699,144 @@
     .pg-year-pill { padding: 7px 13px; font-size: 12px; }
   }
 
-  .umx-bell, .umx-loader, [data-umx-panel="offeropts"] .umx-range, [data-umx-panel="profileopts"] { display: none !important; }
+  /* ---------- Espace université institutionnel ----------------------- */
+  .uni-nav-badge {
+    margin-inline-start: auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--pg-warn-bg);
+    color: var(--pg-warn-ink);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .uni-nav-badge[hidden] { display: none !important; }
+  .nav-item.active .uni-nav-badge { background: rgba(255, 255, 255, .24); color: #fff; }
+  .uni-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, .85fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .uni-analytics-stack { display: grid; gap: 14px; }
+  .uni-panel { padding: 18px; }
+  .uni-rate { font-size: 22px; font-weight: 800; color: var(--pg-green-bright); font-variant-numeric: tabular-nums; }
+  .uni-compliance-card { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
+  .uni-status-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .uni-status-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--pg-surface-2);
+    border: 1px solid var(--pg-line);
+    font-size: 12px;
+  }
+  .uni-status-list li span { color: var(--pg-muted); }
+  .uni-status-list li b { color: var(--pg-ink); font-weight: 700; text-align: right; }
+  .uni-status-list .uni-state-ok { color: var(--pg-green-bright); }
+  .uni-status-list .uni-state-wait { color: var(--pg-warn-ink); background: var(--pg-warn-bg); padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .uni-quick-actions { display: grid; gap: 8px; margin-top: auto; }
+  .uni-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(120px, 1fr)) auto;
+    gap: 10px;
+    align-items: end;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .uni-filter-bar label { display: grid; gap: 5px; font-size: 11px; }
+  .uni-sub-id { display: block; font-size: 10.5px; color: var(--pg-muted); font-weight: 500; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .uni-avg { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--pg-text); }
+  .uni-avg.is-high { color: var(--pg-green-bright); }
+  .uni-row-actions { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+  .uni-action-toggle { font-weight: 700; }
+  .uni-verify-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .uni-verify-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .uni-tab-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .uni-tab-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1.5px solid var(--pg-line);
+    background: var(--pg-surface);
+    color: var(--pg-text);
+    font: 700 12.5px var(--font-ui, 'Figtree', sans-serif);
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .uni-tab-pill b {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--pg-surface-2);
+    color: var(--pg-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .uni-tab-pill.is-active {
+    background: var(--pg-green);
+    border-color: var(--pg-green);
+    color: #fff;
+  }
+  .uni-tab-pill.is-active b { background: rgba(255, 255, 255, .24); color: #fff; }
+  .uni-verify-meter-wrap { min-width: 220px; flex: 0 1 280px; }
+  .analytics-meter, .degree-track { background: var(--pg-line) !important; border-radius: 999px; overflow: hidden; }
+  .analytics-meter > span, .degree-track > i { background: linear-gradient(90deg, var(--pg-green-deep), var(--pg-green-bright)) !important; border-radius: 999px; }
+  .legend-verified { background: var(--pg-green) !important; }
+  .uni-verif-meter-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--pg-muted); margin-bottom: 6px; }
+  .uni-verif-meter-label b { color: var(--pg-ink); font-variant-numeric: tabular-nums; }
+  .uni-verif-card { display: flex; flex-direction: column; gap: 12px; }
+  .uni-verif-card .candidate-head { display: flex; align-items: center; gap: 11px; }
+  .uni-verif-card .candidate-head .badge { margin-inline-start: auto; flex: none; }
+  .uni-verif-meta, .uni-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .uni-verif-meta > div, .uni-detail-grid > div {
+    background: var(--pg-surface-2);
+    border: 1px solid var(--pg-line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .uni-verif-meta small, .uni-detail-grid small { display: block; font-size: 10.5px; color: var(--pg-muted); margin-bottom: 2px; }
+  .uni-verif-meta b, .uni-detail-grid b { font-size: 12.5px; color: var(--pg-ink); font-variant-numeric: tabular-nums; }
+  .uni-card-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .uni-card-foot .button, .uni-card-foot .btn { flex: 1 1 130px; min-height: 40px !important; }
+  .uni-permissions-card { margin-top: 14px; }
+  .uni-dialog h2 { margin: 10px 0 4px; color: var(--pg-ink) !important; }
+  .uni-dialog > div > p { color: var(--pg-muted); margin: 0 0 12px; font-size: 13px; }
+  @media (max-width: 1024px) {
+    .uni-overview-grid { grid-template-columns: 1fr; }
+    .uni-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .uni-filter-bar button { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .uni-filter-bar { grid-template-columns: 1fr; }
+  }
+
+  .umx-bell, .umx-loader, [data-umx-panel="offeropts"] .umx-range, [data-umx-panel="profileopts"], [data-umx-panel="verif"], #universityStats + .umx-section, #view-students > .umx-search { display: none !important; }
   .umx-host, .umx-panel { background: var(--pg-surface) !important; border-color: var(--pg-line) !important; }
 
   /* ====================================================================

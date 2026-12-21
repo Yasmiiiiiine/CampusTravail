@@ -382,15 +382,7 @@ function UniversityOverview() {
 function initUniversity() {
   const table = $<HTMLTableElement>("#view-students table");
   if (table) mount(table.parentElement, <SortableEnhancer table={table} />, "span");
-  const heading = $("#view-students .view-heading");
-  mountAfter(heading, <UM.SearchBar placeholder="Rechercher un diplômé…" onSearch={(q) => {
-    const needle = q.toLowerCase();
-    document.querySelectorAll<HTMLElement>("#studentRows tr, #studentRows > *").forEach((row) => { row.hidden = !!needle && !(row.textContent ?? "").toLowerCase().includes(needle); });
-  }} />);
-  mountAfter($("#universityStats"), <UniversityOverview />, "umx-host umx-section");
-  mountPanel($("#view-verification"), "verif", "Vérification (aperçu)", <><UM.StepTrack steps={["Dépôt", "Contrôle", "Validation", "Publié"]} initial={1} /><UM.QuantityStepper label="Dossiers par lot" initial={5} min={1} max={25} /></>);
   mountPanel($("#view-settings"), "prefs", "Préférences (aperçu)", <PreferencesPanel withPassword={false} />);
-  $("#verificationCards")?.addEventListener("click", (e) => { if ((e.target as Element).closest("button")) UM.notify("Dossier traité (simulation)", "info"); });
   mount(document.body, <ResetGuard />, "span");
 }
 

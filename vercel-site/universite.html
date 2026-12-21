@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Espace université Campus Travail : démonstration publique de gestion des profils académiques fictifs.">
+  <meta name="description" content="Espace université Campus Travail : gestion institutionnelle des diplômés, certification académique et gouvernance PROGRES.">
   <meta name="theme-color" content="#0F2A47">
   <title>Espace université — Campus Travail</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="company.css">
   <link rel="stylesheet" href="spaces.css">
-<link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="spaces-refined.css">
   <link rel="stylesheet" href="spaces-home.css">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="ui-moments-lib.css">
   <link rel="stylesheet" href="dashboard-pro.css">
   <link rel="stylesheet" href="preferences.css">
-<link rel="stylesheet" href="responsive-fix.css">
+  <link rel="stylesheet" href="responsive-fix.css">
   <link rel="stylesheet" href="progres.css">
   <script src="preferences.js"></script>
 </head>
@@ -37,26 +37,263 @@
       <nav data-campus-navigation aria-label="Navigation université">
         <button class="nav-item active" data-view="overview"><i>OV</i>Vue d’ensemble</button>
         <button class="nav-item" data-view="students"><i>DI</i>Diplômés</button>
-        <button class="nav-item" data-view="verification"><i>VE</i>Vérification académique</button>
+        <button class="nav-item" data-view="verification"><i>VE</i>Vérification académique <span class="uni-nav-badge" id="pendingNavBadge">0</span></button>
         <button class="nav-item" data-view="settings"><i>PA</i>Établissement</button>
       </nav>
       <nav class="role-switch" data-campus-navigation aria-label="Passer à un autre espace"><span>PASSER À UN AUTRE ESPACE</span><a href="etudiant.html">Diplômé</a><a href="entreprise.html">Entreprise</a><a class="active" href="universite.html">Université</a></nav>
-      <div class="help-box"><b>Responsabilité universitaire</b><p>L’université est seule responsable des informations académiques officielles.</p><a href="index.html#parcours-video">Voir le fonctionnement →</a></div>
+      <div class="help-box"><b>Responsabilité universitaire</b><p>L’université est seule autorisée à certifier les diplômes et relevés académiques officiels.</p><a href="index.html#parcours-video">Voir le fonctionnement →</a></div>
       <div class="side-foot">CAMPUS TRAVAIL <small>Prototype pédagogique · Algérie</small></div>
     </aside>
+
     <main class="main">
-      <header class="topbar space-banner" data-tubes><canvas class="tubes-canvas" aria-hidden="true"></canvas><div class="tubes-scrim" aria-hidden="true"></div><div><span class="breadcrumb">Espace université <span>›</span> <b id="crumb">Vue d’ensemble</b></span><h1 id="pageTitle">Bonjour, équipe universitaire</h1><p id="pageSubtitle">Gérez les dossiers académiques de démonstration.</p></div><div class="company-pill"><span class="company-logo">U1</span><span><b>USTHB</b><small>Compte université fictif</small></span><a href="index.html" aria-label="Retour à l’accueil">↗</a></div></header>
-      <div class="demo-note"><span>i</span><p><b>Mode démonstration.</b> Vous pouvez simuler la vérification de diplômes. Les changements sont conservés dans ce navigateur, sans modifier de vrais dossiers.</p><button id="resetUniversity" type="button">Réinitialiser</button></div>
-      <section class="view active" id="view-overview"><section class="university-metrics" aria-labelledby="universityMetricsTitle"><div class="metrics-heading"><div><h2 id="universityMetricsTitle">Statistiques universitaires</h2><p>Suivi des dossiers fictifs rattachés à l’établissement.</p></div><span class="stats-source">Données de démonstration · locales</span></div><div class="stats" id="universityStats"></div><div class="university-analytics" id="universityAnalytics" aria-live="polite"></div></section><article class="card recent-card"><div class="card-head"><div><h2>Dossiers récemment consultés</h2><p>Les données académiques sont fictives et visibles ici pour illustrer le rôle de l’université.</p></div><button class="link-button" data-jump="students">Tous les diplômés →</button></div><div class="table-wrap"><table><thead><tr><th>DIPLÔMÉ</th><th>DIPLÔME</th><th>SPÉCIALITÉ</th><th>ANNÉE</th><th>VÉRIFICATION</th></tr></thead><tbody id="recentStudents"></tbody></table></div></article><article class="card security-card"><h3>Intégration universitaire</h3><p>La récupération automatique depuis PROGRES n’est pas activée. Cette maquette utilise uniquement des données fictives et ne se connecte à aucun système universitaire.</p><span class="status">PROGRES : non fonctionnel</span></article></section>
-      <section class="view" id="view-students"><div class="view-heading"><div><h2>Diplômés</h2><p>Consultez les profils académiques rattachés à l’établissement.</p></div><span class="demo-chip">Données fictives</span></div><form id="studentFilters" class="card filter-form"><label>Nom ou spécialité<input name="query" placeholder="Ex. Amine, génie logiciel…"></label><label>Diplôme<select name="degree"><option value="">Tous les diplômes</option><option>Licence</option><option>Master</option><option>Ingénieur</option><option>Doctorat</option></select></label><label>Vérification<select name="verified"><option value="">Tous les dossiers</option><option value="true">Vérifié</option><option value="false">À vérifier</option></select></label><button class="button primary">Rechercher</button></form><div class="results-head"><span id="studentCount">Diplômés</span><span>Établissement : USTHB (démo)</span></div><div class="table-wrap card"><table><thead><tr><th>DIPLÔMÉ</th><th>DIPLÔME</th><th>SPÉCIALITÉ</th><th>ANNÉE</th><th>STATUT</th><th>ACTION</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
-      <section class="view" id="view-verification"><div class="view-heading"><div><h2>Vérification académique</h2><p>Examinez les dossiers en attente et simulez la validation universitaire.</p></div><span class="demo-chip">Simulation locale</span></div><div id="accountRequestsWrap" style="margin-bottom:20px"></div><div class="candidate-grid" id="verificationCards"></div><p class="legal-note">Une vraie vérification nécessitera l’accès autorisé de l’université et des règles de protection des données.</p></section>
-      <section class="view" id="view-settings"><div class="view-heading"><div><h2>Établissement</h2><p>Présentation du compte université fictif.</p></div></div><article class="card settings-card"><div class="company-logo large">U1</div><div><h3>USTHB</h3><p>Université des Sciences et de la Technologie Houari-Boumédiène · Alger</p><span class="status active-status">Compte universitaire de démonstration</span></div></article><article class="card security-card"><h3>Droits d’accès</h3><p>Dans l’application connectée, l’université ne peut modifier que les informations académiques de ses propres diplômés. Le diplômé et l’entreprise n’ont pas le droit de modifier ces données.</p></article></section>
-      <footer class="footer"><span>Campus Travail · Projet universitaire · Données fictives</span><a href="index.html">Retour à l’accueil</a></footer>
+      <header class="topbar space-banner" data-tubes>
+        <canvas class="tubes-canvas" aria-hidden="true"></canvas>
+        <div class="tubes-scrim" aria-hidden="true"></div>
+        <div>
+          <span class="breadcrumb">Espace université <span>›</span> <b id="crumb">Vue d’ensemble</b></span>
+          <h1 id="pageTitle">Tableau de bord universitaire</h1>
+          <p id="pageSubtitle">Pilotage des diplômés, certification académique et suivi PROGRES.</p>
+        </div>
+        <div class="company-pill">
+          <span class="company-logo">U1</span>
+          <span><b>USTHB</b><small>Établissement public · Alger</small></span>
+          <a href="index.html" aria-label="Retour à l’accueil">↗</a>
+        </div>
+      </header>
+
+      <div class="demo-note">
+        <span>i</span>
+        <p><b>Mode démonstration.</b> Les certifications et dossiers ci-dessous sont enregistrés localement dans ce navigateur. Aucune donnée universitaire réelle n’est modifiée.</p>
+        <button id="resetUniversity" type="button">Réinitialiser</button>
+      </div>
+
+      <!-- VUE 1 : VUE D'ENSEMBLE -->
+      <section class="view active" id="view-overview">
+        <div class="stats" id="universityStats"></div>
+
+        <div class="uni-overview-grid">
+          <div class="uni-analytics-stack" id="universityAnalytics" aria-live="polite"></div>
+          <aside class="card uni-compliance-card">
+            <div class="card-head">
+              <div>
+                <h2>Passerelle PROGRES &amp; conformité</h2>
+                <p>Statut d’intégration et actions rapides</p>
+              </div>
+              <span class="badge gold">Lecture seule</span>
+            </div>
+            <ul class="uni-status-list">
+              <li><span>Synchronisation PROGRES</span><b class="uni-state-wait">Non connectée</b></li>
+              <li><span>Autorité de modification</span><b class="uni-state-ok">Université uniquement</b></li>
+              <li><span>Relevés &amp; moyennes</span><b class="uni-state-ok">Protégés</b></li>
+              <li><span>Promotion de référence</span><b>2025/2026 · L3 2026/2027</b></li>
+            </ul>
+            <div class="uni-quick-actions">
+              <button class="button primary" type="button" data-jump="verification">Traiter les vérifications →</button>
+              <button class="btn light" type="button" id="exportCsvQuick">Exporter le registre (CSV)</button>
+            </div>
+          </aside>
+        </div>
+
+        <article class="card recent-card">
+          <div class="card-head">
+            <div>
+              <h2>Dossiers récents des diplômés</h2>
+              <p>Cliquez sur un dossier pour inspecter le détail académique et certifier le diplôme.</p>
+            </div>
+            <button class="link-button" type="button" data-jump="students">Voir tout le registre →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>DIPLÔMÉ</th>
+                  <th>DIPLÔME</th>
+                  <th>SPÉCIALITÉ</th>
+                  <th>ANNÉE</th>
+                  <th>MOYENNE</th>
+                  <th>STATUT</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recentStudents"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VUE 2 : REGISTRE DES DIPLÔMÉS -->
+      <section class="view" id="view-students">
+        <div class="view-heading">
+          <div>
+            <h2>Registre des diplômés</h2>
+            <p>Recherchez, filtrez, consultez et certifiez les profils rattachés à l’établissement.</p>
+          </div>
+          <button class="btn light" type="button" id="exportCsvBtn">↓ Exporter CSV</button>
+        </div>
+
+        <form id="studentFilters" class="card uni-filter-bar">
+          <label>Nom, matricule ou spécialité
+            <input name="query" placeholder="Ex. Amine, USTHB-2025, Génie logiciel…">
+          </label>
+          <label>Diplôme
+            <select name="degree">
+              <option value="">Tous les diplômes</option>
+              <option>Licence</option>
+              <option>Master</option>
+              <option>Ingénieur</option>
+              <option>Doctorat</option>
+            </select>
+          </label>
+          <label>Année
+            <select name="year">
+              <option value="">Toutes les années</option>
+              <option>2026</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+            </select>
+          </label>
+          <label>Statut
+            <select name="verified">
+              <option value="">Tous les statuts</option>
+              <option value="true">Vérifié</option>
+              <option value="false">À vérifier</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Filtrer</button>
+        </form>
+
+        <div class="results-head">
+          <span id="studentCount">Diplômés</span>
+          <span>Établissement : USTHB · Alger</span>
+        </div>
+
+        <div class="table-wrap card">
+          <table>
+            <thead>
+              <tr>
+                <th>DIPLÔMÉ</th>
+                <th>DIPLÔME</th>
+                <th>SPÉCIALITÉ</th>
+                <th>ANNÉE</th>
+                <th>MOYENNE</th>
+                <th>STATUT</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VUE 3 : VÉRIFICATION ACADÉMIQUE -->
+      <section class="view" id="view-verification">
+        <div class="view-heading">
+          <div>
+            <h2>Vérification académique</h2>
+            <p>Contrôlez les diplômes en attente et activez les demandes de compte vérifiées.</p>
+          </div>
+          <div class="uni-verify-head-actions">
+            <button class="button primary" type="button" id="verifyAllBtn">✓ Tout certifier</button>
+          </div>
+        </div>
+
+        <div class="uni-verify-toolbar">
+          <div class="uni-tab-pills" role="tablist" aria-label="Filtrer la file de vérification">
+            <button type="button" class="uni-tab-pill is-active" data-verif-tab="pending" role="tab" aria-selected="true">En attente <b id="verifPendingCount">0</b></button>
+            <button type="button" class="uni-tab-pill" data-verif-tab="verified" role="tab" aria-selected="false">Certifiés <b id="verifVerifiedCount">0</b></button>
+            <button type="button" class="uni-tab-pill" data-verif-tab="requests" role="tab" aria-selected="false">Demandes de compte <b id="verifRequestsCount">0</b></button>
+          </div>
+          <div class="uni-verify-meter-wrap" id="verifProgressWrap"></div>
+        </div>
+
+        <div id="accountRequestsWrap"></div>
+        <div class="candidate-grid" id="verificationCards"></div>
+        <p class="legal-note">Une vérification officielle en production reposera sur l’accès authentifié de l’établissement et les règles de protection des données.</p>
+      </section>
+
+      <!-- VUE 4 : ÉTABLISSEMENT & GOUVERNANCE -->
+      <section class="view" id="view-settings">
+        <div class="view-heading">
+          <div>
+            <h2>Établissement &amp; gouvernance</h2>
+            <p>Identité institutionnelle et matrice des droits d’accès sur la plateforme.</p>
+          </div>
+          <span class="badge verified">Compte certifié (démo)</span>
+        </div>
+
+        <article class="card settings-card">
+          <div class="company-logo large">U1</div>
+          <div>
+            <h3>USTHB — Université des Sciences et de la Technologie Houari-Boumédiène</h3>
+            <p>BP 32 El Alia, Bab Ezzouar · Alger · Algérie</p>
+            <span class="badge">Code établissement : DZ-ALG-USTHB</span>
+          </div>
+        </article>
+
+        <article class="card uni-permissions-card">
+          <div class="card-head">
+            <div>
+              <h2>Matrice des droits d’accès</h2>
+              <p>Répartition stricte des responsabilités entre l’université, le diplômé et l’entreprise.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>DONNÉE / ACTION</th>
+                  <th>UNIVERSITÉ</th>
+                  <th>DIPLÔMÉ</th>
+                  <th>ENTREPRISE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Diplômes &amp; relevés de notes (PROGRES)</b></td>
+                  <td><span class="badge verified">Autorisé</span></td>
+                  <td><span class="badge">Lecture seule</span></td>
+                  <td><span class="badge">Après consentement</span></td>
+                </tr>
+                <tr>
+                  <td><b>Certification / révocation du diplôme</b></td>
+                  <td><span class="badge verified">Exclusif</span></td>
+                  <td><span class="badge gold">Non autorisé</span></td>
+                  <td><span class="badge gold">Non autorisé</span></td>
+                </tr>
+                <tr>
+                  <td><b>Compétences, expériences &amp; disponibilité</b></td>
+                  <td><span class="badge">Lecture</span></td>
+                  <td><span class="badge verified">Écriture</span></td>
+                  <td><span class="badge">Si profil visible</span></td>
+                </tr>
+                <tr>
+                  <td><b>Offres d’emploi &amp; entretiens</b></td>
+                  <td><span class="badge">Aucun accès</span></td>
+                  <td><span class="badge">Candidature</span></td>
+                  <td><span class="badge verified">Gestion complète</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>Campus Travail · Espace université · Données fictives</span>
+        <a href="index.html">Retour à l’accueil</a>
+      </footer>
     </main>
   </div>
+
+  <dialog id="studentDialog" class="uni-dialog">
+    <button class="dialog-close" type="button" id="closeStudentDialog" aria-label="Fermer">×</button>
+    <div id="studentDetail"></div>
+  </dialog>
+
   <script src="university.js"></script>
   <script src="spaces-navigation.js" defer></script>
-<script src="tubes-hero.js" defer></script>
+  <script src="tubes-hero.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="ui-moments.bundle.js" defer></script>
 </body>
