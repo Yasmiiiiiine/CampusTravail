@@ -19,6 +19,7 @@
   --pg-green-bright: #2dd4bf;
   --pg-green-soft: #0f3037;
   --pg-green-line: rgba(45, 212, 191, .5);
+  --pg-track: rgba(255, 255, 255, .12);
   --pg-ink: #f8fafc;
   --pg-text: #e6edf5;
   --pg-muted: #b9c7d6;
@@ -40,7 +41,12 @@
   --pg-surface: #ffffff;
   --pg-surface-2: #f3f8f6;
   --pg-green-soft: #dcf3f0;
-  --pg-green-line: rgba(13, 148, 136, .6);
+  --pg-green-bright: #0f766e;
+  --pg-green-line: rgba(15, 118, 110, .42);
+  --pg-track: #d5e0ea;
+  --pg-warn-bg: #fef3c7;
+  --pg-warn-ink: #713f12;
+  --pg-warn-line: #e9c46a;
   --pg-ink: #0f2a47;
   --pg-text: #27394d;
   --pg-muted: #526477;
@@ -203,7 +209,7 @@
   .ring {
     background:
       radial-gradient(closest-side, var(--pg-green-soft) 78%, transparent 80% 99%),
-      conic-gradient(var(--pg-green-bright) calc(var(--p) * 1%), rgba(255, 255, 255, .12) 0) !important;
+      conic-gradient(var(--pg-green-bright) calc(var(--p) * 1%), var(--pg-track) 0) !important;
   }
   .ring b { color: var(--pg-green-bright); font-size: 12px; }
 
@@ -479,6 +485,7 @@
     box-shadow: 0 8px 18px rgba(13, 148, 136, .35) !important;
   }
   .umx-fab-main { background: var(--pg-green) !important; box-shadow: 0 8px 20px rgba(13, 148, 136, .45) !important; }
+  .umx-bell { display: none !important; }
   .umx-host, .umx-panel { background: var(--pg-surface) !important; border-color: var(--pg-line) !important; }
 
   /* ====================================================================

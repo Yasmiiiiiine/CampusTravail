@@ -466,7 +466,6 @@ function init() {
   mount(document.body, <PointerEffects />, "span");
   mount(document.body, <LoaderOverlay />, "div");
   if (!isPage("connexion.html")) {
-    mount($(".header-actions, .topbar, header.header, header"), <UM.CountBadgeButton initial={3} label="Notifications" onClick={() => UM.notify("Nouvelle notification (démo)", "info")} />, "span", "umx-bell");
     mount(document.body, <MobileTabs />, "nav", "umx-tabbar-dock");
   }
   (window as unknown as { campusNotify: typeof UM.notify }).campusNotify = UM.notify;
