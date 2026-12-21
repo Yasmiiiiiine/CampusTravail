@@ -464,7 +464,6 @@ function init() {
   else initHome();
   if (isPage("etudiant.html") || isPage("entreprise.html") || isPage("universite.html")) enhanceDashboard();
   mount(document.body, <PointerEffects />, "span");
-  mount(document.body, <LoaderOverlay />, "div");
   if (!isPage("connexion.html")) {
     mount(document.body, <MobileTabs />, "nav", "umx-tabbar-dock");
   }
