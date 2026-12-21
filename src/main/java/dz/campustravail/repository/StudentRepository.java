@@ -2,6 +2,7 @@ package dz.campustravail.repository;
 
 import dz.campustravail.model.Student;
 import dz.campustravail.model.Availability;
+import dz.campustravail.model.VerificationStatus;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,6 +12,10 @@ import org.springframework.data.repository.query.Param;
 public interface StudentRepository extends JpaRepository<Student, Long> {
     Optional<Student> findByUser_EmailIgnoreCase(String email);
     List<Student> findByUniversity_User_EmailIgnoreCase(String email);
+    List<Student> findByUniversity_User_EmailIgnoreCaseAndVerificationStatus(String email, VerificationStatus status);
+    Optional<Student> findByVerificationProofCode(String proofCode);
+    boolean existsByMatriculeIgnoreCase(String matricule);
+    long countByVerificationStatus(VerificationStatus status);
 
     /** Les filtres sont paramétrés et le candidat recruté ou masqué ne ressort jamais. */
     @Query("select s from Student s join fetch s.profile p " +

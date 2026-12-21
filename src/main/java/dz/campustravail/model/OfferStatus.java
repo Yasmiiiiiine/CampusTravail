@@ -1,6 +1,9 @@
 package dz.campustravail.model;
 
-/** Une offre fermée reste consultable dans l'historique. */
+/** Cycle de vie d'une offre. Les offres fermées ou archivées restent consultables dans l'historique. */
 public enum OfferStatus {
-    OUVERTE, FERMEE
+    OUVERTE,
+    SUSPENDUE,
+    FERMEE,
+    ARCHIVEE
 }

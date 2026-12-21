@@ -37,6 +37,12 @@ public class JobOffer {
     public OfferStatus getStatus() { return status; }
     public LocalDateTime getPublishedAt() { return publishedAt; }
     public void close() { this.status = OfferStatus.FERMEE; }
+    public void changeStatus(OfferStatus status) {
+        if (this.status == OfferStatus.ARCHIVEE && status != OfferStatus.ARCHIVEE) {
+            throw new IllegalArgumentException("Une offre archivée ne peut plus être réactivée.");
+        }
+        this.status = status;
+    }
     public void update(String title,String description,String specialty,String skills,String level,String city,ContractType contractType) {
         this.title=title;this.description=description;this.requiredSpecialty=specialty;this.requiredSkills=skills;this.requiredLevel=level;this.city=city;this.contractType=contractType;
     }

@@ -13,4 +13,8 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
     boolean existsByStudent_IdAndJobOffer_Id(Long studentId, Long offerId);
     long countByStudent_IdAndStatusIn(Long studentId, java.util.Collection<ApplicationStatus> statuses);
     List<Application> findByStudent_IdAndIdNotAndStatusIn(Long studentId,Long excludedId,java.util.Collection<ApplicationStatus> statuses);
+    boolean existsByStudent_IdAndJobOffer_Company_User_EmailIgnoreCase(Long studentId, String companyEmail);
+    long countByStatus(ApplicationStatus status);
+    long countByJobOffer_Company_User_EmailIgnoreCase(String companyEmail);
+    long countByJobOffer_Company_User_EmailIgnoreCaseAndStatus(String companyEmail, ApplicationStatus status);
 }

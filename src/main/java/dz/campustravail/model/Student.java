@@ -36,6 +36,8 @@ public class Student {
     private VerificationStatus verificationStatus = VerificationStatus.NON_VERIFIE;
     @Column(name = "date_verification")
     private LocalDateTime verifiedAt;
+    @Column(name = "verification_proof_code", length = 64, unique = true)
+    private String verificationProofCode;
     @OneToOne(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private StudentProfile profile;
 
@@ -47,7 +49,10 @@ public class Student {
         this.firstName = firstName; this.birthDate = birthDate; this.diploma = diploma; this.specialty = specialty;
         this.studyLevel = studyLevel; this.graduationYear = graduationYear; this.average = average;
         this.verificationStatus = verificationStatus;
-        if (verificationStatus == VerificationStatus.VERIFIE_PAR_UNIVERSITE) this.verifiedAt = LocalDateTime.now();
+        if (verificationStatus == VerificationStatus.VERIFIE_PAR_UNIVERSITE) {
+            this.verifiedAt = LocalDateTime.now();
+            this.verificationProofCode = java.util.UUID.randomUUID().toString();
+        }
     }
     public Long getId() { return id; }
     public University getUniversity() { return university; }
@@ -63,12 +68,31 @@ public class Student {
     public Double getAverage() { return average; }
     public VerificationStatus getVerificationStatus() { return verificationStatus; }
     public LocalDateTime getVerifiedAt() { return verifiedAt; }
+    public String getVerificationProofCode() { return verificationProofCode; }
     public StudentProfile getProfile() { return profile; }
     public void setProfile(StudentProfile profile) { this.profile = profile; }
     public void updateAcademic(String diploma, String specialty, String studyLevel, Integer graduationYear,
                               Double average, VerificationStatus verificationStatus) {
         this.diploma = diploma; this.specialty = specialty; this.studyLevel = studyLevel;
         this.graduationYear = graduationYear; this.average = average; this.verificationStatus = verificationStatus;
-        this.verifiedAt = verificationStatus == VerificationStatus.VERIFIE_PAR_UNIVERSITE ? LocalDateTime.now() : null;
+        if (verificationStatus == VerificationStatus.VERIFIE_PAR_UNIVERSITE) {
+            this.verifiedAt = LocalDateTime.now();
+            if (this.verificationProofCode == null || this.verificationProofCode.isBlank()) {
+                this.verificationProofCode = java.util.UUID.randomUUID().toString();
+            }
+        } else {
+            this.verifiedAt = null;
+        }
+    }
+    public void setVerificationDecision(VerificationStatus status) {
+        this.verificationStatus = status;
+        if (status == VerificationStatus.VERIFIE_PAR_UNIVERSITE) {
+            this.verifiedAt = LocalDateTime.now();
+            if (this.verificationProofCode == null || this.verificationProofCode.isBlank()) {
+                this.verificationProofCode = java.util.UUID.randomUUID().toString();
+            }
+        } else {
+            this.verifiedAt = null;
+        }
     }
 }

@@ -27,6 +27,7 @@ import org.springframework.stereotype.Component;
         Company bati=companies.save(new Company("BatiPlus Algérie","BTP","Alger","Entreprise fictive",saveUser("batiplus@demo.campustravail.dz",pass,UserRole.COMPANY)));
         Company pharma=companies.save(new Company("PharmaVie DZ","Santé","Constantine","Entreprise fictive",saveUser("pharmavie@demo.campustravail.dz",pass,UserRole.COMPANY)));
         Company digi=companies.save(new Company("DigiMarket Oran","Marketing","Oran","Entreprise fictive",saveUser("digimarket@demo.campustravail.dz",pass,UserRole.COMPANY)));
+        Company bouiraTech=companies.save(new Company("Bouira Tech","Informatique","Bouira","Entreprise fictive de démonstration à Bouira",saveUser("bouiratech@demo.campustravail.dz",pass,UserRole.COMPANY)));
         Student ib=student(alger,"ibtessam","K","Docteure vétérinaire + informatique et cybersécurité","Informatique et cybersécurité","Master","Python, Linux, réseaux","arabe, français, anglais",Availability.DISPONIBLE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
         Student am=student(usthb,"amine","B","Master Génie logiciel","Génie logiciel","Master","Java, Spring Boot, SQL, Git","arabe, français, anglais",Availability.DISPONIBLE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
         Student sa=student(alger,"sarah","M","Licence Gestion","Gestion","Licence","Excel, comptabilité","arabe, français",Availability.DISPONIBLE,VerificationStatus.NON_VERIFIE);
@@ -35,13 +36,18 @@ import org.springframework.stereotype.Component;
         Student ka=student(usthb,"karim","D","Master Réseaux","Réseaux","Master","Linux, réseaux, sécurité","arabe, français",Availability.EMPLOYE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
         Student no=student(constantine,"nour","S","Pharmacie","Pharmacie","Pharmacie","pharmacie, conseil patient","arabe, français",Availability.DISPONIBLE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
         Student wa=student(constantine,"walid","R","Master Data Science","Data Science","Master","Python, SQL, Power BI","arabe, français, anglais",Availability.DISPONIBLE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
+        Student me=student(usthb,"meryem","A","Master Informatique","Informatique","Master","JavaScript, React, SQL, Git","arabe, français, anglais",Availability.DISPONIBLE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
+        Student so=student(usthb,"sofiane","K","Ingénieur Génie civil","Génie civil","Ingénieur","AutoCAD, BTP, Topographie","arabe, français",Availability.DISPONIBLE,VerificationStatus.VERIFIE_PAR_UNIVERSITE);
         JobOffer java=offer(tech,"Développeur Java Junior","Rejoignez notre équipe logicielle.","Génie logiciel","Java, Spring Boot, SQL","Master","Alger",ContractType.CDI);
         JobOffer data=offer(tech,"Analyste Data","Analyse et visualisation de données.","Data Science","Python, SQL, Power BI","Master","Alger",ContractType.CDD);
         JobOffer network=offer(bati,"Technicien Réseaux","Support réseau fictif.","Réseaux","Linux, réseaux","Master","Alger",ContractType.CDI);
         JobOffer civil=offer(bati,"Ingénieur Chantier","Suivi de chantier.","Génie civil","AutoCAD, chantier","Ingénieur","Alger",ContractType.CDD);
         JobOffer community=offer(digi,"Community Manager","Animation de communauté.","Marketing digital","SEO, réseaux sociaux","Master","Oran",ContractType.CDI);
         JobOffer pharmacy=offer(pharma,"Pharmacien Adjoint","Accueil et conseil.","Pharmacie","Conseil patient","Pharmacie","Constantine",ContractType.CDI);
+        JobOffer fullstackBouira=offer(bouiraTech,"Développeur Full-Stack Junior","Développement web pour des clients de la wilaya de Bouira.","Informatique","JavaScript, React, SQL","Master","Bouira",ContractType.CDI);
+        JobOffer civilBouira=offer(bati,"Chargé d'études Génie Civil","Suivi et métré sur chantier à Bouira.","Génie civil","AutoCAD, BTP","Licence","Bouira",ContractType.STAGE);
         seedApp(am,java,ApplicationStatus.APPLIED);seedApp(wa,data,ApplicationStatus.UNDER_REVIEW);seedApp(sa,pharmacy,ApplicationStatus.ADMITTED);
+        seedApp(me,fullstackBouira,ApplicationStatus.UNDER_REVIEW);seedApp(so,civilBouira,ApplicationStatus.APPLIED);
         seedApp(ya,civil,ApplicationStatus.INTERVIEW_SCHEDULED);seedApp(li,community,ApplicationStatus.INTERVIEW_DONE);seedApp(ka,network,ApplicationStatus.EMPLOYED);
         seedApp(no,pharmacy,ApplicationStatus.REJECTED);seedApp(ib,network,ApplicationStatus.WAITLIST);seedApp(am,data,ApplicationStatus.DRAFT);
         seedApp(sa,java,ApplicationStatus.WITHDRAWN);seedApp(li,data,ApplicationStatus.ADMITTED);seedApp(no,community,ApplicationStatus.APPLIED);
@@ -51,7 +57,8 @@ import org.springframework.stereotype.Component;
     private AppUser saveUser(String email,String hash,UserRole role){return users.save(new AppUser(email,hash,role));}
     private Student student(University u,String login,String initial,String diploma,String specialty,String level,String skills,String langs,Availability availability,VerificationStatus verified){
         String email=login+"@demo.campustravail.dz";AppUser user=saveUser(email,encoder.encode("CampusDemo2026!"),UserRole.STUDENT);String first=login.substring(0,1).toUpperCase()+login.substring(1);
-        Student s=students.save(new Student(u,user,"DEMO-"+login.toUpperCase(),initial,first,LocalDate.of(2000,1,1),diploma,specialty,level,2025,14.5,verified));
+        String matricule = login.equals("amine") ? "33142605" : "DEMO-"+login.toUpperCase();
+        Student s=students.save(new Student(u,user,matricule,initial,first,LocalDate.of(2000,1,1),diploma,specialty,level,2025,15.48,verified));
         s.setProfile(new StudentProfile(s,"Profil fictif de démonstration.",skills,langs,"Projet universitaire",u.getCity(),availability,true));return students.save(s);
     }
     private JobOffer offer(Company c,String title,String desc,String specialty,String skills,String level,String city,ContractType type){return offers.save(new JobOffer(c,title,desc,specialty,skills,level,city,type));}

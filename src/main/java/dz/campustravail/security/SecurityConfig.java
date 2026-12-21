@@ -21,6 +21,7 @@ public class SecurityConfig {
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
     @Bean SecurityFilterChain filterChain(HttpSecurity http, ObjectMapper mapper) throws Exception {
         http.cors(c -> {})
+            .addFilterBefore(new CorrelationIdFilter(), UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(new LoginRateLimiter(), UsernamePasswordAuthenticationFilter.class)
             .headers(h -> h
                 .contentSecurityPolicy(c -> c.policyDirectives("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"))
@@ -36,12 +37,12 @@ public class SecurityConfig {
                 else res.sendRedirect("/login.html");
             }))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/", "/login.html", "/*.html", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/site.webmanifest", "/style.css", "/app.js", "/api/auth/csrf", "/api/auth/login", "/error").permitAll()
-                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/offers", "/api/offers/**").permitAll()
+                .requestMatchers("/", "/login.html", "/*.html", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/site.webmanifest", "/style.css", "/app.js", "/api/auth/csrf", "/api/auth/login", "/api/auth/register", "/api/universities", "/api/verify/**", "/error").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/offers", "/api/offers/**", "/api/jobs", "/api/jobs/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/university/**").hasRole("UNIVERSITY")
                 .requestMatchers("/api/company/**").hasRole("COMPANY")
-                .requestMatchers("/api/student/**").hasRole("STUDENT")
+                .requestMatchers("/api/student/**", "/api/graduates/**").hasRole("STUDENT")
                 .requestMatchers("/api/students/**").hasAnyRole("COMPANY", "ADMIN")
                 .anyRequest().authenticated())
             .formLogin(f -> f.loginPage("/login.html").loginProcessingUrl("/api/auth/login").usernameParameter("email").passwordParameter("password")
