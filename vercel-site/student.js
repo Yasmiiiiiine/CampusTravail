@@ -699,7 +699,7 @@ function renderHub() {
   $('eyebrow').textContent = ctTr({ fr: 'ESPACE DIPLÔMÉ · MENU PRINCIPAL', en: 'GRADUATE PORTAL · MAIN MENU', ar: 'فضاء الخريج · القائمة الرئيسية' });
   $('title').textContent = ctTr({ fr: 'Bienvenue, Amine B.', en: 'Welcome, Amine B.', ar: 'مرحباً أمين ب.' });
   $('description').textContent = ctTr({ fr: 'Choisissez une rubrique pour accéder à son contenu.', en: 'Select a section to open its content.', ar: 'اختر قسماً للدخول إلى محتواه.' });
-  $('count').textContent = `L3 · ${GENERAL_AVERAGE}/20`;
+  $('count').textContent = ctTr({ fr: `M1 en cours · ${GENERAL_AVERAGE}/20`, en: `M1 in progress · ${GENERAL_AVERAGE}/20`, ar: `M1 قيد الدراسة · ${GENERAL_AVERAGE}/20` });
   msg('');
   nav();
   host.querySelectorAll('[data-hub-step]').forEach(btn => {
