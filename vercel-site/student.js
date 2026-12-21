@@ -56,6 +56,7 @@ function msg(text, error = false) { $('feedback').textContent = text; $('feedbac
 
 function nav() {
   const root = $('steps');
+  if (!root) return;
   const names = namesI18n[ctLang()] || namesI18n.fr;
   root.replaceChildren();
   names.forEach((name, i) => {
@@ -604,17 +605,18 @@ function renderHub() {
   const host = $('studentHub');
   if (!host) return;
   const names = namesI18n[ctLang()] || namesI18n.fr;
+  const stepTag = n => ctLang() === 'en' ? `Step ${n}` : ctLang() === 'ar' ? `الخطوة ${n}` : `Étape ${n}`;
   const tiles = [
-    { step: 1, icon: HUB_ICONS.id, label: names[0] },
-    { step: 2, icon: HUB_ICONS.cap, label: names[1] },
-    { step: 3, icon: HUB_ICONS.award, label: names[2] },
-    { step: 4, icon: HUB_ICONS.skills, label: names[3] },
-    { step: 5, icon: HUB_ICONS.grades, label: names[4] },
-    { step: 6, icon: HUB_ICONS.offers, label: names[5] },
-    { step: 7, icon: HUB_ICONS.check, label: names[6] },
-    { card: true, icon: HUB_ICONS.card, label: ctTr({ fr: 'Carte de diplômé', en: 'Graduate card', ar: 'بطاقة الخريج' }) }
+    { step: 1, tag: stepTag(1), icon: HUB_ICONS.id, label: names[0] },
+    { step: 2, tag: stepTag(2), icon: HUB_ICONS.cap, label: names[1] },
+    { step: 3, tag: stepTag(3), icon: HUB_ICONS.award, label: names[2] },
+    { step: 4, tag: stepTag(4), icon: HUB_ICONS.skills, label: names[3] },
+    { step: 5, tag: stepTag(5), icon: HUB_ICONS.grades, label: names[4] },
+    { step: 6, tag: stepTag(6), icon: HUB_ICONS.offers, label: names[5] },
+    { step: 7, tag: stepTag(7), icon: HUB_ICONS.check, label: names[6] },
+    { card: true, tag: ctTr({ fr: 'Document', en: 'Document', ar: 'وثيقة' }), icon: HUB_ICONS.card, label: ctTr({ fr: 'Carte de diplômé', en: 'Graduate card', ar: 'بطاقة الخريج' }) }
   ];
-  host.innerHTML = `<div class="pg-hub-grid">${tiles.map(t => `<button type="button" class="pg-hub-tile"${t.step ? ` data-hub-step="${t.step}"` : ' data-hub-card="1"'}>${t.icon}<span>${esc(t.label)}</span></button>`).join('')}</div>`;
+  host.innerHTML = `<div class="pg-hub-grid">${tiles.map(t => `<button type="button" class="pg-hub-tile"${t.step ? ` data-hub-step="${t.step}"` : ' data-hub-card="1"'}><em class="pg-hub-step">${esc(t.tag)}</em>${t.icon}<span>${esc(t.label)}</span></button>`).join('')}</div>`;
   host.hidden = false;
   content.hidden = true;
   $('stepControls').hidden = true;
