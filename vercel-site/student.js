@@ -127,32 +127,32 @@ const transcriptsData = {
     level: { fr: 'Licence 2ème année (L2)', en: '2nd year Bachelor (L2)', ar: 'السنة الثانية ليسانس (L2)' },
     decision: { fr: 'Admis(e) (session normale)', en: 'Passed (regular session)', ar: 'ناجح (الدورة العادية)' },
     decisionTone: 'ok',
-    annualAverage: 11.79,
+    annualAverage: 15.40,
     credits: 60,
     semester: {
       label: { fr: 'Moyenne Semestre 4', en: 'Semester 4 average', ar: 'معدل السداسي 4' },
-      average: 10.17,
+      average: 15.16,
       credits: 30,
       units: [
         {
-          code: '(U.E.F) C00F0001S4', credit: '0/10', average: 8.56,
+          code: '(U.E.F) C00F0001S4', credit: '10/10', average: 15.0,
           modules: [
-            { name: 'Réseaux', credit: '0', coef: '3', average: 9.56 },
-            { name: 'Bases de données', credit: '0', coef: '3', average: 7.55 }
+            { name: 'Réseaux', credit: '5', coef: '3', average: 14.5 },
+            { name: 'Bases de données', credit: '5', coef: '3', average: 15.5 }
           ]
         },
         {
-          code: '(U.E.M) C00M0001S4', credit: '4/8', average: 9.35,
+          code: '(U.E.M) C00M0001S4', credit: '8/8', average: 16.5,
           modules: [
-            { name: 'Programmation orientée objet', credit: '0', coef: '2', average: 7.9 },
-            { name: 'Développement d’applications web', credit: '4', coef: '2', average: 10.8 }
+            { name: 'Programmation orientée objet', credit: '4', coef: '2', average: 16.0 },
+            { name: 'Développement d’applications web', credit: '4', coef: '2', average: 17.0 }
           ]
         },
         {
-          code: '(U.E.F) C00F0001S4', credit: '10/10', average: 11.3,
+          code: '(U.E.F) C00F0001S4', credit: '10/10', average: 13.8,
           modules: [
-            { name: 'Systèmes d’exploitation 1', credit: '5', coef: '3', average: 13.1 },
-            { name: 'Théorie des langages', credit: '0', coef: '2', average: 8.6 }
+            { name: 'Systèmes d’exploitation 1', credit: '5', coef: '3', average: 14.2 },
+            { name: 'Théorie des langages', credit: '5', coef: '2', average: 13.2 }
           ]
         },
         {
@@ -167,40 +167,40 @@ const transcriptsData = {
   '2024/2025': {
     year: '2024/2025',
     level: { fr: 'Licence 1ère année (L1)', en: '1st year Bachelor (L1)', ar: 'السنة الأولى ليسانس (L1)' },
-    decision: { fr: 'Admis(e) (session rattrapage)', en: 'Passed (resit session)', ar: 'ناجح (دورة الاستدراك)' },
+    decision: { fr: 'Admis(e) (session normale)', en: 'Passed (regular session)', ar: 'ناجح (الدورة العادية)' },
     decisionTone: 'ok',
-    annualAverage: 10.25,
+    annualAverage: 14.90,
     credits: 60,
     semester: {
       label: { fr: 'Moyenne Semestre 1', en: 'Semester 1 average', ar: 'معدل السداسي 1' },
-      average: 10.7,
+      average: 15.25,
       credits: 30,
       units: [
         {
-          code: '(U.E.F) C00F0001S1', credit: '11/11', average: 10.01,
+          code: '(U.E.F) C00F0001S1', credit: '11/11', average: 15.0,
           modules: [
-            { name: 'Algèbre 1', credit: '0', coef: '3', average: 7.9 },
-            { name: 'Analyse 1', credit: '6', coef: '4', average: 11.6 }
+            { name: 'Algèbre 1', credit: '5', coef: '3', average: 14.0 },
+            { name: 'Analyse 1', credit: '6', coef: '4', average: 15.75 }
           ]
         },
         {
-          code: '(U.E.D) C00D0001S1', credit: '4/4', average: 10.1,
+          code: '(U.E.D) C00D0001S1', credit: '4/4', average: 13.5,
           modules: [
-            { name: 'PHYSIQUE 1', credit: '4', coef: '2', average: 10.1 }
+            { name: 'PHYSIQUE 1', credit: '4', coef: '2', average: 13.5 }
           ]
         },
         {
-          code: '(U.E.F) C00F0001S1', credit: '11/11', average: 10.13,
+          code: '(U.E.F) C00F0001S1', credit: '11/11', average: 15.64,
           modules: [
-            { name: 'Algorithmique et structure de données 1', credit: '0', coef: '4', average: 9.25 },
-            { name: 'Structure machine 1', credit: '5', coef: '3', average: 11.3 }
+            { name: 'Algorithmique et structure de données 1', credit: '6', coef: '4', average: 16.5 },
+            { name: 'Structure machine 1', credit: '5', coef: '3', average: 14.5 }
           ]
         },
         {
-          code: '(U.E.M) C00M0001S1', credit: '4/4', average: 15.38,
+          code: '(U.E.M) C00M0001S1', credit: '4/4', average: 16.5,
           modules: [
-            { name: 'Terminologie Scientifique et expression écrite', credit: '2', coef: '1', average: 12.75 },
-            { name: 'Langue étrangère 1', credit: '2', coef: '1', average: 18 }
+            { name: 'Terminologie Scientifique et expression écrite', credit: '2', coef: '1', average: 15.0 },
+            { name: 'Langue étrangère 1', credit: '2', coef: '1', average: 18.0 }
           ]
         }
       ]
@@ -208,7 +208,7 @@ const transcriptsData = {
   }
 };
 const TRANSCRIPT_YEARS = ['2026/2027', '2025/2026', '2024/2025'];
-const GENERAL_AVERAGE = '11.02';
+const GENERAL_AVERAGE = '15.15';
 let activeTranscriptYear = '2025/2026';
 
 function formatAvg(v) {
