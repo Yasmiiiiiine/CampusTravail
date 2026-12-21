@@ -329,6 +329,71 @@ document.addEventListener('ct:langchange', () => {
   $('pageTitle').textContent = ctTr(titlesI18n[currentView][0]);
   $('pageSubtitle').textContent = ctTr(titlesI18n[currentView][1]);
   renderAll();
+  syncPrefsControls();
 });
+document.addEventListener('ct:themechange', syncPrefsControls);
 
+const CO_PREFS_KEY = 'ct-company-prefs';
+const defaultCoPrefs = { email: 'rh@techalger.dz', wilaya: 'Alger', alerts: true, frequency: 'day', reminder: true };
+function loadCoPrefs() {
+  try { return { ...defaultCoPrefs, ...(JSON.parse(localStorage.getItem(CO_PREFS_KEY) || '{}') || {}) }; }
+  catch { return { ...defaultCoPrefs }; }
+}
+function syncPrefsControls() {
+  const theme = (window.ctPreferences && window.ctPreferences.getTheme()) || 'dark';
+  const lang = ctLang();
+  document.querySelectorAll('[data-set-theme]').forEach(b => {
+    const on = b.getAttribute('data-set-theme') === theme;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(b => {
+    const on = b.getAttribute('data-set-lang') === lang;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+function initCompanyPrefs() {
+  const form = $('companyPrefsForm');
+  if (!form) return;
+  const applyValues = p => {
+    if ($('coPrefEmail')) $('coPrefEmail').value = p.email || '';
+    if ($('coPrefWilaya')) $('coPrefWilaya').value = p.wilaya || 'all';
+    if ($('coPrefAlerts')) $('coPrefAlerts').checked = !!p.alerts;
+    if ($('coPrefFreq')) { $('coPrefFreq').value = p.frequency || 'day'; $('coPrefFreq').disabled = !p.alerts; }
+    if ($('coPrefReminder')) $('coPrefReminder').checked = !!p.reminder;
+  };
+  applyValues(loadCoPrefs());
+  syncPrefsControls();
+  $('coPrefAlerts')?.addEventListener('change', () => {
+    if ($('coPrefFreq')) $('coPrefFreq').disabled = !$('coPrefAlerts').checked;
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const next = {
+      email: ($('coPrefEmail')?.value || '').trim(),
+      wilaya: $('coPrefWilaya')?.value || 'all',
+      alerts: !!$('coPrefAlerts')?.checked,
+      frequency: $('coPrefFreq')?.value || 'day',
+      reminder: !!$('coPrefReminder')?.checked
+    };
+    try { localStorage.setItem(CO_PREFS_KEY, JSON.stringify(next)); } catch {}
+    toast(ctTr({ fr: 'Préférences enregistrées.', en: 'Preferences saved.', ar: 'تم حفظ التفضيلات.' }));
+  });
+  $('coPrefsReset')?.addEventListener('click', () => {
+    try { localStorage.removeItem(CO_PREFS_KEY); } catch {}
+    applyValues(defaultCoPrefs);
+    toast(ctTr({ fr: 'Préférences réinitialisées.', en: 'Preferences reset.', ar: 'تمت إعادة ضبط التفضيلات.' }));
+  });
+  document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
+    window.ctPreferences?.setTheme(b.getAttribute('data-set-theme'));
+    syncPrefsControls();
+  }));
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    window.ctPreferences?.setLang(b.getAttribute('data-set-lang'));
+    syncPrefsControls();
+  }));
+}
+
+initCompanyPrefs();
 renderAll();

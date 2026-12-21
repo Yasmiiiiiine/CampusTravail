@@ -277,6 +277,54 @@
             </table>
           </div>
         </article>
+
+        <form id="uniPrefsForm" class="ct-settings-grid">
+          <article class="card ct-setting-card">
+            <div class="card-head"><div><h2>Apparence &amp; langue</h2><p>Synchronisées immédiatement sur toute la plateforme.</p></div></div>
+            <div class="ct-setting-group">
+              <label>Thème de l’interface</label>
+              <div class="ct-seg-pills" role="group" aria-label="Thème">
+                <button type="button" data-set-theme="light">Clair</button>
+                <button type="button" data-set-theme="dark">Sombre</button>
+              </div>
+            </div>
+            <div class="ct-setting-group">
+              <label>Langue</label>
+              <div class="ct-seg-pills" role="group" aria-label="Langue">
+                <button type="button" data-set-lang="fr">Français</button>
+                <button type="button" data-set-lang="en">English</button>
+                <button type="button" data-set-lang="ar">العربية</button>
+              </div>
+            </div>
+          </article>
+          <article class="card ct-setting-card">
+            <div class="card-head"><div><h2>Notifications &amp; scolarité</h2><p>Enregistrées localement dans ce navigateur.</p></div></div>
+            <div class="ct-setting-group">
+              <label for="uniPrefEmail">E-mail du service scolarité</label>
+              <input id="uniPrefEmail" name="email" type="email" placeholder="scolarite@usthb.dz">
+            </div>
+            <label class="ct-switch-row">
+              <span><b>Alertes de demandes de compte</b><small>Être averti lorsqu’un diplômé soumet un dossier.</small></span>
+              <input type="checkbox" id="uniPrefAlerts" name="alerts" checked>
+            </label>
+            <div class="ct-setting-group">
+              <label for="uniPrefFreq">Fréquence des récapitulatifs</label>
+              <select id="uniPrefFreq" name="frequency">
+                <option value="now">Immédiate</option>
+                <option value="day" selected>Quotidienne</option>
+                <option value="week">Hebdomadaire</option>
+              </select>
+            </div>
+            <label class="ct-switch-row">
+              <span><b>Double validation manuelle</b><small>Exiger un contrôle humain avant activation PROGRES.</small></span>
+              <input type="checkbox" id="uniPrefReview" name="manualReview" checked>
+            </label>
+            <div class="ct-settings-actions">
+              <button type="submit" class="button primary">Enregistrer</button>
+              <button type="button" class="btn light" id="uniPrefsReset">Réinitialiser</button>
+            </div>
+          </article>
+        </form>
       </section>
 
       <footer class="footer">

@@ -63,7 +63,65 @@
       <section class="view" id="view-offers"><div class="view-heading"><div><h2>Offres d’emploi</h2><p>Gérez les postes fictifs de votre entreprise de démonstration.</p></div><button class="button primary" id="openOfferForm">+ Publier une offre</button></div><form id="offerForm" class="card offer-form" hidden><div class="card-head"><div><h2>Créer une offre de démonstration</h2><p>Elle sera enregistrée seulement dans ce navigateur.</p></div><button class="close-button" id="closeOfferForm" type="button" aria-label="Fermer">×</button></div><div class="form-grid"><label>Titre du poste<input name="title" required maxlength="120" placeholder="Ex. Développeur Java Junior"></label><label>Spécialité recherchée<input name="specialty" required maxlength="100" placeholder="Informatique"></label><label>Ville<input name="city" required maxlength="60" placeholder="Alger"></label><label>Niveau requis<select name="level"><option>Licence</option><option selected>Master</option><option>Ingénieur</option><option>Doctorat</option></select></label><label class="wide">Compétences souhaitées<input name="skills" placeholder="Java, SQL, Git"></label><label class="wide">Description<textarea name="description" required maxlength="1200" placeholder="Décrivez le poste de démonstration…"></textarea></label></div><button class="button primary">Enregistrer l’offre fictive</button></form><div class="offers-list" id="companyOffers"></div></section>
       <section class="view" id="view-applications"><div class="view-heading"><div><h2>Candidatures</h2><p>Suivez les profils dans le parcours de recrutement.</p></div><span class="demo-chip">Actions simulées</span></div><div class="pipeline" id="applicationPipeline"></div><article class="card recent-card"><div class="card-head"><div><h2>Historique des dossiers clôturés</h2><p>Les dossiers restent conservés après un recrutement ou un refus.</p></div></div><div id="applicationHistory"></div></article><p class="legal-note">Un entretien se propose uniquement après l’admission. Un recrutement retire le profil des résultats disponibles, sans supprimer son historique.</p></section>
       <section class="view" id="view-messages"><div class="view-heading"><div><h2>Messages</h2><p>La messagerie n’est pas encore activée dans ce prototype.</p></div></div><article class="card empty-state"><span>✉</span><h3>Messagerie à venir</h3><p>Cette maquette montre où se trouvera la messagerie. Aucun message n’est envoyé ou reçu.</p></article></section>
-      <section class="view" id="view-settings"><div class="view-heading"><div><h2>Paramètres de l’entreprise</h2><p>Compte fictif préparé pour la démonstration en classe.</p></div></div><article class="card settings-card"><div class="company-logo large">TA</div><div><h3>TechAlger Solutions</h3><p>Informatique · Alger</p><span class="status active-status">Compte de démonstration actif</span></div></article><article class="card security-card"><h3>Confidentialité et sécurité</h3><p>En production, les entreprises ne voient que les profils professionnels visibles et disponibles. Les actions sur les candidatures sont enregistrées dans l’historique.</p><span class="status">PROGRES : non fonctionnel</span></article></section>
+      <section class="view" id="view-settings">
+        <div class="view-heading"><div><h2>Paramètres de l’entreprise</h2><p>Identité du compte, apparence et notifications de recrutement.</p></div><span class="badge verified">Compte actif (démo)</span></div>
+        <article class="card settings-card"><div class="company-logo large">TA</div><div><h3>TechAlger Solutions</h3><p>Informatique · Alger</p><span class="status active-status">Compte de démonstration actif</span></div></article>
+        <form id="companyPrefsForm" class="ct-settings-grid">
+          <article class="card ct-setting-card">
+            <div class="card-head"><div><h2>Apparence &amp; langue</h2><p>Synchronisées immédiatement sur toute la plateforme.</p></div></div>
+            <div class="ct-setting-group">
+              <label>Thème de l’interface</label>
+              <div class="ct-seg-pills" role="group" aria-label="Thème">
+                <button type="button" data-set-theme="light">Clair</button>
+                <button type="button" data-set-theme="dark">Sombre</button>
+              </div>
+            </div>
+            <div class="ct-setting-group">
+              <label>Langue</label>
+              <div class="ct-seg-pills" role="group" aria-label="Langue">
+                <button type="button" data-set-lang="fr">Français</button>
+                <button type="button" data-set-lang="en">English</button>
+                <button type="button" data-set-lang="ar">العربية</button>
+              </div>
+            </div>
+          </article>
+          <article class="card ct-setting-card">
+            <div class="card-head"><div><h2>Notifications &amp; contact RH</h2><p>Enregistrées localement dans ce navigateur.</p></div></div>
+            <div class="ct-setting-group">
+              <label for="coPrefEmail">E-mail de contact RH</label>
+              <input id="coPrefEmail" name="email" type="email" placeholder="rh@techalger.dz">
+            </div>
+            <div class="ct-setting-group">
+              <label for="coPrefWilaya">Wilaya principale</label>
+              <select id="coPrefWilaya" name="wilaya">
+                <option value="all">Toutes les wilayas</option>
+                <option>Alger</option><option>Oran</option><option>Blida</option><option>Constantine</option><option>Tizi Ouzou</option><option>Bouira</option><option>Ghardaïa</option><option>Tamanrasset</option>
+              </select>
+            </div>
+            <label class="ct-switch-row">
+              <span><b>Alertes par e-mail</b><small>Être averti à chaque nouvelle candidature.</small></span>
+              <input type="checkbox" id="coPrefAlerts" name="alerts" checked>
+            </label>
+            <div class="ct-setting-group">
+              <label for="coPrefFreq">Fréquence des notifications</label>
+              <select id="coPrefFreq" name="frequency">
+                <option value="now">Immédiate</option>
+                <option value="day" selected>Quotidienne</option>
+                <option value="week">Hebdomadaire</option>
+              </select>
+            </div>
+            <label class="ct-switch-row">
+              <span><b>Rappel d’entretien</b><small>Notification avant chaque entretien planifié.</small></span>
+              <input type="checkbox" id="coPrefReminder" name="reminder" checked>
+            </label>
+            <div class="ct-settings-actions">
+              <button type="submit" class="button primary">Enregistrer</button>
+              <button type="button" class="btn light" id="coPrefsReset">Réinitialiser</button>
+            </div>
+          </article>
+        </form>
+        <article class="card security-card"><h3>Confidentialité et sécurité</h3><p>En production, les entreprises ne voient que les profils professionnels visibles et disponibles. Les actions sur les candidatures sont enregistrées dans l’historique.</p><span class="status">PROGRES : non fonctionnel</span></article>
+      </section>
       <footer class="footer"><span>Campus Travail · Projet universitaire · Données fictives</span><a href="index.html">Retour à l’accueil</a></footer>
     </main>
   </div>

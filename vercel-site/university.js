@@ -392,6 +392,69 @@ document.addEventListener('ct:langchange', () => {
   $('pageTitle').textContent = ctTr(titlesI18n[currentView][0]);
   $('pageSubtitle').textContent = ctTr(titlesI18n[currentView][1]);
   renderAll();
+  syncUniPrefsControls();
 });
+document.addEventListener('ct:themechange', syncUniPrefsControls);
 
+const UNI_PREFS_KEY = 'ct-university-prefs';
+const defaultUniPrefs = { email: 'scolarite@usthb.dz', alerts: true, frequency: 'day', manualReview: true };
+function loadUniPrefs() {
+  try { return { ...defaultUniPrefs, ...(JSON.parse(localStorage.getItem(UNI_PREFS_KEY) || '{}') || {}) }; }
+  catch { return { ...defaultUniPrefs }; }
+}
+function syncUniPrefsControls() {
+  const theme = (window.ctPreferences && window.ctPreferences.getTheme()) || 'dark';
+  const lang = ctLang();
+  document.querySelectorAll('[data-set-theme]').forEach(b => {
+    const on = b.getAttribute('data-set-theme') === theme;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(b => {
+    const on = b.getAttribute('data-set-lang') === lang;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+function initUniPrefs() {
+  const form = $('uniPrefsForm');
+  if (!form) return;
+  const applyValues = p => {
+    if ($('uniPrefEmail')) $('uniPrefEmail').value = p.email || '';
+    if ($('uniPrefAlerts')) $('uniPrefAlerts').checked = !!p.alerts;
+    if ($('uniPrefFreq')) { $('uniPrefFreq').value = p.frequency || 'day'; $('uniPrefFreq').disabled = !p.alerts; }
+    if ($('uniPrefReview')) $('uniPrefReview').checked = !!p.manualReview;
+  };
+  applyValues(loadUniPrefs());
+  syncUniPrefsControls();
+  $('uniPrefAlerts')?.addEventListener('change', () => {
+    if ($('uniPrefFreq')) $('uniPrefFreq').disabled = !$('uniPrefAlerts').checked;
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const next = {
+      email: ($('uniPrefEmail')?.value || '').trim(),
+      alerts: !!$('uniPrefAlerts')?.checked,
+      frequency: $('uniPrefFreq')?.value || 'day',
+      manualReview: !!$('uniPrefReview')?.checked
+    };
+    try { localStorage.setItem(UNI_PREFS_KEY, JSON.stringify(next)); } catch {}
+    notify(ctTr({ fr: 'Préférences enregistrées.', en: 'Preferences saved.', ar: 'تم حفظ التفضيلات.' }));
+  });
+  $('uniPrefsReset')?.addEventListener('click', () => {
+    try { localStorage.removeItem(UNI_PREFS_KEY); } catch {}
+    applyValues(defaultUniPrefs);
+    notify(ctTr({ fr: 'Préférences réinitialisées.', en: 'Preferences reset.', ar: 'تمت إعادة ضبط التفضيلات.' }));
+  });
+  document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
+    window.ctPreferences?.setTheme(b.getAttribute('data-set-theme'));
+    syncUniPrefsControls();
+  }));
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    window.ctPreferences?.setLang(b.getAttribute('data-set-lang'));
+    syncUniPrefsControls();
+  }));
+}
+
+initUniPrefs();
 renderAll();

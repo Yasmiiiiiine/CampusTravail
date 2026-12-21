@@ -367,7 +367,6 @@ function initCompany() {
   mountPanel($("#view-applications"), "pipeline", "Parcours de recrutement", <><UM.StepTrack steps={["Reçue", "Étude", "Admis", "Entretien", "Embauché"]} initial={2} /><UM.ProgressBar label="Candidatures traitées" current={7} total={12} /><UM.StarRating label="Évaluer le candidat" /></>);
   const messages = $("#view-messages");
   if (messages) mountPanel(messages, "chat", "Messagerie (aperçu local)", <ChatPreview />);
-  mountPanel($("#view-settings"), "prefs", "Préférences (aperçu)", <PreferencesPanel />);
   mount(document.body, <ResetGuard />, "span");
 }
 
@@ -382,7 +381,6 @@ function UniversityOverview() {
 function initUniversity() {
   const table = $<HTMLTableElement>("#view-students table");
   if (table) mount(table.parentElement, <SortableEnhancer table={table} />, "span");
-  mountPanel($("#view-settings"), "prefs", "Préférences (aperçu)", <PreferencesPanel withPassword={false} />);
   mount(document.body, <ResetGuard />, "span");
 }
 
