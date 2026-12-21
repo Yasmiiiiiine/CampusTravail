@@ -3,7 +3,7 @@ const ctLang = () => (window.ctPreferences && window.ctPreferences.getLang()) ||
 const ctTr = (map) => map[ctLang()] || map.fr;
 
 const initialStudents = [
-  { id: 1, matricule: 'USTHB-2025-104', first: 'Amine', last: 'B.', degree: 'Licence', specialty: 'Informatique', year: 2026, avg: 15.15, credits: '120 / 180', session: 'En cours (L3)', verified: true },
+  { id: 1, matricule: 'USTHB-2025-104', first: 'Amine', last: 'B.', degree: 'Licence', specialty: 'Informatique', year: 2027, avg: 15.48, credits: '180 / 180', session: 'Session normale · Diplômé', verified: true },
   { id: 2, matricule: 'USTHB-2024-218', first: 'Sarah', last: 'M.', degree: 'Licence', specialty: 'Gestion', year: 2024, avg: 13.45, credits: '180 / 180', session: 'Session normale', verified: false },
   { id: 3, matricule: 'USTHB-2025-089', first: 'Walid', last: 'R.', degree: 'Master', specialty: 'Data Science', year: 2025, avg: 16.20, credits: '120 / 120', session: 'Session normale', verified: true },
   { id: 4, matricule: 'USTHB-2023-312', first: 'Karim', last: 'D.', degree: 'Master', specialty: 'Réseaux', year: 2023, avg: 14.10, credits: '120 / 120', session: 'Session normale', verified: true },

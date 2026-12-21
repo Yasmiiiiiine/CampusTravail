@@ -110,16 +110,43 @@ function identity() {
 const transcriptsData = {
   '2026/2027': {
     year: '2026/2027',
-    level: { fr: 'Licence 3ème année (L3)', en: '3rd year Bachelor (L3)', ar: 'السنة الثالثة ليسانس (L3)' },
-    decision: { fr: 'En cours (année actuelle)', en: 'In progress (current year)', ar: 'قيد الدراسة (السنة الحالية)' },
-    decisionTone: 'pending',
-    annualAverage: null,
-    credits: null,
-    semester: null,
-    note: {
-      fr: 'Année universitaire en cours : les relevés de notes et délibérations de L3 seront transmis automatiquement dès validation par l’université via PROGRES.',
-      en: 'Current academic year: L3 transcripts and deliberations will be transmitted automatically once validated by the university via PROGRES.',
-      ar: 'السنة الجامعية الحالية: ستُدرج كشوف نقاط السنة الثالثة ليسانس تلقائياً بعد المصادقة من الجامعة عبر PROGRES.'
+    level: { fr: 'Licence 3ème année (L3) — Diplôme obtenu', en: '3rd year Bachelor (L3) — Degree earned', ar: 'السنة الثالثة ليسانس (L3) — تم نيل الشهادة' },
+    decision: { fr: 'Admis(e) (session normale) · Diplôme de Licence obtenu', en: 'Passed (regular session) · Bachelor degree earned', ar: 'ناجح (الدورة العادية) · تم نيل شهادة الليسانس' },
+    decisionTone: 'ok',
+    annualAverage: 16.15,
+    credits: 60,
+    semester: {
+      label: { fr: 'Moyenne Semestre 6', en: 'Semester 6 average', ar: 'معدل السداسي 6' },
+      average: 16.3,
+      credits: 30,
+      units: [
+        {
+          code: '(U.E.F) C00F0001S6', credit: '10/10', average: 15.6,
+          modules: [
+            { name: 'Génie logiciel', credit: '5', coef: '3', average: 16.0 },
+            { name: 'Compilation', credit: '5', coef: '2', average: 15.0 }
+          ]
+        },
+        {
+          code: '(U.E.F) C00F0002S6', credit: '10/10', average: 16.1,
+          modules: [
+            { name: 'Intelligence artificielle', credit: '5', coef: '3', average: 16.5 },
+            { name: 'Sécurité informatique', credit: '5', coef: '2', average: 15.5 }
+          ]
+        },
+        {
+          code: '(U.E.M) C00M0001S6', credit: '8/8', average: 17.5,
+          modules: [
+            { name: 'Projet de fin d’études (PFE)', credit: '8', coef: '4', average: 17.5 }
+          ]
+        },
+        {
+          code: '(U.E.T) C00T0001S6', credit: '2/2', average: 16.0,
+          modules: [
+            { name: 'Anglais scientifique', credit: '2', coef: '1', average: 16.0 }
+          ]
+        }
+      ]
     }
   },
   '2025/2026': {
@@ -208,8 +235,8 @@ const transcriptsData = {
   }
 };
 const TRANSCRIPT_YEARS = ['2026/2027', '2025/2026', '2024/2025'];
-const GENERAL_AVERAGE = '15.15';
-let activeTranscriptYear = '2025/2026';
+const GENERAL_AVERAGE = '15.48';
+let activeTranscriptYear = '2026/2027';
 
 function formatAvg(v) {
   return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0$/, '');
@@ -218,16 +245,16 @@ function formatAvg(v) {
 function academic() {
   const fields = [
     [ctTr({ fr: 'Université', en: 'University', ar: 'الجامعة' }), 'USTHB'],
-    [ctTr({ fr: 'Diplôme', en: 'Degree', ar: 'الشهادة' }), ctTr({ fr: 'Licence (3ème année · L3)', en: 'Bachelor (3rd year · L3)', ar: 'ليسانس (السنة الثالثة · L3)' })],
+    [ctTr({ fr: 'Diplôme obtenu', en: 'Degree earned', ar: 'الشهادة المحصّلة' }), ctTr({ fr: 'Licence (Bac+3 · Mention Bien)', en: 'Bachelor (Bac+3 · Honors)', ar: 'ليسانس (بكالوريا +3 · جيد)' })],
     [ctTr({ fr: 'Spécialité', en: 'Specialty', ar: 'التخصص' }), ctTr({ fr: 'Informatique', en: 'Computer Science', ar: 'إعلام آلي' })],
-    [ctTr({ fr: 'Année en cours', en: 'Current year', ar: 'السنة الحالية' }), '2026/2027'],
-    [ctTr({ fr: 'Moyenne générale (L1–L2)', en: 'Overall average (L1–L2)', ar: 'المعدل العام (L1–L2)' }), `${GENERAL_AVERAGE} / 20`],
-    [ctTr({ fr: 'Crédits validés', en: 'Validated credits', ar: 'الأرصدة المكتسبة' }), '120 / 180']
+    [ctTr({ fr: 'Promotion', en: 'Class of', ar: 'الدفعة' }), '2026/2027'],
+    [ctTr({ fr: 'Moyenne générale', en: 'Overall average', ar: 'المعدل العام' }), `${GENERAL_AVERAGE} / 20`],
+    [ctTr({ fr: 'Crédits validés', en: 'Validated credits', ar: 'الأرصدة المكتسبة' }), '180 / 180']
   ];
   content.innerHTML = panel(
     ctTr({ fr: 'Parcours universitaire', en: 'University track', ar: 'المسار الجامعي' }),
-    ctTr({ fr: 'Informations reliées et autorisées par PROGRES / l’université, en lecture seule.', en: 'Read-only information linked and authorized by PROGRES / the university.', ar: 'بيانات للقراءة فقط مرتبطة وموثّقة من PROGRES والجامعة.' }),
-    data.verified ? ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }) : ctTr({ fr: 'Relié PROGRES', en: 'PROGRES linked', ar: 'مرتبط بـ PROGRES' }),
+    ctTr({ fr: 'Compatible Licence, Master, Ingénieur & Doctorat — relié et autorisé par PROGRES / l’université.', en: 'Supports Bachelor, Master, Engineer & PhD — linked and authorized by PROGRES / university.', ar: 'يدعم الليسانس والماستر والمهندس والدكتوراه — مرتبط وموثّق من PROGRES والجامعة.' }),
+    ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }),
     `<div class="locked">${ctTr({ fr: '🔒 Seule l’université (via PROGRES) est autorisée à transmettre et modifier ces données académiques.', en: '🔒 Only the university (via PROGRES) is authorized to transmit and edit these academic records.', ar: '🔒 الجامعة وحدها (عبر PROGRES) مخوّلة بإرسال وتعديل هذه البيانات الأكاديمية.' })}</div><div class="academic">${fields.map(([l, v]) => `<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>`
   );
 }
@@ -268,9 +295,9 @@ function renderAiAnalysis(targetId) {
   const lang = ctLang();
   const domainNames = res.domains.slice(0, 2).map(d => d.label[lang] || d.label.fr);
   const docNote = ctTr({
-    fr: `Relevé de notes (PROGRES) : moyenne générale ${GENERAL_AVERAGE}/20 (L1–L2 · 120 crédits, L3 en cours) · ${data.formations.length} formation(s) · ${data.selected.length} offre(s)`,
-    en: `Transcripts (PROGRES): overall average ${GENERAL_AVERAGE}/20 (L1–L2 · 120 credits, L3 in progress) · ${data.formations.length} training(s) · ${data.selected.length} offer(s)`,
-    ar: `كشف النقاط (PROGRES): المعدل العام ${GENERAL_AVERAGE}/20 (L1–L2 · 120 رصيداً، L3 قيد الدراسة) · ${data.formations.length} تكوينات · ${data.selected.length} عروض`
+    fr: `Relevé de notes (PROGRES) : diplôme de Licence obtenu · moyenne générale ${GENERAL_AVERAGE}/20 (180/180 crédits) · ${data.formations.length} formation(s) · ${data.selected.length} offre(s)`,
+    en: `Transcripts (PROGRES): Bachelor degree earned · overall average ${GENERAL_AVERAGE}/20 (180/180 credits) · ${data.formations.length} training(s) · ${data.selected.length} offer(s)`,
+    ar: `كشف النقاط (PROGRES): شهادة ليسانس محصّلة · المعدل العام ${GENERAL_AVERAGE}/20 (180/180 رصيداً) · ${data.formations.length} تكوينات · ${data.selected.length} عروض`
   });
   host.innerHTML = `<div class="ct-ai-result"><div class="ct-ai-score"><strong>${res.readiness}%</strong><small>${ctTr({ fr: 'Score global du dossier', en: 'Overall file score', ar: 'جاهزية الملف الكامل' })}</small></div><div class="ct-ai-details"><div><b>${ctTr({ fr: 'Domaine(s) détecté(s) :', en: 'Detected domain(s):', ar: 'المجالات المكتشفة:' })}</b> <span class="ct-ai-chips">${domainNames.map(n => `<span>${esc(n)}</span>`).join('')}</span></div><p>${docNote}</p><p>${esc(res.tips[0] || '')}</p></div></div>`;
 }
@@ -393,16 +420,16 @@ function documents() {
     `
       <div class="pg-tr-summary">
         <div>
-          <small>${ctTr({ fr: 'Moyenne générale (L1–L2 validées)', en: 'Overall average (L1–L2 passed)', ar: 'المعدل العام (L1–L2)' })}</small>
+          <small>${ctTr({ fr: 'Moyenne générale du diplôme', en: 'Overall degree average', ar: 'المعدل العام للشهادة' })}</small>
           <strong>${GENERAL_AVERAGE} <span>/ 20</span></strong>
         </div>
         <div>
-          <small>${ctTr({ fr: 'Parcours actuel', en: 'Current track', ar: 'المسار الحالي' })}</small>
-          <strong>L3 · Licence 3ème année</strong>
+          <small>${ctTr({ fr: 'Diplôme obtenu (L / M / D)', en: 'Degree earned (B / M / PhD)', ar: 'الشهادة المحصّلة' })}</small>
+          <strong>Licence · Mention Bien</strong>
         </div>
         <div>
-          <small>${ctTr({ fr: 'Crédits cumulés', en: 'Total credits', ar: 'مجموع الأرصدة' })}</small>
-          <strong>120 <span>/ 180</span></strong>
+          <small>${ctTr({ fr: 'Crédits validés', en: 'Validated credits', ar: 'الأرصدة المكتسبة' })}</small>
+          <strong>180 <span>/ 180</span></strong>
         </div>
       </div>
       <div class="pg-year-tabs" role="tablist" aria-label="${ctTr({ fr: 'Années universitaires', en: 'Academic years', ar: 'السنوات الجامعية' })}">${tabsHtml}</div>
@@ -511,7 +538,7 @@ function review() {
     ctTr({ fr: 'Résumé de votre dossier', en: 'Application file summary', ar: 'ملخص ملفك' }),
     ctTr({ fr: 'Toutes les données de cette page sont fictives et locales.', en: 'All data on this page is fictional and local.', ar: 'جميع البيانات في هذه الصفحة تجريبية ومحلية.' }),
     data.submitted ? ctTr({ fr: 'Déjà envoyé', en: 'Already sent', ar: 'تم الإرسال مسبقاً' }) : ctTr({ fr: 'À vérifier', en: 'To review', ar: 'للمراجعة' }),
-    `<div class="review"><b>${ctTr({ fr: 'Profil', en: 'Profile', ar: 'الملف' })}</b><span>${ctTr({ fr: 'Amine B. · Licence 3ème année (L3)', en: 'Amine B. · 3rd year Bachelor (L3)', ar: 'أمين ب. · السنة الثالثة ليسانس (L3)' })}</span></div><div class="review"><b>${ctTr({ fr: 'Compétences', en: 'Skills', ar: 'المهارات' })}</b><span>${skillsLabel}</span></div><div class="review"><b>${ctTr({ fr: 'Relevé de notes (PROGRES)', en: 'Transcripts (PROGRES)', ar: 'كشف النقاط (PROGRES)' })}</b><span>${GENERAL_AVERAGE} / 20 · 120 ${ctTr({ fr: 'crédits (L1–L2)', en: 'credits (L1–L2)', ar: 'رصيداً (L1–L2)' })}</span></div><div class="review"><b>${ctTr({ fr: 'Offres sélectionnées', en: 'Selected offers', ar: 'العروض المختارة' })}</b><span>${data.selected.length} / 5</span></div><div class="locked" style="margin-top:12px">${ctTr({ fr: 'Appuyer sur « Simuler l’envoi » ne crée pas de vraie candidature. Le prototype connecté et ses comptes se trouvent dans l’application Spring Boot séparée.', en: 'Clicking "Simulate submission" does not create a real application. The connected prototype and its accounts are in the separate Spring Boot app.', ar: 'الضغط على «محاكاة الإرسال» لا ينشئ ترشحاً حقيقياً. النموذج المتصل وحساباته موجودان في تطبيق Spring Boot المنفصل.' })}</div><label class="consent"><input id="consent" type="checkbox" ${data.consent ? 'checked' : ''}> ${ctTr({ fr: 'Je comprends qu’il s’agit d’une simulation avec des données fictives.', en: 'I understand this is a simulation using fictional data.', ar: 'أفهم أن هذه محاكاة تعتمد على بيانات تجريبية.' })}</label><label class="consent"><input id="share" type="checkbox" ${data.share ? 'checked' : ''}> ${ctTr({ fr: 'J’accepte de partager ce profil fictif dans cette démonstration locale.', en: 'I agree to share this fictional profile within this local demo.', ar: 'أوافق على مشاركة هذا الملف التجريبي ضمن هذا العرض المحلي.' })}</label><button id="submit" class="btn primary" ${data.selected.length && !data.submitted ? '' : 'disabled'}>${ctTr({ fr: 'Simuler l’envoi des candidatures', en: 'Simulate sending applications', ar: 'محاكاة إرسال الترشحات' })}</button>`
+    `<div class="review"><b>${ctTr({ fr: 'Profil', en: 'Profile', ar: 'الملف' })}</b><span>${ctTr({ fr: 'Amine B. · Diplômé Licence Informatique', en: 'Amine B. · Bachelor in CS Graduate', ar: 'أمين ب. · خريج ليسانس إعلام آلي' })}</span></div><div class="review"><b>${ctTr({ fr: 'Compétences', en: 'Skills', ar: 'المهارات' })}</b><span>${skillsLabel}</span></div><div class="review"><b>${ctTr({ fr: 'Relevé de notes (PROGRES)', en: 'Transcripts (PROGRES)', ar: 'كشف النقاط (PROGRES)' })}</b><span>${GENERAL_AVERAGE} / 20 · 180 / 180 ${ctTr({ fr: 'crédits · Mention Bien', en: 'credits · Honors', ar: 'رصيداً · جيد' })}</span></div><div class="review"><b>${ctTr({ fr: 'Offres sélectionnées', en: 'Selected offers', ar: 'العروض المختارة' })}</b><span>${data.selected.length} / 5</span></div><div class="locked" style="margin-top:12px">${ctTr({ fr: 'Appuyer sur « Simuler l’envoi » ne crée pas de vraie candidature. Le prototype connecté et ses comptes se trouvent dans l’application Spring Boot séparée.', en: 'Clicking "Simulate submission" does not create a real application. The connected prototype and its accounts are in the separate Spring Boot app.', ar: 'الضغط على «محاكاة الإرسال» لا ينشئ ترشحاً حقيقياً. النموذج المتصل وحساباته موجودان في تطبيق Spring Boot المنفصل.' })}</div><label class="consent"><input id="consent" type="checkbox" ${data.consent ? 'checked' : ''}> ${ctTr({ fr: 'Je comprends qu’il s’agit d’une simulation avec des données fictives.', en: 'I understand this is a simulation using fictional data.', ar: 'أفهم أن هذه محاكاة تعتمد على بيانات تجريبية.' })}</label><label class="consent"><input id="share" type="checkbox" ${data.share ? 'checked' : ''}> ${ctTr({ fr: 'J’accepte de partager ce profil fictif dans cette démonstration locale.', en: 'I agree to share this fictional profile within this local demo.', ar: 'أوافق على مشاركة هذا الملف التجريبي ضمن هذا العرض المحلي.' })}</label><button id="submit" class="btn primary" ${data.selected.length && !data.submitted ? '' : 'disabled'}>${ctTr({ fr: 'Simuler l’envoi des candidatures', en: 'Simulate sending applications', ar: 'محاكاة إرسال الترشحات' })}</button>`
   );
   renderAiAnalysis('aiReviewOut');
   $('aiAnalyzeReview').onclick = () => {

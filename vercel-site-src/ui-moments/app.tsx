@@ -300,7 +300,7 @@ function StudentRail() {
 }
 function decorateStudent(content: HTMLElement) {
   if ($("#phone")) mountPanel(content, "otp", "Vérifier mon numéro (aperçu)", <><UM.OtpInput /><UM.FaceIdScan /></>);
-  if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={14.2} max={20} label="Moyenne générale" displayValue="14,20 / 20" /></div>);
+  if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={15.48} max={20} label="Moyenne générale" displayValue="15,48 / 20" /></div>);
   if ($("#offerSearch")) {
     const input = $<HTMLInputElement>("#offerSearch");
     mountPanel(content, "offerfilters", "Filtrer les offres", <><UM.FilterChips options={["Alger", "Blida", "Oran", "Stage", "CDI"]} onChange={(v) => { if (input) { input.value = v.join(" "); input.dispatchEvent(new Event("input", { bubbles: true })); } }} /><UM.SearchBar onSearch={(q) => { if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); } }} /></>);
@@ -312,11 +312,6 @@ function decorateStudent(content: HTMLElement) {
   }
 }
 function initStudent() {
-  const rail = $<HTMLElement>("#steps");
-  if (rail) {
-    const aside = rail.closest("aside");
-    mount(aside, <StudentRail />, "div");
-  }
   const percent = $("#percent");
   if (percent) mount(percent.closest(".progress-box")?.parentElement ?? null, <UM.ProgressBar label="Dossier complété" current={Math.round(((parseInt(percent.textContent ?? "0", 10) || 0) / 100) * 7)} total={7} />);
   const content = $("#content");

@@ -98,13 +98,22 @@
     box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
     min-height: 64px;
   }
-  .header .demo-profile, .header .demo-profile small,
+  .header .demo-profile {
+    background: rgba(255, 255, 255, .18) !important;
+    border: 1px solid rgba(255, 255, 255, .28) !important;
+    box-shadow: none !important;
+    color: var(--pg-on-green) !important;
+  }
+  .header .demo-profile small,
   .top .nav a, .top .brand { color: var(--pg-on-green) !important; }
+  .header .demo-profile small {
+    opacity: .92;
+    border-inline-start-color: rgba(255, 255, 255, .32) !important;
+  }
   .header .demo-profile i {
-    background: rgba(255, 255, 255, .22) !important;
+    background: rgba(255, 255, 255, .26) !important;
     color: #fff !important;
   }
-  .header .demo-profile small { opacity: .8; }
   .top .nav a {
     padding: 7px 13px;
     border-radius: 999px;
@@ -128,7 +137,8 @@
   .header .ct-theme-btn, .top .ct-theme-btn, .topbar .ct-theme-btn {
     background: rgba(255, 255, 255, .2) !important;
     color: #fff !important;
-    border-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, .28) !important;
+    box-shadow: none !important;
   }
 
   /* ---------- Bandeaux verts (titre de page) ------------------------- */
@@ -155,9 +165,10 @@
   }
   .space-banner .company-pill {
     background: rgba(255, 255, 255, .18) !important;
-    border: 0 !important;
+    border: 1px solid rgba(255, 255, 255, .28) !important;
+    box-shadow: none !important;
     border-radius: 14px;
-    color: #fff;
+    color: #fff !important;
   }
   .space-banner .company-pill b, .space-banner .company-pill small,
   .space-banner .company-pill > a { color: #fff !important; }
@@ -917,7 +928,98 @@
     .ct-settings-grid { grid-template-columns: 1fr; }
   }
 
-  .umx-bell, .umx-loader, [data-umx-panel="offeropts"] .umx-range, [data-umx-panel="profileopts"], [data-umx-panel="verif"], [data-umx-panel="prefs"], #universityStats + .umx-section, #view-students > .umx-search { display: none !important; }
+  /* ---------- Carte de diplômé (style PROGRES) & correctifs contraste - */
+  .pg-id-card {
+    margin: 14px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-green-line);
+    box-shadow: var(--pg-shadow);
+    color: var(--pg-text);
+  }
+  .pg-id-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, var(--pg-green), var(--pg-green-deep));
+    color: #fff;
+  }
+  .pg-id-head img { flex: none; border-radius: 6px; }
+  .pg-id-head b { display: block; font-size: 10.5px; letter-spacing: .07em; color: #fff; line-height: 1.2; }
+  .pg-id-head small { display: block; font-size: 9.5px; color: rgba(255, 255, 255, .86); }
+  .pg-id-chip {
+    margin-inline-start: auto;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .22);
+    color: #fff;
+  }
+  .pg-id-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px 10px;
+  }
+  .pg-id-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--pg-green-soft);
+    border: 1.5px solid var(--pg-green-line);
+    color: var(--pg-green-bright);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex: none;
+  }
+  .pg-id-info { min-width: 0; }
+  .pg-id-info strong { display: block; font-size: 13.5px; color: var(--pg-ink); line-height: 1.25; }
+  .pg-id-info span { display: block; font-size: 11px; font-weight: 600; color: var(--pg-green-bright); }
+  .pg-id-info small { display: block; font-size: 10px; color: var(--pg-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .pg-id-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0 12px 10px;
+  }
+  .pg-id-stats > div {
+    background: var(--pg-surface-2);
+    border: 1px solid var(--pg-line);
+    border-radius: 8px;
+    padding: 5px 6px;
+    text-align: center;
+  }
+  .pg-id-stats small { display: block; font-size: 9px; color: var(--pg-muted); }
+  .pg-id-stats b { display: block; font-size: 10.5px; color: var(--pg-ink); font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .pg-id-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--pg-line);
+    background: var(--pg-green-soft);
+  }
+  .pg-id-verified { font-size: 10.5px; font-weight: 700; color: var(--pg-green-bright); }
+  .pg-id-qr { width: 28px; height: 28px; color: var(--pg-ink); flex: none; }
+
+  /* Correctifs globaux contre les conflits dashboard-pro.css */
+  .d-user { background: var(--pg-surface-2) !important; border-color: var(--pg-line) !important; box-shadow: none !important; }
+  .d-user > span { background: var(--pg-green-soft) !important; color: var(--pg-green-bright) !important; border: 1px solid var(--pg-green-line); }
+  .d-user b { color: var(--pg-ink) !important; }
+  .d-user small { color: var(--pg-muted) !important; }
+  tbody tr:hover td { background: var(--pg-surface-2) !important; }
+  .chart-col .d-tip, .chart-col .d-tip::after { background: var(--pg-green) !important; color: #fff !important; }
+  .umx-gauge-fg { stroke: var(--pg-green) !important; }
+  .umx-fab-main { color: #fff !important; }
+
+  .umx-bell, .umx-loader, .umx-rail, [data-umx-panel="offeropts"] .umx-range, [data-umx-panel="profileopts"], [data-umx-panel="verif"], [data-umx-panel="prefs"], #universityStats + .umx-section, #view-students > .umx-search { display: none !important; }
   .umx-host, .umx-panel { background: var(--pg-surface) !important; border-color: var(--pg-line) !important; }
 
   /* ====================================================================
