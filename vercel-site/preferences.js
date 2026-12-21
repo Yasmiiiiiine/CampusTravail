@@ -74,7 +74,8 @@
     },
     'Campus Travail — Démonstration': { en: 'Campus Travail — Demo', ar: 'Campus Travail — عرض توضيحي' },
     'Connexion — Campus Travail': { en: 'Sign in — Campus Travail', ar: 'تسجيل الدخول — Campus Travail' },
-    'Espace étudiant — Campus Travail': { en: 'Student Portal — Campus Travail', ar: 'فضاء الطالب — Campus Travail' },
+    'Espace diplômé — Campus Travail': { en: 'Graduate Portal — Campus Travail', ar: 'فضاء الخريج — Campus Travail' },
+    'Espace étudiant — Campus Travail': { en: 'Graduate Portal — Campus Travail', ar: 'فضاء الخريج — Campus Travail' },
     'Espace entreprise — Campus Travail': { en: 'Company Portal — Campus Travail', ar: 'فضاء المؤسسة — Campus Travail' },
     'Espace université — Campus Travail': { en: 'University Portal — Campus Travail', ar: 'فضاء الجامعة — Campus Travail' },
     'Interactions — Campus Travail': { en: 'Interactions — Campus Travail', ar: 'التفاعلات — Campus Travail' },
@@ -96,14 +97,19 @@
       en: 'PUBLIC DEMO · Fictional profiles and applications · No real contact',
       ar: 'عرض عمومي · ملفات وترشحات تجريبية · لا يوجد تواصل حقيقي'
     },
+    'DÉMONSTRATION PUBLIQUE · Diplômés et données académiques fictifs': {
+      en: 'PUBLIC DEMO · Fictional graduates and academic records',
+      ar: 'عرض عمومي · خريجون وبيانات أكاديمية تجريبية'
+    },
     'DÉMONSTRATION PUBLIQUE · Étudiants et données académiques fictifs': {
-      en: 'PUBLIC DEMO · Fictional students and academic records',
-      ar: 'عرض عمومي · طلبة وبيانات أكاديمية تجريبية'
+      en: 'PUBLIC DEMO · Fictional graduates and academic records',
+      ar: 'عرض عمومي · خريجون وبيانات أكاديمية تجريبية'
     },
     'Accueil': { en: 'Home', ar: 'الرئيسية' },
     'Fonctionnement': { en: 'How it works', ar: 'آلية العمل' },
     'Offres': { en: 'Offers', ar: 'العروض' },
-    'Étudiant': { en: 'Student', ar: 'طالب' },
+    'Diplômé': { en: 'Graduate', ar: 'خريج' },
+    'Étudiant': { en: 'Graduate', ar: 'خريج' },
     'Entreprise': { en: 'Company', ar: 'مؤسسة' },
     'Université': { en: 'University', ar: 'جامعة' },
     'Connexion': { en: 'Sign in', ar: 'تسجيل الدخول' },
@@ -393,7 +399,8 @@
 
     // Espace université (universite.html)
     'ESPACE UNIVERSITÉ': { en: 'UNIVERSITY PORTAL', ar: 'فضاء الجامعة' },
-    'Étudiants diplômés': { en: 'Graduated students', ar: 'الطلبة الخريجون' },
+    'Diplômés': { en: 'Graduates', ar: 'الخريجون' },
+    'Étudiants diplômés': { en: 'Graduates', ar: 'الخريجون' },
     'Vérification académique': { en: 'Academic verification', ar: 'التحقق الأكاديمي' },
     'Établissement': { en: 'Institution', ar: 'المؤسسة الجامعية' },
     'Responsabilité universitaire': { en: 'University responsibility', ar: 'مسؤولية الجامعة' },
@@ -417,7 +424,8 @@
       en: 'Academic records are fictional and shown here to illustrate the university’s role.',
       ar: 'البيانات الأكاديمية تجريبية وتُعرض هنا لتوضيح دور الجامعة.'
     },
-    'Tous les étudiants →': { en: 'All students →', ar: 'كل الطلبة ←' },
+    'Tous les diplômés →': { en: 'All graduates →', ar: 'كل الخريجين ←' },
+    'Tous les étudiants →': { en: 'All graduates →', ar: 'كل الخريجين ←' },
     'DIPLÔMÉ': { en: 'GRADUATE', ar: 'الخريج' },
     'DIPLÔME': { en: 'DEGREE', ar: 'الشهادة' },
     'ANNÉE': { en: 'YEAR', ar: 'السنة' },
@@ -440,7 +448,7 @@
     'Tous les dossiers': { en: 'All records', ar: 'كل الملفات' },
     'Vérifié': { en: 'Verified', ar: 'موثّق' },
     'À vérifier': { en: 'To verify', ar: 'قيد التحقق' },
-    'Étudiants': { en: 'Students', ar: 'الطلبة' },
+    'Étudiants': { en: 'Graduates', ar: 'الخريجون' },
     'Établissement : USTHB (démo)': { en: 'Institution: USTHB (demo)', ar: 'المؤسسة: USTHB (تجريبي)' },
     'Examinez les dossiers en attente et simulez la validation universitaire.': {
       en: 'Review pending records and simulate university validation.',
@@ -464,9 +472,13 @@
       ar: 'حساب جامعي تجريبي'
     },
     'Droits d’accès': { en: 'Access rights', ar: 'صلاحيات الوصول' },
+    'Dans l’application connectée, l’université ne peut modifier que les informations académiques de ses propres diplômés. Le diplômé et l’entreprise n’ont pas le droit de modifier ces données.': {
+      en: 'In the connected app, the university can only edit academic information for its own graduates. Neither graduates nor companies may alter those records.',
+      ar: 'في التطبيق المتصل، لا يحق للجامعة تعديل سوى البيانات الأكاديمية لخريجيها، ولا يحق للخريج أو المؤسسة تعديل هذه البيانات.'
+    },
     'Dans l’application connectée, l’université ne peut modifier que les informations académiques de ses propres étudiants. L’étudiant et l’entreprise n’ont pas le droit de modifier ces données.': {
-      en: 'In the connected app, the university can only edit academic information for its own students. Neither students nor companies may alter those records.',
-      ar: 'في التطبيق المتصل، لا يحق للجامعة تعديل سوى البيانات الأكاديمية لطلبتها، ولا يحق للطالب أو المؤسسة تعديل هذه البيانات.'
+      en: 'In the connected app, the university can only edit academic information for its own graduates. Neither graduates nor companies may alter those records.',
+      ar: 'في التطبيق المتصل، لا يحق للجامعة تعديل سوى البيانات الأكاديمية لخريجيها، ولا يحق للخريج أو المؤسسة تعديل هذه البيانات.'
     },
 
     // UI Moments (widgets React pré-compilés)
@@ -484,7 +496,8 @@
     'Tous': { en: 'All', ar: 'الكل' },
     'Notifications': { en: 'Notifications', ar: 'الإشعارات' },
     'Rechercher…': { en: 'Search…', ar: 'بحث…' },
-    'Rechercher un étudiant…': { en: 'Search a student…', ar: 'ابحث عن طالب…' },
+    'Rechercher un diplômé…': { en: 'Search a graduate…', ar: 'ابحث عن خريج…' },
+    'Rechercher un étudiant…': { en: 'Search a graduate…', ar: 'ابحث عن خريج…' },
     'Vues des offres': { en: 'Offer views', ar: 'مشاهدات العروض' },
     'Taux de réponse': { en: 'Response rate', ar: 'معدل الاستجابة' },
     'Actions rapides': { en: 'Quick actions', ar: 'إجراءات سريعة' },

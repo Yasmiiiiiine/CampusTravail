@@ -117,7 +117,7 @@ function LoaderOverlay() {
 function MobileTabs() {
   const tabs = [
     { id: "index.html", label: "Accueil", icon: "⌂" },
-    { id: "etudiant.html", label: "Étudiant", icon: "☺" },
+    { id: "etudiant.html", label: "Diplômé", icon: "☺" },
     { id: "entreprise.html", label: "Entreprise", icon: "▤" },
     { id: "universite.html", label: "Université", icon: "✎" },
   ];
@@ -258,7 +258,7 @@ function initHome() {
 const SPACE_TARGETS = [
   { label: "Université", href: "universite.html", cta: "Ouvrir l'espace Université →" },
   { label: "Entreprise", href: "entreprise.html", cta: "Ouvrir l'espace Entreprise →" },
-  { label: "Étudiant", href: "etudiant.html", cta: "Ouvrir l'espace Étudiant →" },
+  { label: "Diplômé", href: "etudiant.html", cta: "Ouvrir l'espace Diplômé →" },
   { label: "Emploi", href: "#offres", cta: "Découvrir les offres →" },
 ];
 
@@ -293,7 +293,7 @@ function HeroExplore() {
 function StudentRail() {
   return (
     <div className="umx-stack umx-rail">
-      <UM.TiltCard title="CARTE ÉTUDIANT" footer="Amine B. · USTHB" />
+      <UM.TiltCard title="CARTE DIPLÔMÉ" footer="Amine B. · USTHB" />
       <div className="umx-inline"><UM.CloudSync /><UM.SyncButton onSync={() => UM.notify("Dossier à jour")} /></div>
     </div>
   );
@@ -384,7 +384,7 @@ function initUniversity() {
   const table = $<HTMLTableElement>("#view-students table");
   if (table) mount(table.parentElement, <SortableEnhancer table={table} />, "span");
   const heading = $("#view-students .view-heading");
-  mountAfter(heading, <UM.SearchBar placeholder="Rechercher un étudiant…" onSearch={(q) => {
+  mountAfter(heading, <UM.SearchBar placeholder="Rechercher un diplômé…" onSearch={(q) => {
     const needle = q.toLowerCase();
     document.querySelectorAll<HTMLElement>("#studentRows tr, #studentRows > *").forEach((row) => { row.hidden = !!needle && !(row.textContent ?? "").toLowerCase().includes(needle); });
   }} />);

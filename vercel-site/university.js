@@ -47,7 +47,7 @@ const titlesI18n = {
     { fr: 'Gérez les dossiers académiques de démonstration.', en: 'Manage demo academic records.', ar: 'أدر الملفات الأكاديمية التجريبية.' }
   ],
   students: [
-    { fr: 'Étudiants diplômés', en: 'Graduated students', ar: 'الطلبة الخريجون' },
+    { fr: 'Diplômés', en: 'Graduates', ar: 'الخريجون' },
     { fr: 'Consultez les profils académiques rattachés à l’établissement.', en: 'Browse academic profiles attached to the institution.', ar: 'استعرض الملفات الأكاديمية التابعة للمؤسسة.' }
   ],
   verification: [
@@ -62,7 +62,7 @@ const titlesI18n = {
 
 const crumbsI18n = {
   overview: { fr: 'Vue d’ensemble', en: 'Overview', ar: 'نظرة عامة' },
-  students: { fr: 'Étudiants diplômés', en: 'Graduated students', ar: 'الطلبة الخريجون' },
+  students: { fr: 'Diplômés', en: 'Graduates', ar: 'الخريجون' },
   verification: { fr: 'Vérification académique', en: 'Academic verification', ar: 'التحقق الأكاديمي' },
   settings: { fr: 'Établissement', en: 'Institution', ar: 'المؤسسة الجامعية' }
 };
@@ -90,7 +90,7 @@ function renderStats() {
   const maxDegree = Math.max(1, ...degrees.map(([, count]) => count));
   const lang = ctLang();
   $('universityStats').innerHTML = [
-    [ctTr({ fr: 'Étudiants diplômés', en: 'Graduated students', ar: 'الطلبة الخريجون' }), total, ctTr({ fr: 'Profils de démonstration', en: 'Demo profiles', ar: 'ملفات تجريبية' }), 'ET'],
+    [ctTr({ fr: 'Diplômés', en: 'Graduates', ar: 'الخريجون' }), total, ctTr({ fr: 'Profils de démonstration', en: 'Demo profiles', ar: 'ملفات تجريبية' }), 'DI'],
     [ctTr({ fr: 'Diplômes vérifiés', en: 'Verified degrees', ar: 'الشهادات الموثّقة' }), verified, ctTr({ fr: 'Statut de démonstration', en: 'Demo status', ar: 'حالة تجريبية' }), '✓'],
     [ctTr({ fr: 'À vérifier', en: 'To verify', ar: 'قيد التحقق' }), pending, ctTr({ fr: 'Dossiers de démonstration', en: 'Demo files', ar: 'ملفات تجريبية' }), 'VE'],
     [ctTr({ fr: 'Spécialités', en: 'Specialties', ar: 'التخصصات' }), new Set(students.map(s => s.specialty)).size, ctTr({ fr: 'Dans cet établissement fictif', en: 'In this fictional institution', ar: 'في هذه المؤسسة التجريبية' }), 'SP']
@@ -115,9 +115,9 @@ function renderRecent() { $('recentStudents').innerHTML = students.slice(0, 5).m
 function renderStudents() {
   const f = new FormData($('studentFilters')), q = (f.get('query') || '').toLowerCase(), degree = f.get('degree') || '', verified = f.get('verified');
   const rows = students.filter(s => (!q || `${s.first} ${s.last} ${s.specialty} ${trSpec(s.specialty)}`.toLowerCase().includes(q)) && (!degree || s.degree === degree) && (verified === '' || (s.verified === (verified === 'true'))));
-  $('studentRows').innerHTML = rows.map(s => studentRow(s)).join('') || `<tr><td colspan="6">${ctTr({ fr: 'Aucun étudiant ne correspond aux filtres.', en: 'No students match the filters.', ar: 'لا يوجد طلبة مطابقون للفلاتر.' })}</td></tr>`;
+  $('studentRows').innerHTML = rows.map(s => studentRow(s)).join('') || `<tr><td colspan="6">${ctTr({ fr: 'Aucun diplômé ne correspond aux filtres.', en: 'No graduates match the filters.', ar: 'لا يوجد خريجون مطابقون للفلاتر.' })}</td></tr>`;
   const lang = ctLang();
-  $('studentCount').textContent = lang === 'en' ? `${rows.length} student(s)` : lang === 'ar' ? `${rows.length} طالب` : `${rows.length} étudiant(s)`;
+  $('studentCount').textContent = lang === 'en' ? `${rows.length} graduate(s)` : lang === 'ar' ? `${rows.length} خريج` : `${rows.length} diplômé(s)`;
 }
 
 function renderAccountRequests() {
