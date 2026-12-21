@@ -34,7 +34,8 @@
     // Titres
     'Campus Travail': { en: 'Campus Travail', ar: 'Campus Travail' },
     'Connexion — Campus Travail': { en: 'Sign in — Campus Travail', ar: 'تسجيل الدخول — Campus Travail' },
-    'Espace étudiant · Campus Travail': { en: 'Student Portal · Campus Travail', ar: 'فضاء الطالب · Campus Travail' },
+    'Espace diplômé · Campus Travail': { en: 'Graduate Portal · Campus Travail', ar: 'فضاء الخريج · Campus Travail' },
+    'Espace étudiant · Campus Travail': { en: 'Graduate Portal · Campus Travail', ar: 'فضاء الخريج · Campus Travail' },
     'Espace entreprise · Campus Travail': { en: 'Company Portal · Campus Travail', ar: 'فضاء المؤسسة · Campus Travail' },
     'Espace université': { en: 'University Portal', ar: 'فضاء الجامعة' },
     'Administration': { en: 'Administration', ar: 'الإدارة' },
@@ -149,7 +150,8 @@
     },
     'Ouvrir le suivi →': { en: 'Open tracking →', ar: 'فتح المتابعة ←' },
     'Agenda entretiens': { en: 'Interview schedule', ar: 'جدول المقابلات' },
-    'Gestion des dossiers étudiants': { en: 'Student records management', ar: 'إدارة ملفات الطلبة' },
+    'Gestion des dossiers diplômés': { en: 'Graduate records management', ar: 'إدارة ملفات الخريجين' },
+    'Gestion des dossiers étudiants': { en: 'Graduate records management', ar: 'إدارة ملفات الخريجين' },
     "Cette page montre les données académiques sous la responsabilité de l'université.": {
       en: 'This page shows academic data managed by the university.',
       ar: 'تعرض هذه الصفحة البيانات الأكاديمية التي تقع تحت مسؤولية الجامعة.'

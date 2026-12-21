@@ -358,12 +358,22 @@
     border-radius: 999px !important;
     font-weight: 700;
   }
-  .badge.good, .badge.available, .status.accepted, .status.hired, .active-status, .match {
+  .badge.good, .badge.available, .badge.verified, .status.accepted, .status.hired, .active-status, .match {
     background: var(--pg-green) !important;
     border-color: var(--pg-green) !important;
     color: #fff !important;
   }
-  .badge.gold, .badge.verified, .status.interview, .status.review, .status.shortlist {
+  .match .ct-match-badge.ok {
+    background: rgba(255, 255, 255, .2) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, .38) !important;
+  }
+  .match .ct-match-badge.off {
+    background: rgba(15, 42, 71, .3) !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, .22) !important;
+  }
+  .badge.gold, .status.interview, .status.review, .status.shortlist {
     background: var(--pg-warn-bg) !important;
     border-color: var(--pg-warn-line) !important;
     color: var(--pg-warn-ink) !important;
@@ -474,7 +484,7 @@
     background: var(--pg-surface-2) !important;
     border: 1px solid var(--pg-line);
     border-radius: 24px !important;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+    box-shadow: var(--pg-shadow);
     max-width: 420px !important;
   }
   .umx-tabbar button { color: var(--pg-muted) !important; }
@@ -502,6 +512,12 @@
       background: var(--pg-green);
       padding: 14px 16px !important;
       margin: 0;
+    }
+    .sidebar .brand .logo-img[src*="logo-navbar.svg"] {
+      background: rgba(255, 255, 255, .95);
+      border-radius: 10px;
+      padding: 4px 10px;
+      height: 36px;
     }
     .sidebar .side-caption, .sidebar .help-box, .sidebar .side-foot { display: none !important; }
 

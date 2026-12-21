@@ -69,7 +69,7 @@ const crumbsI18n = {
 
 let currentView = 'overview';
 
-function save() { localStorage.setItem('ct-university-demo', JSON.stringify(students)); }
+function save() { try { localStorage.setItem('ct-university-demo', JSON.stringify(students)); } catch {} }
 function trDeg(d) { return degreeI18n[d] ? ctTr(degreeI18n[d]) : d; }
 function trSpec(s) { return specialtyI18n[s] ? ctTr(specialtyI18n[s]) : s; }
 
@@ -103,7 +103,7 @@ function renderStats() {
 }
 
 function status(s) {
-  return `<span class="badge ${s.verified ? 'verified' : 'available'}">${s.verified ? ctTr({ fr: 'Vérifié', en: 'Verified', ar: 'موثّق' }) : ctTr({ fr: 'À vérifier', en: 'To verify', ar: 'قيد التحقق' })}</span>`;
+  return `<span class="badge ${s.verified ? 'verified' : 'gold'}">${s.verified ? ctTr({ fr: 'Vérifié', en: 'Verified', ar: 'موثّق' }) : ctTr({ fr: 'À vérifier', en: 'To verify', ar: 'قيد التحقق' })}</span>`;
 }
 
 function studentRow(s, action = true) {
@@ -126,7 +126,7 @@ function renderAccountRequests() {
   let reqs = [];
   try { reqs = JSON.parse(localStorage.getItem('ct-reg-requests') || '[]'); } catch (e) {}
   if (!reqs.length) { wrap.innerHTML = ''; return; }
-  wrap.innerHTML = `<article class="card" style="margin-bottom:14px"><div class="card-head"><div><h3>${ctTr({ fr: 'Demandes d’ouverture de compte (modèle PROGRES)', en: 'Account registration requests (PROGRES model)', ar: 'طلبات فتح الحسابات (نموذج PROGRES)' })}</h3><p>${ctTr({ fr: 'L’accès à l’application est débloqué après validation par l’université.', en: 'App access is unlocked after university validation.', ar: 'يُفتح الحساب في التطبيق بعد مصادقة الجامعة.' })}</p></div></div><div class="candidate-grid">${reqs.map(r => `<article class="candidate-card"><div class="candidate-head"><i class="initials">${esc((r.name || 'CT').slice(0, 2).toUpperCase())}</i><div><h3>${esc(r.name)}</h3><p>${esc(r.specialty)} · ${esc(r.university)}</p></div></div><div class="candidate-meta">Matricule / RC : <b>${esc(r.matricule)}</b><br>${esc(r.email)}</div>${r.status === 'verified' ? `<span class="badge verified">✓ ${ctTr({ fr: 'Compte activé', en: 'Account activated', ar: 'الحساب مفعّل' })}</span>` : `<button class="button primary" data-approve-req="${r.id}">${ctTr({ fr: 'Vérifier & Activer le compte', en: 'Verify & Activate account', ar: 'تحقق وتفعيل الحساب' })}</button>`}</article>`).join('')}</div></article>`;
+  wrap.innerHTML = `<article class="card" style="margin-bottom:14px"><div class="card-head"><div><h3>${ctTr({ fr: 'Demandes d’ouverture de compte (modèle PROGRES)', en: 'Account registration requests (PROGRES model)', ar: 'طلبات فتح الحسابات (نموذج PROGRES)' })}</h3><p>${ctTr({ fr: 'L’accès à l’application est débloqué après validation par l’université.', en: 'App access is unlocked after university validation.', ar: 'يُفتح الحساب في التطبيق بعد مصادقة الجامعة.' })}</p></div></div><div class="candidate-grid">${reqs.map(r => `<article class="candidate-card"><div class="candidate-head"><i class="initials">${esc((r.name || 'CT').slice(0, 2).toUpperCase())}</i><div><h3>${esc(r.name)}</h3><p>${esc(r.specialty)} · ${esc(r.university)}</p></div></div><div class="candidate-meta">${r.role === 'company' ? ctTr({ fr: 'Registre de Commerce :', en: 'Commercial register:', ar: 'السجل التجاري:' }) : ctTr({ fr: 'Matricule PROGRES :', en: 'PROGRES ID:', ar: 'رقم التسجيل:' })} <b>${esc(r.matricule)}</b><br>${esc(r.email)}</div>${r.status === 'verified' ? `<span class="badge verified">✓ ${ctTr({ fr: 'Compte activé', en: 'Account activated', ar: 'الحساب مفعّل' })}</span>` : `<button class="button primary" data-approve-req="${r.id}">${ctTr({ fr: 'Vérifier & Activer le compte', en: 'Verify & Activate account', ar: 'تحقق وتفعيل الحساب' })}</button>`}</article>`).join('')}</div></article>`;
 }
 
 function renderVerification() {
@@ -186,8 +186,13 @@ document.body.addEventListener('click', e => {
 });
 $('resetUniversity').onclick = () => {
   students = structuredClone(initialStudents);
-  localStorage.removeItem('ct-university-demo');
+  try { localStorage.removeItem('ct-university-demo'); } catch {}
   renderAll();
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = ctTr({ fr: 'Données fictives réinitialisées.', en: 'Fictional data reset.', ar: 'تمت إعادة ضبط البيانات التجريبية.' });
+  document.body.append(toast);
+  setTimeout(() => toast.remove(), 2200);
 };
 document.addEventListener('ct:langchange', () => {
   $('crumb').textContent = ctTr(crumbsI18n[currentView]);

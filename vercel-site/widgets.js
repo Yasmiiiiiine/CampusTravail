@@ -44,26 +44,31 @@
       eye.addEventListener('click', function () {
         var show = pwd.type === 'password';
         pwd.type = show ? 'text' : 'password';
-        eye.querySelector('.i-eye').style.display = show ? 'none' : '';
-        eye.querySelector('.i-eye-off').style.display = show ? '' : 'none';
+        var eyeOn = eye.querySelector('.i-eye');
+        var eyeOff = eye.querySelector('.i-eye-off');
+        if (eyeOn) eyeOn.style.display = show ? 'none' : '';
+        if (eyeOff) eyeOff.style.display = show ? '' : 'none';
       });
     }
-    signIn.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = signIn.querySelector('.signin-submit');
-      var label = btn.querySelector('span');
-      btn.disabled = true;
-      label.textContent = tr({ fr: 'Connexion…', en: 'Signing in…', ar: 'جاري تسجيل الدخول…' });
-      setTimeout(function () {
-        btn.disabled = false;
-        label.textContent = tr({ fr: 'Se connecter', en: 'Sign in', ar: 'تسجيل الدخول' });
-        showToast(tr({
-          fr: 'Connexion de démonstration réussie — aucun compte réel n\u2019est utilisé.',
-          en: 'Demo sign-in succeeded — no real account is used.',
-          ar: 'نجح تسجيل الدخول التجريبي — لم يُستخدم أي حساب حقيقي.'
-        }));
-      }, 900);
-    });
+    if (signIn.querySelector('.signin-submit')) {
+      signIn.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = signIn.querySelector('.signin-submit');
+        var label = btn ? btn.querySelector('span') : null;
+        if (!btn || !label) return;
+        btn.disabled = true;
+        label.textContent = tr({ fr: 'Connexion…', en: 'Signing in…', ar: 'جاري تسجيل الدخول…' });
+        setTimeout(function () {
+          btn.disabled = false;
+          label.textContent = tr({ fr: 'Se connecter', en: 'Sign in', ar: 'تسجيل الدخول' });
+          showToast(tr({
+            fr: 'Connexion de démonstration réussie — aucun compte réel n\u2019est utilisé.',
+            en: 'Demo sign-in succeeded — no real account is used.',
+            ar: 'نجح تسجيل الدخول التجريبي — لم يُستخدم أي حساب حقيقي.'
+          }));
+        }, 900);
+      });
+    }
     var demoMsgMap = {
       "Google : démonstration uniquement, aucun compte réel n'est utilisé.": {
         en: 'Google: demo only, no real account is used.',
@@ -77,9 +82,9 @@
         en: 'Forgot password: demo only.',
         ar: 'نسيت كلمة المرور: للعرض التجريبي فقط.'
       },
-      "Inscription : passez par les espaces Étudiant, Entreprise ou Université (démonstration).": {
-        en: 'Sign up: use the Student, Company or University demo portals.',
-        ar: 'إنشاء حساب: انتقل عبر فضاء الطالب أو المؤسسة أو الجامعة (عرض تجريبي).'
+      "Inscription : passez par les espaces Diplômé, Entreprise ou Université (démonstration).": {
+        en: 'Sign up: use the Graduate, Company or University demo portals.',
+        ar: 'إنشاء حساب: انتقل عبر فضاء الخريج أو المؤسسة أو الجامعة (عرض تجريبي).'
       }
     };
     document.querySelectorAll('[data-demo]').forEach(function (el) {

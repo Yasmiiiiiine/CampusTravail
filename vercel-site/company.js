@@ -93,7 +93,7 @@ let currentView = 'dashboard';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const txt = v => (v && typeof v === 'object') ? ctTr(v) : String(v ?? '');
-function save() { localStorage.setItem('ct-company-demo', JSON.stringify(data)); }
+function save() { try { localStorage.setItem('ct-company-demo', JSON.stringify(data)); } catch {} }
 function toast(text) { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.append(t); } t.textContent = text; clearTimeout(toast.timer); toast.timer = setTimeout(() => t.remove(), 2800); }
 function profile(id) { return data.profiles.find(p => p.id === id) || fakeProfiles.find(p => p.id === id); }
 function statusPill(key) { return `<span class="status ${key}">${ctTr(labelsI18n[key]) || key}</span>`; }
@@ -149,7 +149,7 @@ function renderPipelineSummary() {
   const stages = ['review', 'shortlist', 'interview', 'accepted'];
   $('pipelineSummary').innerHTML = stages.map(s => {
     const n = data.apps.filter(a => a.status === s).length;
-    return `<div class="pipeline-row"><label>${ctTr(labelsI18n[s])}</label><div class="pipeline-track"><i style="width:${Math.max(5, Math.round(n / total * 100))}%"></i></div><b>${n}</b></div>`;
+    return `<div class="pipeline-row"><label>${ctTr(labelsI18n[s])}</label><div class="pipeline-track"><i style="width:${n ? Math.max(5, Math.round(n / total * 100)) : 0}%"></i></div><b>${n}</b></div>`;
   }).join('');
 }
 

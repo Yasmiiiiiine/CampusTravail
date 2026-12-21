@@ -42,10 +42,16 @@ const blank = {
   submitted: false
 };
 
-let data = { ...blank, ...JSON.parse(localStorage.getItem('ct-student-demo') || '{}') }, step = 1;
+let savedStudent = {};
+try {
+  savedStudent = JSON.parse(localStorage.getItem('ct-student-demo') || '{}') || {};
+} catch {
+  savedStudent = {};
+}
+let data = { ...blank, ...savedStudent }, step = 1;
 const $ = id => document.getElementById(id), content = $('content');
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function save() { localStorage.setItem('ct-student-demo', JSON.stringify(data)); }
+function save() { try { localStorage.setItem('ct-student-demo', JSON.stringify(data)); } catch {} }
 function msg(text, error = false) { $('feedback').textContent = text; $('feedback').classList.toggle('error', error); }
 
 function nav() {
@@ -153,7 +159,6 @@ function renderAiAnalysis(targetId) {
   const res = window.ctMatch.analyzeStudent(data);
   const lang = ctLang();
   const domainNames = res.domains.slice(0, 2).map(d => d.label[lang] || d.label.fr);
-  const docCount = (data.cv ? 1 : 0) + (data.transcript ? 1 : 0) + (data.formations ? data.formations.length : 0);
   const docNote = ctTr({
     fr: `Documents & pièces analysés : ${data.cv ? 'CV (' + esc(data.cv) + ')' : 'CV manquant'} · Relevé / parcours (14,20/20) · ${data.formations.length} formation(s) · ${data.selected.length} offre(s)`,
     en: `Analyzed documents & records: ${data.cv ? 'CV (' + esc(data.cv) + ')' : 'Missing CV'} · Transcript/track (14.20/20) · ${data.formations.length} training(s) · ${data.selected.length} offer(s)`,

@@ -3,8 +3,12 @@ FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /build
 COPY pom.xml .
 COPY src ./src
-# Copie complète du site public et de ses ressources (CSS, JS, logos, pages)
+# Copie complète du site public (accueil de démo + assets CSS/JS/logos),
+# puis restauration des pages Spring Boot connectées à l'API et du manifeste serveur.
 COPY vercel-site/ src/main/resources/static/
+COPY src/main/resources/static/etudiant.html src/main/resources/static/etudiant.html
+COPY src/main/resources/static/entreprise.html src/main/resources/static/entreprise.html
+COPY src/main/resources/static/site.webmanifest src/main/resources/static/site.webmanifest
 RUN mvn -B -DskipTests clean package
 
 FROM eclipse-temurin:17-jre

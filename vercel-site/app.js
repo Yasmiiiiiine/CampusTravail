@@ -34,7 +34,13 @@ function normalizeStoredApps(raw) {
   });
 }
 
-const activeApps = () => normalizeStoredApps(JSON.parse(localStorage.getItem('ct-apps') || 'null') || initialApps);
+const activeApps = () => {
+  try {
+    return normalizeStoredApps(JSON.parse(localStorage.getItem('ct-apps') || 'null') || initialApps);
+  } catch {
+    return initialApps;
+  }
+};
 
 let currentPortalTab = 'student';
 

@@ -646,13 +646,15 @@
 
   function swapLogos(theme) {
     var isDark = theme === 'dark';
+    var hasProgres = !!document.querySelector('link[href$="progres.css"]');
     var imgs = document.querySelectorAll('img.logo-img');
     for (var i = 0; i < imgs.length; i++) {
       var img = imgs[i];
       var src = img.getAttribute('src') || '';
       if (!img.dataset.ctOrigSrc) img.dataset.ctOrigSrc = src;
+      var lockedDark = img.getAttribute('data-logo-lock') === 'dark' || (hasProgres && !!img.closest('header.header, header.top'));
       if (src.indexOf('logo-navbar') !== -1) {
-        img.setAttribute('src', isDark
+        img.setAttribute('src', (isDark || lockedDark)
           ? src.replace(/logo-navbar(?:-sombre)?\.svg/, 'logo-navbar-sombre.svg')
           : src.replace(/logo-navbar(?:-sombre)?\.svg/, 'logo-navbar.svg'));
       }
@@ -661,8 +663,9 @@
     for (var j = 0; j < sources.length; j++) {
       var s = sources[j];
       var srcset = s.getAttribute('srcset') || '';
+      var sLockedDark = hasProgres && !!s.closest('header.header, header.top');
       if (srcset.indexOf('logo-icone-petit') !== -1) {
-        s.setAttribute('srcset', isDark
+        s.setAttribute('srcset', (isDark || sLockedDark)
           ? srcset.replace(/logo-icone-petit(?:-sombre)?\.svg/, 'logo-icone-petit-sombre.svg')
           : srcset.replace(/logo-icone-petit(?:-sombre)?\.svg/, 'logo-icone-petit.svg'));
       }

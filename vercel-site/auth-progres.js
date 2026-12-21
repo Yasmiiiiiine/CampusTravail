@@ -32,6 +32,12 @@
     }
   }
 
+  function esc(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function renderPendingSummary() {
     var host = $('regStatusBox');
     if (!host) return;
@@ -39,9 +45,13 @@
     if (!reqs.length) { host.innerHTML = ''; return; }
     var last = reqs[reqs.length - 1];
     var isOk = last.status === 'verified';
+    var isCo = last.role === 'company';
+    var headline = isOk
+      ? (isCo ? '✓ Compte entreprise vérifié et activé' : '✓ Compte vérifié et activé par l’université')
+      : (isCo ? '⏳ En attente de vérification du Registre de Commerce' : '⏳ En attente de vérification universitaire (PROGRES)');
     host.innerHTML = '<div class="ct-progres-status ' + (isOk ? 'ok' : 'wait') + '">' +
-      '<b>' + (isOk ? '✓ Compte vérifié et activé par l’université' : '⏳ En attente de vérification universitaire (PROGRES)') + '</b>' +
-      '<small>' + last.name + ' · ' + last.matricule + ' (' + last.university + ')</small>' +
+      '<b>' + headline + '</b>' +
+      '<small>' + esc(last.name) + ' · ' + esc(last.matricule) + ' (' + esc(last.university) + ')</small>' +
       (isOk ? '' : '<a href="universite.html">Simuler la validation dans l’Espace Université →</a>') +
       '</div>';
   }
@@ -127,7 +137,7 @@
 
       var reqs = readReqs();
       var req = reqs.find(function (r) {
-        return (r.email.toLowerCase() === idVal || r.matricule.toLowerCase() === idVal);
+        return r.role === role && (r.email.toLowerCase() === idVal || r.matricule.toLowerCase() === idVal);
       });
       if (!req) {
         notify('Aucun compte trouvé. Envoyez d’abord une demande d’inscription pour vérification par l’université.', true);
