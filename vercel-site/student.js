@@ -3,19 +3,19 @@ const ctLang = () => (window.ctPreferences && window.ctPreferences.getLang()) ||
 const ctTr = (map) => map[ctLang()] || map.fr;
 
 const namesI18n = {
-  fr: ['Identité', 'Parcours académique', 'Formations', 'Expériences & compétences', 'Documents', 'Offres choisies', 'Récapitulatif'],
-  en: ['Identity', 'Academic track', 'Training', 'Experience & skills', 'Documents', 'Selected offers', 'Summary'],
-  ar: ['الهوية', 'المسار الأكاديمي', 'التكوينات', 'الخبرات والمهارات', 'الوثائق', 'العروض المختارة', 'الملخص']
+  fr: ['Identité', 'Parcours académique', 'Formations', 'Expériences & compétences', 'Relevé de notes', 'Offres choisies', 'Récapitulatif'],
+  en: ['Identity', 'Academic track', 'Training', 'Experience & skills', 'Transcripts', 'Selected offers', 'Summary'],
+  ar: ['الهوية', 'المسار الأكاديمي', 'التكوينات', 'الخبرات والمهارات', 'كشف النقاط', 'العروض المختارة', 'الملخص']
 };
 const headsI18n = {
-  fr: ['Commençons par vous connaître', 'Votre parcours académique', 'Vos formations complémentaires', 'Vos expériences et compétences', 'Préparez vos documents', 'Choisissez vos offres', 'Relisez votre dossier'],
-  en: ['Let’s get to know you', 'Your academic track', 'Your additional training', 'Your experience and skills', 'Prepare your documents', 'Choose your offers', 'Review your application'],
-  ar: ['لنبدأ بالتعرّف عليك', 'مسارك الأكاديمي', 'تكويناتك الإضافية', 'خبراتك ومهاراتك', 'حضّر وثائقك', 'اختر عروضك', 'راجع ملفك']
+  fr: ['Commençons par vous connaître', 'Votre parcours académique', 'Vos formations complémentaires', 'Vos expériences et compétences', 'Vos relevés de notes', 'Choisissez vos offres', 'Relisez votre dossier'],
+  en: ['Let’s get to know you', 'Your academic track', 'Your additional training', 'Your experience and skills', 'Academic transcripts', 'Choose your offers', 'Review your application'],
+  ar: ['لنبدأ بالتعرّف عليك', 'مسارك الأكاديمي', 'تكويناتك الإضافية', 'خبراتك ومهاراتك', 'كشوف النقاط الأكاديمية', 'اختر عروضك', 'راجع ملفك']
 };
 const descI18n = {
-  fr: ['Vérifiez vos coordonnées et indiquez comment vous joindre.', 'Informations de démonstration, en lecture seule.', 'Ajoutez les formations qui complètent votre diplôme.', 'Présentez vos compétences, vos langues et vos expériences.', 'Ajoutez votre CV fictif à la démonstration.', 'Choisissez des offres de démonstration.', 'Vérifiez votre parcours avant de simuler l’envoi.'],
-  en: ['Check your contact details and how to reach you.', 'Demo information, read-only.', 'Add training that complements your degree.', 'Present your skills, languages and experience.', 'Add your fictional CV to the demo.', 'Choose demo job offers.', 'Review your file before simulating submission.'],
-  ar: ['تحقق من بيانات الاتصال الخاصة بك وكيفية التواصل معك.', 'معلومات تجريبية للقراءة فقط.', 'أضف التكوينات التي تكمّل شهادتك.', 'قدّم مهاراتك ولغاتك وخبراتك.', 'أضف سيرتك الذاتية التجريبية إلى العرض.', 'اختر عروض عمل تجريبية.', 'راجع مسارك قبل محاكاة الإرسال.']
+  fr: ['Vérifiez vos coordonnées et indiquez comment vous joindre.', 'Informations de démonstration, en lecture seule.', 'Ajoutez les formations qui complètent votre diplôme.', 'Présentez vos compétences, vos langues et vos expériences.', 'Notes, moyennes et type de session reliés et autorisés par PROGRES / l’université.', 'Choisissez des offres de démonstration.', 'Vérifiez votre parcours avant de simuler l’envoi.'],
+  en: ['Check your contact details and how to reach you.', 'Demo information, read-only.', 'Add training that complements your degree.', 'Present your skills, languages and experience.', 'Grades, averages and session type linked and authorized by PROGRES / university.', 'Choose demo job offers.', 'Review your file before simulating submission.'],
+  ar: ['تحقق من بيانات الاتصال الخاصة بك وكيفية التواصل معك.', 'معلومات تجريبية للقراءة فقط.', 'أضف التكوينات التي تكمّل شهادتك.', 'قدّم مهاراتك ولغاتك وخبراتك.', 'العلامات والمعدلات ونوع الدورة مرتبطة وموثّقة من PROGRES والجامعة.', 'اختر عروض عمل تجريبية.', 'راجع مسارك قبل محاكاة الإرسال.']
 };
 
 const offers = [
@@ -107,20 +107,128 @@ function identity() {
   ['lastName', 'firstName', 'email', 'phone', 'wilaya', 'commune', 'address'].forEach(k => $(k).oninput = e => { data.identity[k] = e.target.value; save(); });
 }
 
+const transcriptsData = {
+  '2026/2027': {
+    year: '2026/2027',
+    level: { fr: 'Licence 3ème année (L3)', en: '3rd year Bachelor (L3)', ar: 'السنة الثالثة ليسانس (L3)' },
+    decision: { fr: 'En cours (année actuelle)', en: 'In progress (current year)', ar: 'قيد الدراسة (السنة الحالية)' },
+    decisionTone: 'pending',
+    annualAverage: null,
+    credits: null,
+    semester: null,
+    note: {
+      fr: 'Année universitaire en cours : les relevés de notes et délibérations de L3 seront transmis automatiquement dès validation par l’université via PROGRES.',
+      en: 'Current academic year: L3 transcripts and deliberations will be transmitted automatically once validated by the university via PROGRES.',
+      ar: 'السنة الجامعية الحالية: ستُدرج كشوف نقاط السنة الثالثة ليسانس تلقائياً بعد المصادقة من الجامعة عبر PROGRES.'
+    }
+  },
+  '2025/2026': {
+    year: '2025/2026',
+    level: { fr: 'Licence 2ème année (L2)', en: '2nd year Bachelor (L2)', ar: 'السنة الثانية ليسانس (L2)' },
+    decision: { fr: 'Admis(e) (session normale)', en: 'Passed (regular session)', ar: 'ناجح (الدورة العادية)' },
+    decisionTone: 'ok',
+    annualAverage: 11.79,
+    credits: 60,
+    semester: {
+      label: { fr: 'Moyenne Semestre 4', en: 'Semester 4 average', ar: 'معدل السداسي 4' },
+      average: 10.17,
+      credits: 30,
+      units: [
+        {
+          code: '(U.E.F) C00F0001S4', credit: '0/10', average: 8.56,
+          modules: [
+            { name: 'Réseaux', credit: '0', coef: '3', average: 9.56 },
+            { name: 'Bases de données', credit: '0', coef: '3', average: 7.55 }
+          ]
+        },
+        {
+          code: '(U.E.M) C00M0001S4', credit: '4/8', average: 9.35,
+          modules: [
+            { name: 'Programmation orientée objet', credit: '0', coef: '2', average: 7.9 },
+            { name: 'Développement d’applications web', credit: '4', coef: '2', average: 10.8 }
+          ]
+        },
+        {
+          code: '(U.E.F) C00F0001S4', credit: '10/10', average: 11.3,
+          modules: [
+            { name: 'Systèmes d’exploitation 1', credit: '5', coef: '3', average: 13.1 },
+            { name: 'Théorie des langages', credit: '0', coef: '2', average: 8.6 }
+          ]
+        },
+        {
+          code: '(U.E.T) C00T0001S4', credit: '2/2', average: 17.5,
+          modules: [
+            { name: 'Langue étrangère 3', credit: '2', coef: '1', average: 17.5 }
+          ]
+        }
+      ]
+    }
+  },
+  '2024/2025': {
+    year: '2024/2025',
+    level: { fr: 'Licence 1ère année (L1)', en: '1st year Bachelor (L1)', ar: 'السنة الأولى ليسانس (L1)' },
+    decision: { fr: 'Admis(e) (session rattrapage)', en: 'Passed (resit session)', ar: 'ناجح (دورة الاستدراك)' },
+    decisionTone: 'ok',
+    annualAverage: 10.25,
+    credits: 60,
+    semester: {
+      label: { fr: 'Moyenne Semestre 1', en: 'Semester 1 average', ar: 'معدل السداسي 1' },
+      average: 10.7,
+      credits: 30,
+      units: [
+        {
+          code: '(U.E.F) C00F0001S1', credit: '11/11', average: 10.01,
+          modules: [
+            { name: 'Algèbre 1', credit: '0', coef: '3', average: 7.9 },
+            { name: 'Analyse 1', credit: '6', coef: '4', average: 11.6 }
+          ]
+        },
+        {
+          code: '(U.E.D) C00D0001S1', credit: '4/4', average: 10.1,
+          modules: [
+            { name: 'PHYSIQUE 1', credit: '4', coef: '2', average: 10.1 }
+          ]
+        },
+        {
+          code: '(U.E.F) C00F0001S1', credit: '11/11', average: 10.13,
+          modules: [
+            { name: 'Algorithmique et structure de données 1', credit: '0', coef: '4', average: 9.25 },
+            { name: 'Structure machine 1', credit: '5', coef: '3', average: 11.3 }
+          ]
+        },
+        {
+          code: '(U.E.M) C00M0001S1', credit: '4/4', average: 15.38,
+          modules: [
+            { name: 'Terminologie Scientifique et expression écrite', credit: '2', coef: '1', average: 12.75 },
+            { name: 'Langue étrangère 1', credit: '2', coef: '1', average: 18 }
+          ]
+        }
+      ]
+    }
+  }
+};
+const TRANSCRIPT_YEARS = ['2026/2027', '2025/2026', '2024/2025'];
+const GENERAL_AVERAGE = '11.02';
+let activeTranscriptYear = '2025/2026';
+
+function formatAvg(v) {
+  return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0$/, '');
+}
+
 function academic() {
   const fields = [
     [ctTr({ fr: 'Université', en: 'University', ar: 'الجامعة' }), 'USTHB'],
-    [ctTr({ fr: 'Diplôme', en: 'Degree', ar: 'الشهادة' }), ctTr({ fr: 'Master', en: 'Master', ar: 'ماستر' })],
-    [ctTr({ fr: 'Spécialité', en: 'Specialty', ar: 'التخصص' }), ctTr({ fr: 'Génie logiciel', en: 'Software Engineering', ar: 'هندسة البرمجيات' })],
-    [ctTr({ fr: 'Niveau', en: 'Level', ar: 'المستوى' }), ctTr({ fr: 'Master', en: 'Master', ar: 'ماستر' })],
-    [ctTr({ fr: 'Année', en: 'Year', ar: 'السنة' }), '2025'],
-    [ctTr({ fr: 'Moyenne', en: 'GPA', ar: 'المعدل' }), '14,20 / 20']
+    [ctTr({ fr: 'Diplôme', en: 'Degree', ar: 'الشهادة' }), ctTr({ fr: 'Licence (3ème année · L3)', en: 'Bachelor (3rd year · L3)', ar: 'ليسانس (السنة الثالثة · L3)' })],
+    [ctTr({ fr: 'Spécialité', en: 'Specialty', ar: 'التخصص' }), ctTr({ fr: 'Informatique', en: 'Computer Science', ar: 'إعلام آلي' })],
+    [ctTr({ fr: 'Année en cours', en: 'Current year', ar: 'السنة الحالية' }), '2026/2027'],
+    [ctTr({ fr: 'Moyenne générale (L1–L2)', en: 'Overall average (L1–L2)', ar: 'المعدل العام (L1–L2)' }), `${GENERAL_AVERAGE} / 20`],
+    [ctTr({ fr: 'Crédits validés', en: 'Validated credits', ar: 'الأرصدة المكتسبة' }), '120 / 180']
   ];
   content.innerHTML = panel(
     ctTr({ fr: 'Parcours universitaire', en: 'University track', ar: 'المسار الجامعي' }),
-    ctTr({ fr: 'Informations fictives en lecture seule. Dans la vraie plateforme, seule l’université pourra les modifier.', en: 'Read-only fictional records. In the live platform, only the university can edit them.', ar: 'بيانات تجريبية للقراءة فقط. في المنصة الحقيقية، وحدها الجامعة يمكنها تعديلها.' }),
-    data.verified ? ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }) : ctTr({ fr: 'Vérifié en démo', en: 'Verified in demo', ar: 'موثّق في العرض' }),
-    `<div class="locked">${ctTr({ fr: '🔒 Intégration PROGRES : non fonctionnelle (prévue ultérieurement). Aucune donnée réelle n’est récupérée.', en: '🔒 PROGRES integration: not active (planned later). No real data is fetched.', ar: '🔒 التكامل مع PROGRES: غير مفعّل (مخطط له لاحقاً). لا يتم جلب أي بيانات حقيقية.' })}</div><div class="academic">${fields.map(([l, v]) => `<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>`
+    ctTr({ fr: 'Informations reliées et autorisées par PROGRES / l’université, en lecture seule.', en: 'Read-only information linked and authorized by PROGRES / the university.', ar: 'بيانات للقراءة فقط مرتبطة وموثّقة من PROGRES والجامعة.' }),
+    data.verified ? ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }) : ctTr({ fr: 'Relié PROGRES', en: 'PROGRES linked', ar: 'مرتبط بـ PROGRES' }),
+    `<div class="locked">${ctTr({ fr: '🔒 Seule l’université (via PROGRES) est autorisée à transmettre et modifier ces données académiques.', en: '🔒 Only the university (via PROGRES) is authorized to transmit and edit these academic records.', ar: '🔒 الجامعة وحدها (عبر PROGRES) مخوّلة بإرسال وتعديل هذه البيانات الأكاديمية.' })}</div><div class="academic">${fields.map(([l, v]) => `<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>`
   );
 }
 
@@ -160,9 +268,9 @@ function renderAiAnalysis(targetId) {
   const lang = ctLang();
   const domainNames = res.domains.slice(0, 2).map(d => d.label[lang] || d.label.fr);
   const docNote = ctTr({
-    fr: `Documents & pièces analysés : ${data.cv ? 'CV (' + esc(data.cv) + ')' : 'CV manquant'} · Relevé / parcours (14,20/20) · ${data.formations.length} formation(s) · ${data.selected.length} offre(s)`,
-    en: `Analyzed documents & records: ${data.cv ? 'CV (' + esc(data.cv) + ')' : 'Missing CV'} · Transcript/track (14.20/20) · ${data.formations.length} training(s) · ${data.selected.length} offer(s)`,
-    ar: `الوثائق والبيانات المحللة: ${data.cv ? 'السيرة الذاتية (' + esc(data.cv) + ')' : 'السيرة الذاتية مفقودة'} · كشف النقاط (14.20/20) · ${data.formations.length} تكوينات · ${data.selected.length} عروض`
+    fr: `Relevé de notes (PROGRES) : moyenne générale ${GENERAL_AVERAGE}/20 (L1–L2 · 120 crédits, L3 en cours) · ${data.formations.length} formation(s) · ${data.selected.length} offre(s)`,
+    en: `Transcripts (PROGRES): overall average ${GENERAL_AVERAGE}/20 (L1–L2 · 120 credits, L3 in progress) · ${data.formations.length} training(s) · ${data.selected.length} offer(s)`,
+    ar: `كشف النقاط (PROGRES): المعدل العام ${GENERAL_AVERAGE}/20 (L1–L2 · 120 رصيداً، L3 قيد الدراسة) · ${data.formations.length} تكوينات · ${data.selected.length} عروض`
   });
   host.innerHTML = `<div class="ct-ai-result"><div class="ct-ai-score"><strong>${res.readiness}%</strong><small>${ctTr({ fr: 'Score global du dossier', en: 'Overall file score', ar: 'جاهزية الملف الكامل' })}</small></div><div class="ct-ai-details"><div><b>${ctTr({ fr: 'Domaine(s) détecté(s) :', en: 'Detected domain(s):', ar: 'المجالات المكتشفة:' })}</b> <span class="ct-ai-chips">${domainNames.map(n => `<span>${esc(n)}</span>`).join('')}</span></div><p>${docNote}</p><p>${esc(res.tips[0] || '')}</p></div></div>`;
 }
@@ -206,22 +314,110 @@ function profile() {
 }
 
 function documents() {
+  const yearData = transcriptsData[activeTranscriptYear] || transcriptsData['2025/2026'];
+  const tabsHtml = TRANSCRIPT_YEARS.map(y => `<button type="button" class="pg-year-pill${y === activeTranscriptYear ? ' is-active' : ''}" data-transcript-year="${y}" aria-pressed="${y === activeTranscriptYear}">${y}</button>`).join('');
+  const isOk = yearData.decisionTone === 'ok';
+  const decisionHtml = `
+    <div class="pg-decision${isOk ? '' : ' is-pending'}">
+      <div class="pg-decision-eyebrow">${ctTr({ fr: 'DÉCISION', en: 'DECISION', ar: 'القرار' })}</div>
+      <div class="pg-decision-status">${esc(ctTr(yearData.decision))}</div>
+      <div class="pg-decision-metrics">
+        <div>
+          <small>${ctTr({ fr: 'Moyenne annuelle', en: 'Annual average', ar: 'المعدل السنوي' })}</small>
+          <strong>${yearData.annualAverage != null ? `<span>${yearData.annualAverage.toFixed(2)}</span> /20` : ctTr({ fr: 'En attente', en: 'Pending', ar: 'قيد الانتظار' })}</strong>
+        </div>
+        <div>
+          <small>${ctTr({ fr: 'Crédits', en: 'Credits', ar: 'الأرصدة' })}</small>
+          <strong>${yearData.credits != null ? yearData.credits : '—'}</strong>
+        </div>
+      </div>
+    </div>`;
+
+  let bodyHtml = '';
+  if (yearData.semester) {
+    const sem = yearData.semester;
+    const rowsHtml = sem.units.map(ue => {
+      const ueOk = ue.average >= 10;
+      const modsHtml = ue.modules.map(m => {
+        const mOk = m.average >= 10;
+        return `<tr class="pg-mod-row ${mOk ? 'is-ok' : 'is-bad'}">
+          <td>${esc(m.name)}</td>
+          <td class="pg-num">${esc(m.credit)}</td>
+          <td class="pg-num">${esc(m.coef)}</td>
+          <td class="pg-num pg-avg ${mOk ? 'is-ok' : 'is-bad'}">${formatAvg(m.average)}</td>
+        </tr>`;
+      }).join('');
+      return `<tr class="pg-ue-row ${ueOk ? 'is-ok' : 'is-bad'}">
+        <td>${esc(ue.code)}</td>
+        <td class="pg-num">${esc(ue.credit)}</td>
+        <td class="pg-num">—</td>
+        <td class="pg-num pg-avg ${ueOk ? 'is-ok' : 'is-bad'}">${formatAvg(ue.average)}</td>
+      </tr>${modsHtml}`;
+    }).join('');
+
+    bodyHtml = `
+      <div class="pg-tr-card">
+        <div class="pg-tr-card-head">
+          <h3>${esc(ctTr(yearData.level))}</h3>
+          <div class="pg-sem-pills">
+            <span class="pg-sem-pill">${esc(ctTr(sem.label))} <b>${formatAvg(sem.average)}</b></span>
+            <span class="pg-sem-pill">${ctTr({ fr: 'Crédits', en: 'Credits', ar: 'الأرصدة' })} <b>${sem.credits}</b></span>
+          </div>
+        </div>
+        <div class="table-wrap pg-tr-table-wrap">
+          <table class="pg-tr-table">
+            <thead>
+              <tr>
+                <th>${ctTr({ fr: 'MODULE', en: 'MODULE', ar: 'المقياس' })}</th>
+                <th class="pg-num">${ctTr({ fr: 'CRÉDIT', en: 'CREDIT', ar: 'الرصيد' })}</th>
+                <th class="pg-num">${ctTr({ fr: 'COEF', en: 'COEF', ar: 'المعامل' })}</th>
+                <th class="pg-num">${ctTr({ fr: 'MOYENNE', en: 'AVERAGE', ar: 'المعدل' })}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>`;
+  } else {
+    bodyHtml = `
+      <div class="pg-tr-card pg-tr-empty">
+        <h3>${esc(ctTr(yearData.level))}</h3>
+        <p>${esc(ctTr(yearData.note))}</p>
+      </div>`;
+  }
+
   content.innerHTML = panel(
-    ctTr({ fr: 'CV de démonstration', en: 'Demo CV', ar: 'السيرة الذاتية التجريبية' }),
-    ctTr({ fr: 'Ce fichier est conservé dans votre navigateur et n’est pas téléversé.', en: 'This file is kept in your browser and is not uploaded.', ar: 'يُحفظ هذا الملف في متصفحك ولا يتم رفعه إلى أي خادم.' }),
-    ctTr({ fr: 'Fictif', en: 'Fictional', ar: 'تجريبي' }),
-    `${data.cv ? `<div class="document"><div class="pdf">PDF</div><div class="doc-info"><b>${esc(data.cv)}</b><small>${ctTr({ fr: 'Enregistré dans ce navigateur', en: 'Saved in this browser', ar: 'محفوظ في هذا المتصفح' })}</small></div><span class="badge good">${ctTr({ fr: 'Ajouté', en: 'Added', ar: 'تمت الإضافة' })}</span></div>` : ''}<label class="field"><span>${ctTr({ fr: 'Choisir un CV PDF fictif (2 Mo maximum)', en: 'Choose a fictional PDF CV (2 MB max)', ar: 'اختر سيرة ذاتية بصيغة PDF (الحد الأقصى 2 ميغابايت)' })}</span><input id="cvFile" type="file" accept="application/pdf,.pdf"></label><div class="locked" style="margin-top:12px">${ctTr({ fr: 'Les autres justificatifs ne sont pas envoyés dans cette démonstration publique.', en: 'Other supporting documents are not sent in this public demo.', ar: 'لا يتم إرسال الوثائق الثبوتية الأخرى في هذا العرض العام.' })}</div>`
+    ctTr({ fr: 'Relevé de notes officiel (PROGRES)', en: 'Official academic transcripts (PROGRES)', ar: 'كشف النقاط الرسمي (PROGRES)' }),
+    ctTr({ fr: 'Notes, moyennes, moyenne générale et type de session — reliés et autorisés par l’université.', en: 'Grades, averages, overall GPA and session type — linked and authorized by the university.', ar: 'النقاط والمعدلات والمعدل العام ونوع الدورة — مرتبطة وموثّقة من الجامعة.' }),
+    ctTr({ fr: '🔒 Autorisé PROGRES', en: '🔒 PROGRES authorized', ar: '🔒 موثّق PROGRES' }),
+    `
+      <div class="pg-tr-summary">
+        <div>
+          <small>${ctTr({ fr: 'Moyenne générale (L1–L2 validées)', en: 'Overall average (L1–L2 passed)', ar: 'المعدل العام (L1–L2)' })}</small>
+          <strong>${GENERAL_AVERAGE} <span>/ 20</span></strong>
+        </div>
+        <div>
+          <small>${ctTr({ fr: 'Parcours actuel', en: 'Current track', ar: 'المسار الحالي' })}</small>
+          <strong>L3 · Licence 3ème année</strong>
+        </div>
+        <div>
+          <small>${ctTr({ fr: 'Crédits cumulés', en: 'Total credits', ar: 'مجموع الأرصدة' })}</small>
+          <strong>120 <span>/ 180</span></strong>
+        </div>
+      </div>
+      <div class="pg-year-tabs" role="tablist" aria-label="${ctTr({ fr: 'Années universitaires', en: 'Academic years', ar: 'السنوات الجامعية' })}">${tabsHtml}</div>
+      ${decisionHtml}
+      ${bodyHtml}
+      <div class="locked" style="margin-top:14px">${ctTr({ fr: '🔒 Zone en lecture seule reliée et autorisée par PROGRES / l’université : aucune note ni moyenne ne peut être modifiée par le diplômé ou l’entreprise.', en: '🔒 Read-only section linked and authorized by PROGRES / the university: no grade or average can be modified by graduates or companies.', ar: '🔒 قسم للقراءة فقط مرتبط وموثّق عبر PROGRES والجامعة: لا يمكن للخريج أو المؤسسة تعديل أي علامة أو معدل.' })}</div>
+    `
   );
-  $('cvFile').onchange = e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    if (f.size > 2 * 1024 * 1024) { msg(ctTr({ fr: 'Le fichier dépasse 2 Mo.', en: 'File exceeds 2 MB.', ar: 'يتجاوز الملف 2 ميغابايت.' }), true); return; }
-    if (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf')) { msg(ctTr({ fr: 'Choisissez un fichier PDF.', en: 'Please choose a PDF file.', ar: 'يرجى اختيار ملف PDF.' }), true); return; }
-    data.cv = f.name;
-    save();
-    documents();
-    msg(ctTr({ fr: 'Nom du fichier conservé dans la démonstration locale.', en: 'File name kept in the local demo.', ar: 'تم حفظ اسم الملف في العرض المحلي.' }));
-  };
+
+  content.querySelectorAll('[data-transcript-year]').forEach(btn => {
+    btn.onclick = () => {
+      activeTranscriptYear = btn.getAttribute('data-transcript-year');
+      documents();
+    };
+  });
 }
 
 function offerStep() {
@@ -315,7 +511,7 @@ function review() {
     ctTr({ fr: 'Résumé de votre dossier', en: 'Application file summary', ar: 'ملخص ملفك' }),
     ctTr({ fr: 'Toutes les données de cette page sont fictives et locales.', en: 'All data on this page is fictional and local.', ar: 'جميع البيانات في هذه الصفحة تجريبية ومحلية.' }),
     data.submitted ? ctTr({ fr: 'Déjà envoyé', en: 'Already sent', ar: 'تم الإرسال مسبقاً' }) : ctTr({ fr: 'À vérifier', en: 'To review', ar: 'للمراجعة' }),
-    `<div class="review"><b>${ctTr({ fr: 'Profil', en: 'Profile', ar: 'الملف' })}</b><span>${ctTr({ fr: 'Amine B. · Master Génie logiciel', en: 'Amine B. · Master Software Engineering', ar: 'أمين ب. · ماستر هندسة البرمجيات' })}</span></div><div class="review"><b>${ctTr({ fr: 'Compétences', en: 'Skills', ar: 'المهارات' })}</b><span>${skillsLabel}</span></div><div class="review"><b>${ctTr({ fr: 'CV de démo', en: 'Demo CV', ar: 'السيرة الذاتية' })}</b><span>${esc(data.cv || ctTr({ fr: 'Aucun', en: 'None', ar: 'لا يوجد' }))}</span></div><div class="review"><b>${ctTr({ fr: 'Offres sélectionnées', en: 'Selected offers', ar: 'العروض المختارة' })}</b><span>${data.selected.length} / 5</span></div><div class="locked" style="margin-top:12px">${ctTr({ fr: 'Appuyer sur « Simuler l’envoi » ne crée pas de vraie candidature. Le prototype connecté et ses comptes se trouvent dans l’application Spring Boot séparée.', en: 'Clicking "Simulate submission" does not create a real application. The connected prototype and its accounts are in the separate Spring Boot app.', ar: 'الضغط على «محاكاة الإرسال» لا ينشئ ترشحاً حقيقياً. النموذج المتصل وحساباته موجودان في تطبيق Spring Boot المنفصل.' })}</div><label class="consent"><input id="consent" type="checkbox" ${data.consent ? 'checked' : ''}> ${ctTr({ fr: 'Je comprends qu’il s’agit d’une simulation avec des données fictives.', en: 'I understand this is a simulation using fictional data.', ar: 'أفهم أن هذه محاكاة تعتمد على بيانات تجريبية.' })}</label><label class="consent"><input id="share" type="checkbox" ${data.share ? 'checked' : ''}> ${ctTr({ fr: 'J’accepte de partager ce profil fictif dans cette démonstration locale.', en: 'I agree to share this fictional profile within this local demo.', ar: 'أوافق على مشاركة هذا الملف التجريبي ضمن هذا العرض المحلي.' })}</label><button id="submit" class="btn primary" ${data.selected.length && !data.submitted ? '' : 'disabled'}>${ctTr({ fr: 'Simuler l’envoi des candidatures', en: 'Simulate sending applications', ar: 'محاكاة إرسال الترشحات' })}</button>`
+    `<div class="review"><b>${ctTr({ fr: 'Profil', en: 'Profile', ar: 'الملف' })}</b><span>${ctTr({ fr: 'Amine B. · Licence 3ème année (L3)', en: 'Amine B. · 3rd year Bachelor (L3)', ar: 'أمين ب. · السنة الثالثة ليسانس (L3)' })}</span></div><div class="review"><b>${ctTr({ fr: 'Compétences', en: 'Skills', ar: 'المهارات' })}</b><span>${skillsLabel}</span></div><div class="review"><b>${ctTr({ fr: 'Relevé de notes (PROGRES)', en: 'Transcripts (PROGRES)', ar: 'كشف النقاط (PROGRES)' })}</b><span>${GENERAL_AVERAGE} / 20 · 120 ${ctTr({ fr: 'crédits (L1–L2)', en: 'credits (L1–L2)', ar: 'رصيداً (L1–L2)' })}</span></div><div class="review"><b>${ctTr({ fr: 'Offres sélectionnées', en: 'Selected offers', ar: 'العروض المختارة' })}</b><span>${data.selected.length} / 5</span></div><div class="locked" style="margin-top:12px">${ctTr({ fr: 'Appuyer sur « Simuler l’envoi » ne crée pas de vraie candidature. Le prototype connecté et ses comptes se trouvent dans l’application Spring Boot séparée.', en: 'Clicking "Simulate submission" does not create a real application. The connected prototype and its accounts are in the separate Spring Boot app.', ar: 'الضغط على «محاكاة الإرسال» لا ينشئ ترشحاً حقيقياً. النموذج المتصل وحساباته موجودان في تطبيق Spring Boot المنفصل.' })}</div><label class="consent"><input id="consent" type="checkbox" ${data.consent ? 'checked' : ''}> ${ctTr({ fr: 'Je comprends qu’il s’agit d’une simulation avec des données fictives.', en: 'I understand this is a simulation using fictional data.', ar: 'أفهم أن هذه محاكاة تعتمد على بيانات تجريبية.' })}</label><label class="consent"><input id="share" type="checkbox" ${data.share ? 'checked' : ''}> ${ctTr({ fr: 'J’accepte de partager ce profil fictif dans cette démonstration locale.', en: 'I agree to share this fictional profile within this local demo.', ar: 'أوافق على مشاركة هذا الملف التجريبي ضمن هذا العرض المحلي.' })}</label><button id="submit" class="btn primary" ${data.selected.length && !data.submitted ? '' : 'disabled'}>${ctTr({ fr: 'Simuler l’envoi des candidatures', en: 'Simulate sending applications', ar: 'محاكاة إرسال الترشحات' })}</button>`
   );
   renderAiAnalysis('aiReviewOut');
   $('aiAnalyzeReview').onclick = () => {
