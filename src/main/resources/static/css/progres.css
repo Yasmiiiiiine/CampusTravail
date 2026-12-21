@@ -525,6 +525,66 @@
     box-shadow: 0 8px 18px rgba(13, 148, 136, .35) !important;
   }
   .umx-fab-main { background: var(--pg-green) !important; box-shadow: 0 8px 20px rgba(13, 148, 136, .45) !important; }
+  /* ---------- Chronologie du parcours (L1 → L2 → L3 → M1) ------------ */
+  .pg-tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 20px 0 10px;
+  }
+  .pg-tl-head h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--pg-ink) !important; }
+  .pg-tl-head small { font-size: 11.5px; color: var(--pg-muted); }
+  .pg-timeline { display: grid; gap: 9px; }
+  .pg-tl-item {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--pg-surface-2);
+    border: 1px solid var(--pg-line);
+    border-left: 4px solid var(--pg-green);
+    cursor: pointer;
+    font-family: var(--font-ui, 'Figtree', sans-serif);
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .pg-tl-item.is-pending { border-left-color: #d97706; }
+  .pg-tl-item:hover { border-color: var(--pg-green-line); transform: translateX(2px); }
+  .pg-tl-item.is-pending:hover { border-color: var(--pg-warn-line); }
+  .pg-tl-code {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--pg-green-soft);
+    border: 1px solid var(--pg-green-line);
+    color: var(--pg-green-bright);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex: none;
+  }
+  .pg-tl-item.is-pending .pg-tl-code {
+    background: var(--pg-warn-bg);
+    border-color: var(--pg-warn-line);
+    color: var(--pg-warn-ink);
+  }
+  .pg-tl-body { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .pg-tl-body b { font-size: 13.5px; color: var(--pg-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pg-tl-year { font-size: 11px; font-weight: 700; color: var(--pg-muted); font-variant-numeric: tabular-nums; }
+  .pg-tl-body > small { font-size: 11.5px; color: var(--pg-muted); }
+  .pg-tl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+  .pg-tl-avg { font-size: 13.5px; font-weight: 800; color: var(--pg-ink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) {
+    .pg-tl-item { flex-wrap: wrap; }
+    .pg-tl-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--pg-line); }
+  }
+
   /* ---------- Relevé de notes PROGRES (L1 / L2 / L3) --------------- */
   .pg-tr-summary {
     display: grid;

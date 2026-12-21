@@ -109,6 +109,20 @@ function identity() {
 }
 
 const transcriptsData = {
+  '2027/2028': {
+    year: '2027/2028',
+    level: { fr: 'Master 1 (M1) — En cours', en: 'Master 1 (M1) — In progress', ar: 'السنة الأولى ماستر (M1) — قيد الدراسة' },
+    decision: { fr: 'En cours (année actuelle)', en: 'In progress (current year)', ar: 'قيد الدراسة (السنة الحالية)' },
+    decisionTone: 'pending',
+    annualAverage: null,
+    credits: null,
+    semester: null,
+    note: {
+      fr: 'Inscription confirmée en Master 1 Informatique. Les notes, moyennes et crédits seront publiés automatiquement dès validation par l’université via PROGRES.',
+      en: 'Enrollment confirmed in Master 1 Computer Science. Grades, averages and credits will appear automatically once validated by the university via PROGRES.',
+      ar: 'التسجيل مؤكد في السنة الأولى ماستر إعلام آلي. ستُعرض العلامات والمعدلات والأرصدة تلقائياً بعد المصادقة من الجامعة عبر PROGRES.'
+    }
+  },
   '2026/2027': {
     year: '2026/2027',
     level: { fr: 'Licence 3ème année (L3) — Diplôme obtenu', en: '3rd year Bachelor (L3) — Degree earned', ar: 'السنة الثالثة ليسانس (L3) — تم نيل الشهادة' },
@@ -235,7 +249,7 @@ const transcriptsData = {
     }
   }
 };
-const TRANSCRIPT_YEARS = ['2026/2027', '2025/2026', '2024/2025'];
+const TRANSCRIPT_YEARS = ['2024/2025', '2025/2026', '2026/2027', '2027/2028'];
 const GENERAL_AVERAGE = '15.48';
 let activeTranscriptYear = '2026/2027';
 
@@ -248,16 +262,76 @@ function academic() {
     [ctTr({ fr: 'Université', en: 'University', ar: 'الجامعة' }), 'USTHB'],
     [ctTr({ fr: 'Diplôme obtenu', en: 'Degree earned', ar: 'الشهادة المحصّلة' }), ctTr({ fr: 'Licence (Bac+3 · Mention Bien)', en: 'Bachelor (Bac+3 · Honors)', ar: 'ليسانس (بكالوريا +3 · جيد)' })],
     [ctTr({ fr: 'Spécialité', en: 'Specialty', ar: 'التخصص' }), ctTr({ fr: 'Informatique', en: 'Computer Science', ar: 'إعلام آلي' })],
-    [ctTr({ fr: 'Promotion', en: 'Class of', ar: 'الدفعة' }), '2026/2027'],
-    [ctTr({ fr: 'Moyenne générale', en: 'Overall average', ar: 'المعدل العام' }), `${GENERAL_AVERAGE} / 20`],
-    [ctTr({ fr: 'Crédits validés', en: 'Validated credits', ar: 'الأرصدة المكتسبة' }), '180 / 180']
+    [ctTr({ fr: 'Niveau actuel', en: 'Current level', ar: 'المستوى الحالي' }), ctTr({ fr: 'Master 1 (en cours)', en: 'Master 1 (in progress)', ar: 'ماستر 1 (قيد الدراسة)' })],
+    [ctTr({ fr: 'Moyenne générale (Licence)', en: 'Overall GPA (Bachelor)', ar: 'المعدل العام (الليسانس)' }), `${GENERAL_AVERAGE} / 20`],
+    [ctTr({ fr: 'Crédits Licence', en: 'Bachelor credits', ar: 'أرصدة الليسانس' }), '180 / 180']
   ];
+  const timeline = [
+    {
+      year: '2024/2025',
+      code: 'L1',
+      title: ctTr({ fr: 'Licence 1ère année (L1)', en: '1st year Bachelor (L1)', ar: 'السنة الأولى ليسانس (L1)' }),
+      meta: ctTr({ fr: 'Session normale · 60 / 60 crédits', en: 'Regular session · 60 / 60 credits', ar: 'الدورة العادية · 60 / 60 رصيداً' }),
+      avg: '14.90 / 20',
+      badge: ctTr({ fr: '✓ Validée', en: '✓ Passed', ar: '✓ ناجح' }),
+      tone: 'ok'
+    },
+    {
+      year: '2025/2026',
+      code: 'L2',
+      title: ctTr({ fr: 'Licence 2ème année (L2)', en: '2nd year Bachelor (L2)', ar: 'السنة الثانية ليسانس (L2)' }),
+      meta: ctTr({ fr: 'Session normale · 60 / 60 crédits', en: 'Regular session · 60 / 60 credits', ar: 'الدورة العادية · 60 / 60 رصيداً' }),
+      avg: '15.40 / 20',
+      badge: ctTr({ fr: '✓ Validée', en: '✓ Passed', ar: '✓ ناجح' }),
+      tone: 'ok'
+    },
+    {
+      year: '2026/2027',
+      code: 'L3',
+      title: ctTr({ fr: 'Licence 3ème année (L3)', en: '3rd year Bachelor (L3)', ar: 'السنة الثالثة ليسانس (L3)' }),
+      meta: ctTr({ fr: 'Session normale · 60 / 60 crédits · Mention Bien', en: 'Regular session · 60 / 60 credits · Honors', ar: 'الدورة العادية · 60 / 60 رصيداً · جيد' }),
+      avg: '16.15 / 20',
+      badge: ctTr({ fr: '✓ Diplôme obtenu', en: '✓ Degree earned', ar: '✓ شهادة محصّلة' }),
+      tone: 'ok'
+    },
+    {
+      year: '2027/2028',
+      code: 'M1',
+      title: ctTr({ fr: 'Master 1 (M1)', en: 'Master 1 (M1)', ar: 'السنة الأولى ماستر (M1)' }),
+      meta: ctTr({ fr: 'Informatique · Résultats en attente (PROGRES)', en: 'Computer Science · Results pending (PROGRES)', ar: 'إعلام آلي · النتائج قيد الانتظار (PROGRES)' }),
+      avg: '—',
+      badge: ctTr({ fr: 'En cours', en: 'In progress', ar: 'قيد الدراسة' }),
+      tone: 'pending'
+    }
+  ];
+  const timelineHtml = timeline.map(item => `
+    <button type="button" class="pg-tl-item is-${item.tone}" data-open-year="${item.year}">
+      <span class="pg-tl-code">${item.code}</span>
+      <span class="pg-tl-body">
+        <b>${esc(item.title)} <small class="pg-tl-year">${item.year}</small></b>
+        <small>${esc(item.meta)}</small>
+      </span>
+      <span class="pg-tl-right">
+        <strong class="pg-tl-avg">${item.avg}</strong>
+        <span class="badge ${item.tone === 'ok' ? 'verified' : 'gold'}">${esc(item.badge)}</span>
+      </span>
+    </button>`).join('');
+
   content.innerHTML = panel(
     ctTr({ fr: 'Parcours universitaire', en: 'University track', ar: 'المسار الجامعي' }),
     ctTr({ fr: 'Compatible Licence, Master, Ingénieur & Doctorat — relié et autorisé par PROGRES / l’université.', en: 'Supports Bachelor, Master, Engineer & PhD — linked and authorized by PROGRES / university.', ar: 'يدعم الليسانس والماستر والمهندس والدكتوراه — مرتبط وموثّق من PROGRES والجامعة.' }),
     ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }),
-    `<div class="locked">${ctTr({ fr: '🔒 Seule l’université (via PROGRES) est autorisée à transmettre et modifier ces données académiques.', en: '🔒 Only the university (via PROGRES) is authorized to transmit and edit these academic records.', ar: '🔒 الجامعة وحدها (عبر PROGRES) مخوّلة بإرسال وتعديل هذه البيانات الأكاديمية.' })}</div><div class="academic">${fields.map(([l, v]) => `<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>`
+    `<div class="locked">${ctTr({ fr: '🔒 Seule l’université (via PROGRES) est autorisée à transmettre et modifier ces données académiques.', en: '🔒 Only the university (via PROGRES) is authorized to transmit and edit these academic records.', ar: '🔒 الجامعة وحدها (عبر PROGRES) مخوّلة بإرسال وتعديل هذه البيانات الأكاديمية.' })}</div>
+     <div class="academic">${fields.map(([l, v]) => `<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>
+     <div class="pg-tl-head"><h3>${ctTr({ fr: 'Progression par année (L1 → L2 → L3 → M1)', en: 'Progression by year (L1 → L2 → L3 → M1)', ar: 'التدرج حسب السنة (L1 ← L2 ← L3 ← M1)' })}</h3><small>${ctTr({ fr: 'Cliquez sur une année pour ouvrir son relevé de notes.', en: 'Click a year to open its transcript.', ar: 'اضغط على سنة لفتح كشف النقاط.' })}</small></div>
+     <div class="pg-timeline">${timelineHtml}</div>`
   );
+  content.querySelectorAll('[data-open-year]').forEach(btn => {
+    btn.onclick = () => {
+      activeTranscriptYear = btn.getAttribute('data-open-year');
+      show(5);
+    };
+  });
 }
 
 function formations() {
