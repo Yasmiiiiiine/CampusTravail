@@ -429,11 +429,6 @@ function enhanceDashboard() {
   });
   const side = $("aside.sidebar");
   if (side) {
-    const nav = side.querySelector("nav");
-    if (nav) {
-      const items = Array.from(nav.querySelectorAll<HTMLElement>(".nav-item"));
-      mountAfter(side.querySelector(".brand"), <UM.SearchBar placeholder="Rechercher…" onSearch={(q) => { const n = q.trim().toLowerCase(); items.forEach((it) => { it.hidden = !!n && !(it.textContent ?? "").toLowerCase().includes(n); }); }} />, "d-side-search");
-    }
     const who = isPage("universite.html") ? { i: "U1", n: "USTHB", m: "admin@usthb.dz" } : { i: "TA", n: "TechAlger Solutions", m: "rh@techalger.dz" };
     mount(side, <><span aria-hidden="true">{who.i}</span><div><b>{who.n}</b><small>{who.m}</small></div></>, "div", "d-user");
   }

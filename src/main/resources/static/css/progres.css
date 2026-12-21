@@ -1208,7 +1208,7 @@
   .umx-gauge-fg { stroke: var(--pg-green) !important; }
   .umx-fab-main { color: #fff !important; }
 
-  .umx-bell, .umx-loader, .umx-rail, [data-umx-panel="offeropts"] .umx-range, [data-umx-panel="profileopts"], [data-umx-panel="verif"], [data-umx-panel="prefs"], #universityStats + .umx-section, #view-students > .umx-search { display: none !important; }
+  .umx-bell, .umx-loader, .umx-rail, .d-side-search, [data-umx-panel="offeropts"] .umx-range, [data-umx-panel="profileopts"], [data-umx-panel="verif"], [data-umx-panel="prefs"], #universityStats + .umx-section, #view-students > .umx-search { display: none !important; }
   .umx-host, .umx-panel { background: var(--pg-surface) !important; border-color: var(--pg-line) !important; }
 
   /* ====================================================================
