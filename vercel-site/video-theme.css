@@ -469,6 +469,26 @@
   border-color: #fde68a;
   box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
 }
+.vw-open-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #0d9488, #14b8a6);
+  color: #ffffff;
+  font: 700 13px var(--font-ui, 'Figtree', sans-serif);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.24);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.vw-open-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(20, 184, 166, 0.34);
+  filter: brightness(1.05);
+}
 
 /* ---- Section 2 : Partout en Algérie + 5 candidatures max ---- */
 .algeria-section {

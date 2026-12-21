@@ -24,9 +24,20 @@
       if (pos >= 0) idx = pos;
     }
 
+    var links = {
+      universite: 'universite.html',
+      diplome: 'etudiant.html',
+      entreprise: 'entreprise.html'
+    };
+
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
-        activate(b.getAttribute('data-pillar'));
+        var key = b.getAttribute('data-pillar');
+        if (b.classList.contains('active') && links[key]) {
+          window.location.href = links[key];
+          return;
+        }
+        activate(key);
         if (timer) { clearInterval(timer); timer = null; }
       });
     });
