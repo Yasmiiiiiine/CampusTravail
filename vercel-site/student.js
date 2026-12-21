@@ -258,14 +258,6 @@ function formatAvg(v) {
 }
 
 function academic() {
-  const fields = [
-    [ctTr({ fr: 'Université', en: 'University', ar: 'الجامعة' }), 'USTHB'],
-    [ctTr({ fr: 'Diplôme obtenu', en: 'Degree earned', ar: 'الشهادة المحصّلة' }), ctTr({ fr: 'Licence (Bac+3 · Mention Bien)', en: 'Bachelor (Bac+3 · Honors)', ar: 'ليسانس (بكالوريا +3 · جيد)' })],
-    [ctTr({ fr: 'Spécialité', en: 'Specialty', ar: 'التخصص' }), ctTr({ fr: 'Informatique', en: 'Computer Science', ar: 'إعلام آلي' })],
-    [ctTr({ fr: 'Niveau actuel', en: 'Current level', ar: 'المستوى الحالي' }), ctTr({ fr: 'Master 1 (en cours)', en: 'Master 1 (in progress)', ar: 'ماستر 1 (قيد الدراسة)' })],
-    [ctTr({ fr: 'Moyenne générale (Licence)', en: 'Overall GPA (Bachelor)', ar: 'المعدل العام (الليسانس)' }), `${GENERAL_AVERAGE} / 20`],
-    [ctTr({ fr: 'Crédits Licence', en: 'Bachelor credits', ar: 'أرصدة الليسانس' }), '180 / 180']
-  ];
   const timeline = [
     {
       year: '2024/2025',
@@ -326,7 +318,6 @@ function academic() {
     ctTr({ fr: 'Compatible Licence, Master, Ingénieur & Doctorat — relié et autorisé par PROGRES / l’université.', en: 'Supports Bachelor, Master, Engineer & PhD — linked and authorized by PROGRES / university.', ar: 'يدعم الليسانس والماستر والمهندس والدكتوراه — مرتبط وموثّق من PROGRES والجامعة.' }),
     ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }),
     `<div class="locked">${ctTr({ fr: '🔒 Seule l’université (via PROGRES) est autorisée à transmettre et modifier ces données académiques.', en: '🔒 Only the university (via PROGRES) is authorized to transmit and edit these academic records.', ar: '🔒 الجامعة وحدها (عبر PROGRES) مخوّلة بإرسال وتعديل هذه البيانات الأكاديمية.' })}</div>
-     <div class="academic">${fields.map(([l, v]) => `<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>
      <div class="pg-tl-head"><h3>${ctTr({ fr: 'Progression par année (L1 → L2 → L3 → M1)', en: 'Progression by year (L1 → L2 → L3 → M1)', ar: 'التدرج حسب السنة (L1 ← L2 ← L3 ← M1)' })}</h3><small>${ctTr({ fr: 'Cliquez sur une année pour ouvrir son relevé de notes.', en: 'Click a year to open its transcript.', ar: 'اضغط على سنة لفتح كشف النقاط.' })}</small></div>
      <div class="pg-timeline">${timelineHtml}</div>`
   );
