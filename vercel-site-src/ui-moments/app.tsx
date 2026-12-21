@@ -363,7 +363,7 @@ function initCompany() {
       { id: "profiles", label: "Chercher un profil", icon: "⌕", onSelect: () => $<HTMLElement>('[data-view="profiles"],[data-jump="profiles"]')?.click() },
     ]} />
   ), "div", "umx-fab-dock");
-  mountPanel($("#offerForm")?.parentElement ?? $("#view-offers"), "offeropts", "Options de l'offre (aperçu)", <><UM.QuantityStepper /><UM.RadioGroup /><UM.RangeSlider /><UM.DayPicker /></>);
+  mountPanel($("#offerForm")?.parentElement ?? $("#view-offers"), "offeropts", "Options de l'offre (aperçu)", <><UM.QuantityStepper /><UM.RadioGroup /><UM.DayPicker /></>);
   mountPanel($("#view-profiles"), "profileopts", "Affiner la recherche (aperçu)", <><UM.RangeSlider min={0} max={10} step={1} unit="ans" initialRange={[1, 5]} gap={1} /><UM.NotchSlider /><UM.FilterChips options={["Disponible", "Diplôme vérifié", "Alger", "Oran"]} /></>);
   mountPanel($("#view-applications"), "pipeline", "Parcours de recrutement", <><UM.StepTrack steps={["Reçue", "Étude", "Admis", "Entretien", "Embauché"]} initial={2} /><UM.ProgressBar label="Candidatures traitées" current={7} total={12} /><UM.StarRating label="Évaluer le candidat" /></>);
   const messages = $("#view-messages");

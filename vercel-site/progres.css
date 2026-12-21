@@ -485,7 +485,7 @@
     box-shadow: 0 8px 18px rgba(13, 148, 136, .35) !important;
   }
   .umx-fab-main { background: var(--pg-green) !important; box-shadow: 0 8px 20px rgba(13, 148, 136, .45) !important; }
-  .umx-bell, .umx-loader { display: none !important; }
+  .umx-bell, .umx-loader, [data-umx-panel="offeropts"] .umx-range { display: none !important; }
   .umx-host, .umx-panel { background: var(--pg-surface) !important; border-color: var(--pg-line) !important; }
 
   /* ====================================================================
