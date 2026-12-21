@@ -6,7 +6,7 @@
   var SESSION_KEY = 'ct-auth-session';
 
   var DEMO_ACCOUNTS = [
-    { role: 'student', email: 'amine@usthb.dz', matricule: '2025-USTHB-104', name: 'Amine B.', status: 'verified', url: 'etudiant.html' },
+    { role: 'student', email: 'amine@univ-bouira.dz', matricule: '33142605', name: 'Amine B.', status: 'verified', url: 'etudiant.html' },
     { role: 'company', email: 'rh@techalger.dz', matricule: 'RC-16-0094821', name: 'TechAlger Solutions', status: 'verified', url: 'entreprise.html' }
   ];
 
@@ -75,7 +75,7 @@
     function syncLoginRole() {
       var isCo = $('loginRole') && $('loginRole').value === 'company';
       if ($('loginIdLabel')) $('loginIdLabel').textContent = isCo ? 'N° Registre de Commerce (RC) ou e-mail RH' : 'N° d’inscription PROGRES ou e-mail';
-      if ($('authEmail')) $('authEmail').placeholder = isCo ? 'RC-16-0094821 ou rh@techalger.dz' : '2025-USTHB-104 ou nom@usthb.dz';
+      if ($('authEmail')) $('authEmail').placeholder = isCo ? 'RC-16-0094821 ou rh@techalger.dz' : '33142605 ou nom@univ-bouira.dz';
     }
     function syncRegRole() {
       var isCo = $('regRole') && $('regRole').value === 'company';
@@ -88,7 +88,7 @@
       if ($('regSpecLabel')) $('regSpecLabel').textContent = isCo ? 'Secteur & spécialités recherchées' : 'Spécialité / Diplôme';
       if ($('regSpecialty')) $('regSpecialty').placeholder = isCo ? 'Ex. Informatique, Data Science, Réseaux' : 'Ex. Master Génie logiciel, Data Science…';
       if ($('regEmailLabel')) $('regEmailLabel').textContent = isCo ? 'E-mail professionnel RH' : 'Adresse e-mail';
-      if ($('regEmail')) $('regEmail').placeholder = isCo ? 'rh@techalger.dz' : 'nom@usthb.dz';
+      if ($('regEmail')) $('regEmail').placeholder = isCo ? 'rh@techalger.dz' : 'nom@univ-bouira.dz';
       if ($('regSubmitBtn')) $('regSubmitBtn').textContent = isCo ? 'Envoyer la demande de compte entreprise' : 'Envoyer la demande à l’université';
       if ($('regInfoNote')) {
         $('regInfoNote').innerHTML = isCo

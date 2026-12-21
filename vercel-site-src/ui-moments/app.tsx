@@ -293,7 +293,7 @@ function HeroExplore() {
 function StudentRail() {
   return (
     <div className="umx-stack umx-rail">
-      <UM.TiltCard title="CARTE DIPLÔMÉ" footer="Amine B. · USTHB" />
+      <UM.TiltCard title="CARTE DIPLÔMÉ" footer="Amine B. · Akli Mohand Oulhadj" />
       <div className="umx-inline"><UM.CloudSync /><UM.SyncButton onSync={() => UM.notify("Dossier à jour")} /></div>
     </div>
   );
@@ -429,7 +429,7 @@ function enhanceDashboard() {
   });
   const side = $("aside.sidebar");
   if (side) {
-    const who = isPage("universite.html") ? { i: "U1", n: "USTHB", m: "admin@usthb.dz" } : { i: "TA", n: "TechAlger Solutions", m: "rh@techalger.dz" };
+    const who = isPage("universite.html") ? { i: "AM", n: "Akli Mohand Oulhadj", m: "admin@univ-bouira.dz" } : { i: "TA", n: "TechAlger Solutions", m: "rh@techalger.dz" };
     mount(side, <><span aria-hidden="true">{who.i}</span><div><b>{who.n}</b><small>{who.m}</small></div></>, "div", "d-user");
   }
 }

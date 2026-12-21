@@ -449,7 +449,7 @@
     'Vérifié': { en: 'Verified', ar: 'موثّق' },
     'À vérifier': { en: 'To verify', ar: 'قيد التحقق' },
     'Étudiants': { en: 'Graduates', ar: 'الخريجون' },
-    'Établissement : USTHB (démo)': { en: 'Institution: USTHB (demo)', ar: 'المؤسسة: USTHB (تجريبي)' },
+    'Établissement : Akli Mohand Oulhadj (démo)': { en: 'Institution: Akli Mohand Oulhadj (demo)', ar: 'المؤسسة: أكلي محند أولحاج (تجريبي)' },
     'Examinez les dossiers en attente et simulez la validation universitaire.': {
       en: 'Review pending records and simulate university validation.',
       ar: 'افحص الملفات المعلقة وحاكِ المصادقة الجامعية.'

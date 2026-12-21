@@ -3,14 +3,14 @@ const ctLang = () => (window.ctPreferences && window.ctPreferences.getLang()) ||
 const ctTr = (map) => map[ctLang()] || map.fr;
 
 const initialStudents = [
-  { id: 1, matricule: 'USTHB-2025-104', first: 'Amine', last: 'B.', degree: 'Licence', specialty: 'Informatique', year: 2027, avg: 15.48, credits: '180 / 180', session: 'Session normale · Diplômé', verified: true },
-  { id: 2, matricule: 'USTHB-2024-218', first: 'Sarah', last: 'M.', degree: 'Licence', specialty: 'Gestion', year: 2024, avg: 13.45, credits: '180 / 180', session: 'Session normale', verified: false },
-  { id: 3, matricule: 'USTHB-2025-089', first: 'Walid', last: 'R.', degree: 'Master', specialty: 'Data Science', year: 2025, avg: 16.20, credits: '120 / 120', session: 'Session normale', verified: true },
-  { id: 4, matricule: 'USTHB-2023-312', first: 'Karim', last: 'D.', degree: 'Master', specialty: 'Réseaux', year: 2023, avg: 14.10, credits: '120 / 120', session: 'Session normale', verified: true },
-  { id: 5, matricule: 'USTHB-2025-176', first: 'Lina', last: 'H.', degree: 'Master', specialty: 'Marketing digital', year: 2025, avg: 14.80, credits: '120 / 120', session: 'Session normale', verified: false },
-  { id: 6, matricule: 'USTHB-2024-402', first: 'Yacine', last: 'T.', degree: 'Ingénieur', specialty: 'Génie civil', year: 2024, avg: 13.90, credits: '300 / 300', session: 'Session normale', verified: false },
-  { id: 7, matricule: 'USTHB-2025-051', first: 'Nour', last: 'S.', degree: 'Doctorat', specialty: 'Pharmacie', year: 2025, avg: 16.75, credits: 'Validé', session: 'Soutenance réussie', verified: true },
-  { id: 8, matricule: 'USTHB-2025-019', first: 'Ibtessam', last: 'K.', degree: 'Doctorat', specialty: 'Cybersécurité', year: 2025, avg: 17.10, credits: 'Validé', session: 'Soutenance réussie', verified: true }
+  { id: 1, matricule: '33142605', first: 'Amine', last: 'B.', degree: 'Licence', specialty: 'Informatique', year: 2027, avg: 15.48, credits: '180 / 180', session: 'Session normale · Diplômé', verified: true },
+  { id: 2, matricule: 'AMO-2024-218', first: 'Sarah', last: 'M.', degree: 'Licence', specialty: 'Gestion', year: 2024, avg: 13.45, credits: '180 / 180', session: 'Session normale', verified: false },
+  { id: 3, matricule: 'AMO-2025-089', first: 'Walid', last: 'R.', degree: 'Master', specialty: 'Data Science', year: 2025, avg: 16.20, credits: '120 / 120', session: 'Session normale', verified: true },
+  { id: 4, matricule: 'AMO-2023-312', first: 'Karim', last: 'D.', degree: 'Master', specialty: 'Réseaux', year: 2023, avg: 14.10, credits: '120 / 120', session: 'Session normale', verified: true },
+  { id: 5, matricule: 'AMO-2025-176', first: 'Lina', last: 'H.', degree: 'Master', specialty: 'Marketing digital', year: 2025, avg: 14.80, credits: '120 / 120', session: 'Session normale', verified: false },
+  { id: 6, matricule: 'AMO-2024-402', first: 'Yacine', last: 'T.', degree: 'Ingénieur', specialty: 'Génie civil', year: 2024, avg: 13.90, credits: '300 / 300', session: 'Session normale', verified: false },
+  { id: 7, matricule: 'AMO-2025-051', first: 'Nour', last: 'S.', degree: 'Doctorat', specialty: 'Pharmacie', year: 2025, avg: 16.75, credits: 'Validé', session: 'Soutenance réussie', verified: true },
+  { id: 8, matricule: 'AMO-2025-019', first: 'Ibtessam', last: 'K.', degree: 'Doctorat', specialty: 'Cybersécurité', year: 2025, avg: 17.10, credits: 'Validé', session: 'Soutenance réussie', verified: true }
 ];
 
 const degreeI18n = {
@@ -176,7 +176,7 @@ function renderStats() {
 
 function studentRow(s, full = true) {
   const arrow = ctLang() === 'ar' ? '←' : '→';
-  const person = `<span class="person"><i class="initials">${esc(s.first[0] + s.last[0])}</i><span><b>${esc(s.first)} ${esc(s.last)}</b><small class="uni-sub-id">${esc(s.matricule || 'USTHB-' + s.year)}</small></span></span>`;
+  const person = `<span class="person"><i class="initials">${esc(s.first[0] + s.last[0])}</i><span><b>${esc(s.first)} ${esc(s.last)}</b><small class="uni-sub-id">${esc(s.matricule || 'AMO-' + s.year)}</small></span></span>`;
   if (!full) {
     return `<tr><td>${person}</td><td>${esc(trDeg(s.degree))}</td><td>${esc(trSpec(s.specialty))}</td><td>${s.year}</td><td>${avgPill(s.avg)}</td><td>${statusBadge(s.verified)}</td><td><button class="link-button" type="button" data-open-student="${s.id}">${ctTr({ fr: 'Dossier', en: 'File', ar: 'الملف' })} ${arrow}</button></td></tr>`;
   }
@@ -290,7 +290,7 @@ function openStudentDialog(id) {
   $('studentDetail').innerHTML = `
     ${statusBadge(s.verified)}
     <h2>${esc(s.first)} ${esc(s.last)}</h2>
-    <p>${esc(trDeg(s.degree))} · ${esc(trSpec(s.specialty))} · USTHB (${s.year})</p>
+    <p>${esc(trDeg(s.degree))} · ${esc(trSpec(s.specialty))} · Akli Mohand Oulhadj (${s.year})</p>
     <div class="uni-detail-grid">
       <div><small>${ctTr({ fr: 'Matricule PROGRES', en: 'PROGRES ID', ar: 'رقم التسجيل' })}</small><b>${esc(s.matricule)}</b></div>
       <div><small>${ctTr({ fr: 'Moyenne générale', en: 'Overall average', ar: 'المعدل العام' })}</small><b>${Number(s.avg).toFixed(2)} / 20</b></div>
@@ -317,7 +317,7 @@ function exportCsv() {
   const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'registre-diplomes-usthb.csv';
+  a.download = 'registre-diplomes-akli-mohand-oulhadj.csv';
   document.body.append(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
@@ -404,7 +404,7 @@ document.addEventListener('ct:langchange', () => {
 document.addEventListener('ct:themechange', syncUniPrefsControls);
 
 const UNI_PREFS_KEY = 'ct-university-prefs';
-const defaultUniPrefs = { email: 'scolarite@usthb.dz', alerts: true, frequency: 'day', manualReview: true };
+const defaultUniPrefs = { email: 'scolarite@univ-bouira.dz', alerts: true, frequency: 'day', manualReview: true };
 function loadUniPrefs() {
   try { return { ...defaultUniPrefs, ...(JSON.parse(localStorage.getItem(UNI_PREFS_KEY) || '{}') || {}) }; }
   catch { return { ...defaultUniPrefs }; }

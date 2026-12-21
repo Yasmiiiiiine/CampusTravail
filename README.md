@@ -156,7 +156,7 @@ Mot de passe commun : **CampusDemo2026!**. Ils sont fictifs et créés au premie
 |---|---|
 | Administrateur | `admin@demo.campustravail.dz` |
 | Université | `universite@demo.campustravail.dz` |
-| Université USTHB | `usthb@demo.campustravail.dz` |
+| Université Akli Mohand Oulhadj | `amo@demo.campustravail.dz` |
 | Université Constantine | `constantine@demo.campustravail.dz` |
 | Entreprise TechAlger | `entreprise@demo.campustravail.dz` |
 | Étudiante Ibtessam | `ibtessam@demo.campustravail.dz` |

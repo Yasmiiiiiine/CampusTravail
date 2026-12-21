@@ -652,7 +652,7 @@ function showCardView() {
     ctTr({ fr: 'Votre carte numérique', en: 'Your digital card', ar: 'بطاقتك الرقمية' }),
     ctTr({ fr: 'Présentez cette carte lors de vos démarches universitaires ou entretiens.', en: 'Present this card for academic or interview verification.', ar: 'قدّم هذه البطاقة أثناء معاملاتك أو مقابلاتك.' }),
     ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }),
-    `<article class="pg-id-simple pg-id-simple--large"><div class="pg-id-simple-top"><span>USTHB · Alger</span><span class="pg-id-simple-ok">✓ Diplôme vérifié</span></div><div class="pg-id-simple-main"><div class="pg-id-simple-av">AB</div><div><strong>Amine B.</strong><small>Licence Informatique · Mention Bien</small><small>Matricule : USTHB-2025-104</small></div></div><div class="pg-id-simple-foot"><span>Moyenne : <b>${GENERAL_AVERAGE} / 20</b> · 180 / 180 cr.</span><span>Promo <b>2026/2027</b></span></div></article>`
+    `<article class="pg-id-simple pg-id-simple--large"><div class="pg-id-simple-top"><span>Akli Mohand Oulhadj · Bouira</span><span class="pg-id-simple-ok">✓ Diplôme vérifié</span></div><div class="pg-id-simple-main"><div class="pg-id-simple-av">AB</div><div><strong>Amine B.</strong><small>Licence Informatique · Mention Bien</small><small>Matricule : 33142605</small></div></div><div class="pg-id-simple-foot"><span>Moyenne : <b>${GENERAL_AVERAGE} / 20</b> · 180 / 180 cr.</span><span>Promo <b>2026/2027</b></span></div></article>`
   );
 }
 

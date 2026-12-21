@@ -81,7 +81,7 @@ export function StoriesStrip({ initial, onOpen }: { initial?: StoryUser[]; onOpe
   const [users, setUsers] = useState<StoryUser[]>(initial ?? [
     { id: "1", initials: "TA", name: "TechAlger", seen: false },
     { id: "2", initials: "SN", name: "Sonelgaz", seen: false },
-    { id: "3", initials: "UB", name: "USTHB", seen: true },
+    { id: "3", initials: "AM", name: "Akli Mohand Oulhadj", seen: true },
   ]);
   return (
     <div className="umx-stories" role="list" aria-label="Actualités des partenaires">

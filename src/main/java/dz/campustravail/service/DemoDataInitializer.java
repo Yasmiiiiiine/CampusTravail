@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
         String pass=encoder.encode("CampusDemo2026!");AppUser admin=saveUser("admin@demo.campustravail.dz",pass,UserRole.ADMIN);
         AppUser uniUser=saveUser("universite@demo.campustravail.dz",pass,UserRole.UNIVERSITY);AppUser companyUser=saveUser("entreprise@demo.campustravail.dz",pass,UserRole.COMPANY);
         University alger=universities.save(new University("Université d'Alger 1","Alger","ALG1",uniUser));
-        University usthb=universities.save(new University("USTHB","Bab Ezzouar","USTHB",saveUser("usthb@demo.campustravail.dz",pass,UserRole.UNIVERSITY)));
+        University usthb=universities.save(new University("Akli Mohand Oulhadj","Bouira","AMO",saveUser("amo@demo.campustravail.dz",pass,UserRole.UNIVERSITY)));
         University constantine=universities.save(new University("Université Constantine 1","Constantine","UC1",saveUser("constantine@demo.campustravail.dz",pass,UserRole.UNIVERSITY)));
         Company tech=companies.save(new Company("TechAlger Solutions","Informatique","Alger","Entreprise fictive de démonstration",companyUser));
         Company bati=companies.save(new Company("BatiPlus Algérie","BTP","Alger","Entreprise fictive",saveUser("batiplus@demo.campustravail.dz",pass,UserRole.COMPANY)));
