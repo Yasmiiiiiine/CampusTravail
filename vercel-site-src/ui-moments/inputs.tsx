@@ -97,7 +97,7 @@ export interface FilterChipsProps {
   label?: string;
   onChange?: (selected: string[]) => void;
 }
-export function FilterChips({ options = ["Alger", "Oran", "Blida", "CDI", "Stage"], initial = [], label = "Filtres", onChange }: FilterChipsProps) {
+export function FilterChips({ options = ["Alger", "Bouira", "Oran", "Blida", "CDI", "Stage"], initial = [], label = "Filtres", onChange }: FilterChipsProps) {
   const [selected, setSelected] = useState<string[]>(initial);
   const toggle = (opt: string) => {
     const next = selected.includes(opt) ? selected.filter((x) => x !== opt) : [...selected, opt];
@@ -336,7 +336,7 @@ export interface DropdownProps {
   label?: string;
   onSelect?: (value: string) => void;
 }
-export function DropdownMenu({ options = ["Toutes les wilayas", "Alger", "Blida", "Oran", "Tizi Ouzou"], label = "Wilaya", onSelect }: DropdownProps) {
+export function DropdownMenu({ options = ["Toutes les wilayas", "Alger", "Bouira", "Blida", "Oran", "Tizi Ouzou"], label = "Wilaya", onSelect }: DropdownProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(options[0]);

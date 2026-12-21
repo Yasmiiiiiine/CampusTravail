@@ -225,7 +225,7 @@ function FilterBar({ search, grid }: { search: HTMLInputElement | null; grid: HT
   };
   return (
     <>
-      <UM.FilterChips label="Filtres des offres" options={["Alger", "Blida", "Oran", "CDI", "CDD"]} onChange={(v) => setQuery(v.join(" "))} />
+      <UM.FilterChips label="Filtres des offres" options={["Alger", "Bouira", "Blida", "Oran", "CDI", "CDD"]} onChange={(v) => setQuery(v.join(" "))} />
       <div className="umx-inline">
         <UM.SegmentedControl label="Tri" segments={["Récentes", "A — Z"]} onChange={(s) => sort(s)} />
         <button type="button" className="umx-btn-ghost" onClick={() => setSheet(true)}>Plus de filtres</button>
@@ -303,7 +303,7 @@ function decorateStudent(content: HTMLElement) {
   if (content.querySelector(".academic")) mountPanel(content, "gauge", "Indicateurs du parcours", <div className="umx-inline"><UM.SemiGauge value={15.48} max={20} label="Moyenne générale" displayValue="15,48 / 20" /></div>);
   if ($("#offerSearch")) {
     const input = $<HTMLInputElement>("#offerSearch");
-    mountPanel(content, "offerfilters", "Filtrer les offres", <><UM.FilterChips options={["Alger", "Blida", "Oran", "Stage", "CDI"]} onChange={(v) => { if (input) { input.value = v.join(" "); input.dispatchEvent(new Event("input", { bubbles: true })); } }} /><UM.SearchBar onSearch={(q) => { if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); } }} /></>);
+    mountPanel(content, "offerfilters", "Filtrer les offres", <><UM.FilterChips options={["Alger", "Bouira", "Blida", "Oran", "Stage", "CDI"]} onChange={(v) => { if (input) { input.value = v.join(" "); input.dispatchEvent(new Event("input", { bubbles: true })); } }} /><UM.SearchBar onSearch={(q) => { if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); } }} /></>);
   }
   if ($("#submit")) {
     mountPanel(content, "interview", "Disponibilités pour un entretien (aperçu)", <><UM.DayPicker /><UM.PlainPicker /><UM.StarRating label="Votre avis sur la démo" /></>);

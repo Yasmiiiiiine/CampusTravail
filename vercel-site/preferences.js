@@ -325,6 +325,7 @@
     'Alger': { en: 'Algiers', ar: 'الجزائر' },
     'Oran': { en: 'Oran', ar: 'وهران' },
     'Blida': { en: 'Blida', ar: 'البليدة' },
+    'Bouira': { en: 'Bouira', ar: 'البويرة' },
     'Constantine': { en: 'Constantine', ar: 'قسنطينة' },
     'Niveau': { en: 'Level', ar: 'المستوى' },
     'Tous niveaux': { en: 'All levels', ar: 'كل المستويات' },
