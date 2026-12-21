@@ -54,6 +54,10 @@ const actionsI18n = {
 };
 
 const titlesI18n = {
+  hub: [
+    { fr: 'Bonjour, équipe RH', en: 'Hello, HR team', ar: 'مرحباً فريق الموارد البشرية' },
+    { fr: 'Choisissez une rubrique pour accéder à son contenu.', en: 'Select a section to open its content.', ar: 'اختر قسماً للدخول إلى محتواه.' }
+  ],
   dashboard: [
     { fr: 'Bonjour, équipe RH', en: 'Hello, HR team', ar: 'مرحباً فريق الموارد البشرية' },
     { fr: 'Voici l’activité récente de votre espace.', en: 'Here is the recent activity in your portal.', ar: 'إليك النشاط الأخير في فضائك.' }
@@ -81,6 +85,7 @@ const titlesI18n = {
 };
 
 const crumbsI18n = {
+  hub: { fr: 'Accueil', en: 'Home', ar: 'الرئيسية' },
   dashboard: { fr: 'Vue d’ensemble', en: 'Overview', ar: 'نظرة عامة' },
   profiles: { fr: 'Profils', en: 'Profiles', ar: 'الملفات' },
   offers: { fr: 'Offres d’emploi', en: 'Job offers', ar: 'عروض العمل' },
@@ -89,7 +94,7 @@ const crumbsI18n = {
   settings: { fr: 'Paramètres', en: 'Settings', ar: 'الإعدادات' }
 };
 
-let currentView = 'dashboard';
+let currentView = 'hub';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const txt = v => (v && typeof v === 'object') ? ctTr(v) : String(v ?? '');
@@ -105,6 +110,7 @@ function view(name) {
   $('crumb').textContent = ctTr(crumbsI18n[name]);
   $('pageTitle').textContent = ctTr(titlesI18n[name][0]);
   $('pageSubtitle').textContent = ctTr(titlesI18n[name][1]);
+  if ($('coBackToHub')) $('coBackToHub').hidden = name === 'hub';
   renderAll();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -286,6 +292,7 @@ function changeStatus(id, next) {
 
 document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => view(b.dataset.jump)));
+$('coBackToHub')?.addEventListener('click', () => view('hub'));
 $('profileFilters').addEventListener('submit', e => { e.preventDefault(); renderProfiles(); });
 $('profileFilters').addEventListener('input', renderProfiles);
 document.body.addEventListener('click', e => {

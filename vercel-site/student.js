@@ -61,7 +61,7 @@ function nav() {
   names.forEach((name, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'step-btn' + (step === i + 1 ? ' active' : '') + (step > i + 1 ? ' done' : '');
+    b.className = 'step-btn' + (!inHub && step === i + 1 ? ' active' : '') + (step > i + 1 && !inHub ? ' done' : '');
     b.innerHTML = `<span class="n">${step > i + 1 ? '✓' : i + 1}</span><span>${name}</span>`;
     b.onclick = () => show(i + 1);
     root.append(b);
@@ -567,15 +567,91 @@ function review() {
   };
 }
 
+function showCardView() {
+  inHub = false;
+  $('studentHub').hidden = true;
+  content.hidden = false;
+  $('stepControls').hidden = true;
+  $('backToHub').hidden = false;
+  if ($('crumbStep')) $('crumbStep').textContent = ctTr({ fr: 'Carte de diplômé', en: 'Graduate card', ar: 'بطاقة الخريج' });
+  $('eyebrow').textContent = ctTr({ fr: 'DOCUMENT OFFICIEL · PROGRES', en: 'OFFICIAL DOCUMENT · PROGRES', ar: 'وثيقة رسمية · PROGRES' });
+  $('title').textContent = ctTr({ fr: 'Carte de diplômé', en: 'Graduate card', ar: 'بطاقة الخريج' });
+  $('description').textContent = ctTr({ fr: 'Identification académique simplifiée, certifiée par l’université.', en: 'Simplified academic ID certified by the university.', ar: 'بطاقة أكاديمية مبسّطة موثّقة من الجامعة.' });
+  $('count').textContent = '✓ Vérifié';
+  content.innerHTML = panel(
+    ctTr({ fr: 'Votre carte numérique', en: 'Your digital card', ar: 'بطاقتك الرقمية' }),
+    ctTr({ fr: 'Présentez cette carte lors de vos démarches universitaires ou entretiens.', en: 'Present this card for academic or interview verification.', ar: 'قدّم هذه البطاقة أثناء معاملاتك أو مقابلاتك.' }),
+    ctTr({ fr: '✓ Diplôme vérifié', en: '✓ Verified degree', ar: '✓ شهادة موثّقة' }),
+    `<article class="pg-id-simple pg-id-simple--large"><div class="pg-id-simple-top"><span>USTHB · Alger</span><span class="pg-id-simple-ok">✓ Diplôme vérifié</span></div><div class="pg-id-simple-main"><div class="pg-id-simple-av">AB</div><div><strong>Amine B.</strong><small>Licence Informatique · Mention Bien</small><small>Matricule : USTHB-2025-104</small></div></div><div class="pg-id-simple-foot"><span>Moyenne : <b>${GENERAL_AVERAGE} / 20</b> · 180 / 180 cr.</span><span>Promo <b>2026/2027</b></span></div></article>`
+  );
+}
+
+const HUB_ICONS = {
+  id: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.8-1.5 5.2-1.5 6 0M15 10h3M15 14h3"/></svg>',
+  cap: '<svg viewBox="0 0 24 24"><path d="m22 10-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>',
+  award: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>',
+  skills: '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>',
+  grades: '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>',
+  offers: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+  card: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>'
+};
+
+let inHub = true;
+
+function renderHub() {
+  inHub = true;
+  const host = $('studentHub');
+  if (!host) return;
+  const names = namesI18n[ctLang()] || namesI18n.fr;
+  const tiles = [
+    { step: 1, icon: HUB_ICONS.id, label: names[0] },
+    { step: 2, icon: HUB_ICONS.cap, label: names[1] },
+    { step: 3, icon: HUB_ICONS.award, label: names[2] },
+    { step: 4, icon: HUB_ICONS.skills, label: names[3] },
+    { step: 5, icon: HUB_ICONS.grades, label: names[4] },
+    { step: 6, icon: HUB_ICONS.offers, label: names[5] },
+    { step: 7, icon: HUB_ICONS.check, label: names[6] },
+    { card: true, icon: HUB_ICONS.card, label: ctTr({ fr: 'Carte de diplômé', en: 'Graduate card', ar: 'بطاقة الخريج' }) }
+  ];
+  host.innerHTML = `<div class="pg-hub-grid">${tiles.map(t => `<button type="button" class="pg-hub-tile"${t.step ? ` data-hub-step="${t.step}"` : ' data-hub-card="1"'}>${t.icon}<span>${esc(t.label)}</span></button>`).join('')}</div>`;
+  host.hidden = false;
+  content.hidden = true;
+  $('stepControls').hidden = true;
+  $('backToHub').hidden = true;
+  if ($('crumbStep')) $('crumbStep').textContent = ctTr({ fr: 'Accueil', en: 'Home', ar: 'الرئيسية' });
+  $('eyebrow').textContent = ctTr({ fr: 'ESPACE DIPLÔMÉ · MENU PRINCIPAL', en: 'GRADUATE PORTAL · MAIN MENU', ar: 'فضاء الخريج · القائمة الرئيسية' });
+  $('title').textContent = ctTr({ fr: 'Bienvenue, Amine B.', en: 'Welcome, Amine B.', ar: 'مرحباً أمين ب.' });
+  $('description').textContent = ctTr({ fr: 'Choisissez une rubrique pour accéder à son contenu.', en: 'Select a section to open its content.', ar: 'اختر قسماً للدخول إلى محتواه.' });
+  $('count').textContent = `L3 · ${GENERAL_AVERAGE}/20`;
+  msg('');
+  nav();
+  host.querySelectorAll('[data-hub-step]').forEach(btn => {
+    btn.onclick = () => show(Number(btn.getAttribute('data-hub-step')));
+  });
+  host.querySelectorAll('[data-hub-card]').forEach(btn => {
+    btn.onclick = showCardView;
+  });
+}
+
 function show(n) {
+  inHub = false;
   step = Math.min(7, Math.max(1, n));
+  if ($('studentHub')) $('studentHub').hidden = true;
+  content.hidden = false;
+  if ($('stepControls')) $('stepControls').hidden = false;
+  if ($('backToHub')) $('backToHub').hidden = false;
+  const names = namesI18n[ctLang()] || namesI18n.fr;
+  if ($('crumbStep')) $('crumbStep').textContent = names[step - 1];
   nav();
   progress();
   msg('');
   ({ 1: identity, 2: academic, 3: formations, 4: profile, 5: documents, 6: offerStep, 7: review }[step])();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-$('prev').onclick = () => show(step - 1);
-$('next').onclick = () => step === 7 ? location.assign('index.html') : show(step + 1);
-document.addEventListener('ct:langchange', () => show(step));
-show(1);
+if ($('backToHub')) $('backToHub').onclick = renderHub;
+$('prev').onclick = () => step === 1 ? renderHub() : show(step - 1);
+$('next').onclick = () => step === 7 ? renderHub() : show(step + 1);
+document.addEventListener('ct:langchange', () => inHub ? renderHub() : show(step));
+renderHub();

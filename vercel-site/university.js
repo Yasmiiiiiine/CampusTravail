@@ -46,6 +46,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const titlesI18n = {
+  hub: [
+    { fr: 'Tableau de bord universitaire', en: 'University dashboard', ar: 'لوحة تحكم الجامعة' },
+    { fr: 'Choisissez une rubrique pour accéder à son contenu.', en: 'Select a section to open its content.', ar: 'اختر قسماً للدخول إلى محتواه.' }
+  ],
   overview: [
     { fr: 'Tableau de bord universitaire', en: 'University dashboard', ar: 'لوحة تحكم الجامعة' },
     { fr: 'Pilotage des diplômés, certification académique et suivi PROGRES.', en: 'Graduate overview, academic certification and PROGRES tracking.', ar: 'متابعة الخريجين والمصادقة الأكاديمية ونظام PROGRES.' }
@@ -65,13 +69,14 @@ const titlesI18n = {
 };
 
 const crumbsI18n = {
+  hub: { fr: 'Accueil', en: 'Home', ar: 'الرئيسية' },
   overview: { fr: 'Vue d’ensemble', en: 'Overview', ar: 'نظرة عامة' },
   students: { fr: 'Diplômés', en: 'Graduates', ar: 'الخريجون' },
   verification: { fr: 'Vérification académique', en: 'Academic verification', ar: 'التحقق الأكاديمي' },
   settings: { fr: 'Établissement', en: 'Institution', ar: 'المؤسسة الجامعية' }
 };
 
-let currentView = 'overview';
+let currentView = 'hub';
 let verifTab = 'pending';
 
 function save() { try { localStorage.setItem('ct-university-demo', JSON.stringify(students)); } catch {} }
@@ -108,6 +113,7 @@ function view(name) {
   $('crumb').textContent = ctTr(crumbsI18n[name]);
   $('pageTitle').textContent = ctTr(titlesI18n[name][0]);
   $('pageSubtitle').textContent = ctTr(titlesI18n[name][1]);
+  if ($('uniBackToHub')) $('uniBackToHub').hidden = name === 'hub';
   renderAll();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -335,6 +341,7 @@ function renderAll() {
 
 document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => view(b.dataset.jump)));
+$('uniBackToHub')?.addEventListener('click', () => view('hub'));
 document.querySelectorAll('[data-verif-tab]').forEach(b => b.addEventListener('click', () => {
   verifTab = b.getAttribute('data-verif-tab');
   renderVerification();

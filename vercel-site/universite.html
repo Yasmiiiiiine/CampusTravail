@@ -35,7 +35,8 @@
       <a class="brand has-img" href="index.html" aria-label="Campus Travail — accueil"><img class="logo-img" src="assets/logo/logo-navbar.svg" alt="Campus Travail" width="195" height="36"></a>
       <div class="side-caption">ESPACE UNIVERSITÉ</div>
       <nav data-campus-navigation aria-label="Navigation université">
-        <button class="nav-item active" data-view="overview"><i>OV</i>Vue d’ensemble</button>
+        <button class="nav-item active" data-view="hub"><i>AC</i>Accueil</button>
+        <button class="nav-item" data-view="overview"><i>OV</i>Vue d’ensemble</button>
         <button class="nav-item" data-view="students"><i>DI</i>Diplômés</button>
         <button class="nav-item" data-view="verification"><i>VE</i>Vérification académique <span class="uni-nav-badge" id="pendingNavBadge">0</span></button>
         <button class="nav-item" data-view="settings"><i>PA</i>Établissement</button>
@@ -50,9 +51,10 @@
         <canvas class="tubes-canvas" aria-hidden="true"></canvas>
         <div class="tubes-scrim" aria-hidden="true"></div>
         <div>
-          <span class="breadcrumb">Espace université <span>›</span> <b id="crumb">Vue d’ensemble</b></span>
+          <button type="button" id="uniBackToHub" class="pg-back-btn pg-back-btn--banner" hidden>← Menu principal</button>
+          <span class="breadcrumb">Espace université <span>›</span> <b id="crumb">Accueil</b></span>
           <h1 id="pageTitle">Tableau de bord universitaire</h1>
-          <p id="pageSubtitle">Pilotage des diplômés, certification académique et suivi PROGRES.</p>
+          <p id="pageSubtitle">Choisissez une rubrique pour accéder à son contenu.</p>
         </div>
         <div class="company-pill">
           <span class="company-logo">U1</span>
@@ -67,8 +69,18 @@
         <button id="resetUniversity" type="button">Réinitialiser</button>
       </div>
 
+      <!-- VUE 0 : MENU PRINCIPAL (TUILES PROGRES) -->
+      <section class="view active" id="view-hub">
+        <div class="pg-hub-grid">
+          <button type="button" class="pg-hub-tile" data-jump="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Vue d’ensemble</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="students"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg><span>Registre diplômés</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="verification"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Vérification académique</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="settings"><svg viewBox="0 0 24 24"><path d="m22 9-10-4L2 9l10 4 10-4z"/><path d="M6 11.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"/></svg><span>Établissement</span></button>
+        </div>
+      </section>
+
       <!-- VUE 1 : VUE D'ENSEMBLE -->
-      <section class="view active" id="view-overview">
+      <section class="view" id="view-overview">
         <div class="stats" id="universityStats"></div>
 
         <div class="uni-overview-grid">

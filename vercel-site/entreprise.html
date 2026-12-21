@@ -36,7 +36,8 @@
       <a class="brand has-img" href="index.html" aria-label="Campus Travail — accueil"><img class="logo-img" src="assets/logo/logo-navbar.svg" alt="Campus Travail" width="195" height="36"></a>
       <div class="side-caption">ESPACE ENTREPRISE</div>
       <nav id="mainNav" data-campus-navigation aria-label="Navigation entreprise">
-        <button class="nav-item active" data-view="dashboard"><i>OV</i>Vue d’ensemble</button>
+        <button class="nav-item active" data-view="hub"><i>AC</i>Accueil</button>
+        <button class="nav-item" data-view="dashboard"><i>OV</i>Vue d’ensemble</button>
         <button class="nav-item" data-view="profiles"><i>PR</i>Profils</button>
         <button class="nav-item" data-view="offers"><i>OF</i>Offres d’emploi</button>
         <button class="nav-item" data-view="applications"><i>CA</i>Candidatures</button>
@@ -48,9 +49,19 @@
       <div class="side-foot">CAMPUS TRAVAIL <small>Prototype pédagogique · Algérie</small></div>
     </aside>
     <main class="main">
-      <header class="topbar space-banner" data-tubes><canvas class="tubes-canvas" aria-hidden="true"></canvas><div class="tubes-scrim" aria-hidden="true"></div><div><span class="breadcrumb">Espace entreprise <span>›</span> <b id="crumb">Vue d’ensemble</b></span><h1 id="pageTitle">Bonjour, équipe RH</h1><p id="pageSubtitle">Voici l’activité récente de votre espace.</p></div><div class="company-pill"><span class="company-logo">TA</span><span><b>TechAlger Solutions</b><small>Compte fictif · Informatique</small></span><a href="index.html" aria-label="Retour au site public">↗</a></div></header>
+      <header class="topbar space-banner" data-tubes><canvas class="tubes-canvas" aria-hidden="true"></canvas><div class="tubes-scrim" aria-hidden="true"></div><div><button type="button" id="coBackToHub" class="pg-back-btn pg-back-btn--banner" hidden>← Menu principal</button><span class="breadcrumb">Espace entreprise <span>›</span> <b id="crumb">Accueil</b></span><h1 id="pageTitle">Bonjour, équipe RH</h1><p id="pageSubtitle">Choisissez une rubrique pour accéder à son contenu.</p></div><div class="company-pill"><span class="company-logo">TA</span><span><b>TechAlger Solutions</b><small>Compte fictif · Informatique</small></span><a href="index.html" aria-label="Retour au site public">↗</a></div></header>
       <div class="demo-note"><span>i</span><p><b>Mode démonstration.</b> Les actions et chiffres sont fictifs et enregistrés dans ce navigateur. Aucun candidat n’est contacté et aucune offre réelle n’est publiée.</p><button id="resetDemo" type="button">Réinitialiser</button></div>
-      <section class="view active" id="view-dashboard">
+      <section class="view active" id="view-hub">
+        <div class="pg-hub-grid">
+          <button type="button" class="pg-hub-tile" data-jump="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Vue d’ensemble</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="profiles"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg><span>Profils compatibles</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="offers"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Offres d’emploi</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="applications"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Candidatures</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="messages"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Messages</span></button>
+          <button type="button" class="pg-hub-tile" data-jump="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>Paramètres</span></button>
+        </div>
+      </section>
+      <section class="view" id="view-dashboard">
         <div class="stats" id="stats"></div>
         <section class="supporting-stats" aria-labelledby="supportingStatsTitle">
           <div class="supporting-stats-head"><h2 id="supportingStatsTitle">Repères de recrutement</h2><p>Calculés à partir des données fictives de cette démonstration</p></div>
