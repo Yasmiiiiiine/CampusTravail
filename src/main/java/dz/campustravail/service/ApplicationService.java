@@ -10,9 +10,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** Règles de candidatures et transitions de recrutement. */
 @Service public class ApplicationService {
-    private final ApplicationRepository applications; private final StudentRepository students; private final JobOfferRepository offers; private final AuditService audit; private final NotificationService notifications; private final InterviewRepository interviews;
+    private final ApplicationRepository applications; private final StudentRepository students; private final JobOfferRepository offers; private final AuditService audit; private final NotificationService notifications; private final EmailNotificationService emails; private final InterviewRepository interviews;
     private static final List<ApplicationStatus> ACTIVE=List.of(ApplicationStatus.DRAFT,ApplicationStatus.APPLIED,ApplicationStatus.UNDER_REVIEW,ApplicationStatus.ADMITTED,ApplicationStatus.INTERVIEW_SCHEDULED,ApplicationStatus.INTERVIEW_DONE,ApplicationStatus.WAITLIST);
-    public ApplicationService(ApplicationRepository a,StudentRepository s,JobOfferRepository o,AuditService audit,NotificationService n,InterviewRepository i){applications=a;students=s;offers=o;this.audit=audit;notifications=n;interviews=i;}
+    public ApplicationService(ApplicationRepository a,StudentRepository s,JobOfferRepository o,AuditService audit,NotificationService n,EmailNotificationService e,InterviewRepository i){applications=a;students=s;offers=o;this.audit=audit;notifications=n;emails=e;interviews=i;}
     @Transactional public ApplicationDto saveDraft(String email,ApplyRequest r){return create(email,r,ApplicationStatus.DRAFT);}
     @Transactional public ApplicationDto submitDraft(String email,Long id){Application a=studentApplication(email,id);if(a.getStatus()!=ApplicationStatus.DRAFT)throw new IllegalArgumentException("Seul un brouillon peut être soumis.");if(a.getJobOffer().getStatus()!=OfferStatus.OUVERTE||a.getStudent().getProfile().getAvailability()!=Availability.DISPONIBLE)throw new IllegalArgumentException("L'offre est fermée ou le profil n'est plus disponible.");transition(a,ApplicationStatus.APPLIED,email,"Dossier de candidature soumis.");audit.record(email,"SUBMIT_APPLICATION","Application",id,"Brouillon soumis");notifyStudent(a,"Votre candidature a été soumise.");return dto(a);}
     @Transactional public ApplicationDto apply(String email,ApplyRequest r){ApplicationDto result=create(email,r,ApplicationStatus.APPLIED);return result;}
@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
         if(applications.countByStudent_IdAndStatusIn(s.getId(),ACTIVE)>=5)throw new IllegalArgumentException("Vous avez déjà 5 candidatures actives. Clôturez-en une avant d'en ajouter une autre.");
         Application a=applications.save(new Application(s,o,initial));a.addHistory(null,initial,email,initial==ApplicationStatus.DRAFT?"Brouillon créé.":"Candidature soumise.");
         audit.record(email,initial==ApplicationStatus.DRAFT?"SAVE_DRAFT":"APPLY","Application",a.getId(),o.getTitle());
-        if(initial==ApplicationStatus.APPLIED)notifications.send(o.getCompany().getUser().getEmail(),"Une nouvelle candidature a été reçue.");return dto(a);
+        if(initial==ApplicationStatus.APPLIED){notifications.send(o.getCompany().getUser().getEmail(),"Une nouvelle candidature a été reçue.");emails.send(o.getCompany().getUser().getEmail(),"Campus Travail — Nouvelle candidature","Une nouvelle candidature a été reçue pour : "+o.getTitle());}return dto(a);
     }
     @Transactional(readOnly=true) public List<ApplicationDto> studentApplications(String email){return applications.findByStudent_User_EmailIgnoreCaseOrderByUpdatedAtDesc(email).stream().map(a->dto(a,false)).toList();}
     @Transactional(readOnly=true) public List<ApplicationDto> companyApplications(String email){return applications.findByJobOffer_Company_User_EmailIgnoreCaseOrderByUpdatedAtDesc(email).stream().map(this::dto).toList();}

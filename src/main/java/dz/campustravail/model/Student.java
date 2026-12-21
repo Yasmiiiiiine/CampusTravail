@@ -95,4 +95,15 @@ public class Student {
             this.verifiedAt = null;
         }
     }
+    /** Anonymisation des données personnelles (loi 18-07) sans casser les clés étrangères d'historique. */
+    public void anonymizePersonalData() {
+        this.firstName = "Supprimé";
+        this.lastName = "X.";
+        this.matricule = "DEL-" + this.id;
+        this.birthDate = null;
+        this.average = null;
+        this.verificationProofCode = null;
+        this.verificationStatus = VerificationStatus.NON_VERIFIE;
+        this.verifiedAt = null;
+    }
 }

@@ -17,6 +17,8 @@ public class AppUser {
     private UserRole role;
     @Column(nullable = false)
     private boolean active = true;
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified = false;
     @Column(name = "date_creation", nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -29,6 +31,10 @@ public class AppUser {
     public String getPasswordHash() { return passwordHash; }
     public UserRole getRole() { return role; }
     public boolean isActive() { return active; }
+    public boolean isEmailVerified() { return emailVerified; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setActive(boolean active) { this.active = active; }
+    public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public void anonymizeEmail(String anonymized) { this.email = anonymized; this.active = false; }
 }

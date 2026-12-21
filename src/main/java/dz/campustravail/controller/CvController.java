@@ -1,24 +1,17 @@
 package dz.campustravail.controller;
 
-import dz.campustravail.model.Document;
-import dz.campustravail.model.DocumentAccessLog;
-import dz.campustravail.model.DocumentType;
-import dz.campustravail.model.Student;
-import dz.campustravail.repository.ApplicationRepository;
-import dz.campustravail.repository.DocumentAccessLogRepository;
-import dz.campustravail.repository.DocumentRepository;
-import dz.campustravail.repository.StudentRepository;
+import dz.campustravail.model.*;
+import dz.campustravail.repository.*;
 import dz.campustravail.service.AuditService;
+import dz.campustravail.service.FileStorageService;
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -29,8 +22,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * Gestion des documents privés (CV, lettres) hors des ressources web publiques :
- * - Vérification de la signature binaire PDF (%PDF-) et taille max 2 Mo
+ * Gestion des documents privés via l'abstraction FileStorageService (local ou S3/R2/MinIO) :
+ * - Vérification binaire PDF (%PDF-) et taille max 2 Mo
  * - Empreinte SHA-256 et métadonnées persistées en base
  * - Téléchargement strictement autorisé et journalisé dans document_access_log
  */
@@ -43,17 +36,16 @@ public class CvController {
     private final DocumentAccessLogRepository accessLogs;
     private final ApplicationRepository applications;
     private final AuditService audit;
-    private final Path storage;
+    private final FileStorageService storage;
 
     public CvController(StudentRepository s, DocumentRepository d, DocumentAccessLogRepository al,
-                        ApplicationRepository apps, AuditService a,
-                        @Value("${app.cv.storage-dir}") String dir) {
+                        ApplicationRepository apps, AuditService a, FileStorageService storage) {
         this.students = s;
         this.documents = d;
         this.accessLogs = al;
         this.applications = apps;
         this.audit = a;
-        this.storage = Path.of(dir).toAbsolutePath().normalize();
+        this.storage = storage;
     }
 
     public record DocumentView(Long id, DocumentType type, String originalFilename, String mimeType,
@@ -72,19 +64,13 @@ public class CvController {
             throw new IllegalArgumentException("Seuls les vrais fichiers PDF sont acceptés.");
         }
         Student s = students.findByUser_EmailIgnoreCase(auth.getName()).orElseThrow();
-        Files.createDirectories(storage);
-        String storedName = UUID.randomUUID() + ".pdf";
-        Path target = storage.resolve(storedName).normalize();
-        if (!target.startsWith(storage)) {
-            throw new AccessDeniedException("Chemin refusé");
-        }
-        Files.write(target, bytes, StandardOpenOption.CREATE_NEW);
+        String storageKey = storage.storePdf(bytes);
         String original = sanitizeFilename(file.getOriginalFilename());
         String sha256 = sha256Hex(bytes);
-        Document doc = documents.save(new Document(s, type, storedName, original, "application/pdf", (long) bytes.length, sha256));
+        Document doc = documents.save(new Document(s, type, storageKey, original, "application/pdf", (long) bytes.length, sha256));
         accessLogs.save(new DocumentAccessLog(doc, auth.getName(), "UPLOAD"));
         if (type == DocumentType.CV && s.getProfile() != null) {
-            s.getProfile().setCvPath(storedName);
+            s.getProfile().setCvPath(storageKey);
         }
         audit.record(auth.getName(), "UPLOAD_DOCUMENT", "Document", doc.getId(), type + " PDF privé ajouté");
         return Map.of("id", doc.getId(), "sha256", sha256, "message", "Document PDF enregistré dans un espace privé.");
@@ -106,11 +92,7 @@ public class CvController {
         if (!canRead(doc, auth)) {
             throw new AccessDeniedException("Accès refusé à ce document.");
         }
-        Path target = storage.resolve(doc.getPath()).normalize();
-        if (!target.startsWith(storage) || !Files.exists(target)) {
-            throw new java.util.NoSuchElementException("Fichier introuvable sur le stockage privé.");
-        }
-        byte[] bytes = Files.readAllBytes(target);
+        byte[] bytes = storage.load(doc.getPath());
         accessLogs.save(new DocumentAccessLog(doc, auth.getName(), "DOWNLOAD"));
         audit.record(auth.getName(), "DOWNLOAD_DOCUMENT", "Document", doc.getId(), doc.getType().name());
         String filename = sanitizeFilename(doc.getOriginalFilename());
@@ -126,10 +108,7 @@ public class CvController {
     public Map<String, Boolean> delete(@PathVariable Long id, Authentication auth) throws IOException {
         Document doc = documents.findByIdAndStudent_User_EmailIgnoreCase(id, auth.getName())
                 .orElseThrow(() -> new AccessDeniedException("Document introuvable ou non autorisé."));
-        Path target = storage.resolve(doc.getPath()).normalize();
-        if (target.startsWith(storage)) {
-            Files.deleteIfExists(target);
-        }
+        storage.delete(doc.getPath());
         Student s = doc.getStudent();
         if (doc.getType() == DocumentType.CV && s.getProfile() != null && doc.getPath().equals(s.getProfile().getCvPath())) {
             s.getProfile().setCvPath(null);

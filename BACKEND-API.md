@@ -8,7 +8,9 @@ Ce document synthétise l’alignement du backend Spring Boot (`dz.campustravail
 - **Migrations versionnées** : **Flyway** (`flyway-core` + `flyway-database-postgresql`)
   - [`src/main/resources/db/migration/V1__initial_schema.sql`](src/main/resources/db/migration/V1__initial_schema.sql) : schéma complet initial (`app_user`, `university`, `student`, `student_profile`, `company`, `job_offer`, `application`, `application_status_history`, `interview`, `notification`, `document`, `audit_log`).
   - [`src/main/resources/db/migration/V2__backend_audit_enhancements.sql`](src/main/resources/db/migration/V2__backend_audit_enhancements.sql) : code de preuve QR (`student.verification_proof_code`), métadonnées & SHA-256 (`document`), historique des vérifications (`verification_event`), journaux d’accès (`document_access_log`), consentements (`user_consent`), messagerie (`conversation`, `message`).
+  - [`src/main/resources/db/migration/V3__compliance_progres_tokens.sql`](src/main/resources/db/migration/V3__compliance_progres_tokens.sql) : jetons SHA-256 à usage unique (`auth_token` pour `EMAIL_VERIFY` / `PASSWORD_RESET`) et colonne `app_user.email_verified`.
 - **Validation Hibernate** : `spring.jpa.hibernate.ddl-auto=validate` par défaut (`JPA_DDL_AUTO`).
+- **Abstractions prêtes pour la production** : `FileStorageService` (`LocalPrivateStorageService` → remplaçable par S3 / Cloudflare R2 / MinIO), `EmailNotificationService` (`LoggingEmailNotificationService` → remplaçable par SMTP / Resend / Brevo), `ProgresSyncService` (`CsvProgresSyncService` → remplaçable par API MESRS/PROGRES).
 
 ## 2. Sécurité & Erreurs Structurées
 
@@ -41,6 +43,13 @@ Ce document synthétise l’alignement du backend Spring Boot (`dz.campustravail
 | `GET` | `/api/auth/me` · `/api/users/me` | Auth | Utilisateur connecté |
 | `POST` | `/api/users/me/deactivate` | Auth | Désactivation du compte et masquage du profil |
 | `GET` | `/api/universities` | Public | Liste des établissements (formulaire d’inscription) |
+| `GET` | `/api/wilayas` | Public | Référentiel officiel des 58 wilayas (`?pole=NORD\|CENTRE\|SUD`) |
+| `POST` | `/api/auth/password-reset/request` | Public | Demande de réinitialisation (réponse neutre anti-énumération) |
+| `POST` | `/api/auth/password-reset/confirm` | Public | Confirmation du nouveau mot de passe (jeton 30 min, usage unique) |
+| `GET` | `/api/auth/verify-email?token=...` | Public | Confirmation d’adresse e-mail (jeton SHA-256, usage unique) |
+| `GET` | `/api/student/me/export` | `STUDENT` | Export JSON des données personnelles (loi 18-07) |
+| `DELETE` | `/api/student/me/account` | `STUDENT` | Suppression des documents et anonymisation du compte (loi 18-07) |
+| `POST` | `/api/university/progres/import` | `UNIVERSITY` | Import batch CSV PROGRES (`matricule,email,nom,prenom,diplome,specialite,niveau,annee,moyenne`) |
 
 ### Profil diplômé & Consentements
 | Méthode | Endpoint | Accès | Rôle |

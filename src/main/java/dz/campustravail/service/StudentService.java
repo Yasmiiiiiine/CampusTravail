@@ -15,15 +15,18 @@ public class StudentService {
     private final VerificationEventRepository verificationEvents;
     private final AuditService audit;
     private final NotificationService notifications;
+    private final EmailNotificationService emails;
 
     public StudentService(StudentRepository students, UniversityRepository universities,
                           VerificationEventRepository verificationEvents,
-                          AuditService audit, NotificationService notifications) {
+                          AuditService audit, NotificationService notifications,
+                          EmailNotificationService emails) {
         this.students = students;
         this.universities = universities;
         this.verificationEvents = verificationEvents;
         this.audit = audit;
         this.notifications = notifications;
+        this.emails = emails;
     }
 
     @Transactional
@@ -75,9 +78,14 @@ public class StudentService {
     public StudentFullDto updateAcademic(String email, Long id, AcademicUpdateRequest r) {
         var s = ownedByUniversity(email, id);
         VerificationStatus old = s.getVerificationStatus();
+        if (old == VerificationStatus.VERIFIE_PAR_UNIVERSITE && r.verificationStatus() == VerificationStatus.VERIFIE_PAR_UNIVERSITE) {
+            throw new IllegalStateException("Ce dossier académique est verrouillé après validation. Révoquez d’abord la certification avec un motif avant de modifier ses données.");
+        }
         s.updateAcademic(r.diploma(), r.specialty(), r.studyLevel(), r.graduationYear(), r.average(), r.verificationStatus());
         if (old != r.verificationStatus()) {
             verificationEvents.save(new VerificationEvent(s, s.getUniversity(), email, old, r.verificationStatus(), "MANUEL", "Mise à jour du dossier académique"));
+            emails.send(s.getUser().getEmail(), "Campus Travail — Statut de votre diplôme",
+                    "Le statut de vérification de votre diplôme est passé à : " + statusLabel(r.verificationStatus()) + ".");
         }
         audit.record(email, "UPDATE_ACADEMIC", "Student", id, "Données académiques modifiées par l'université");
         return full(s);
@@ -97,6 +105,8 @@ public class StudentService {
         verificationEvents.save(new VerificationEvent(s, s.getUniversity(), email, old, next, r.source(), reason.isEmpty() ? null : reason));
         audit.record(email, "VERIFICATION_" + next.name(), "Student", id, old + " -> " + next + (reason.isEmpty() ? "" : " | " + reason));
         notifications.send(s.getUser().getEmail(), "Statut de vérification académique mis à jour : " + statusLabel(next) + ".");
+        emails.send(s.getUser().getEmail(), "Campus Travail — Décision de vérification académique",
+                "Nouveau statut : " + statusLabel(next) + (reason.isEmpty() ? "" : " — Motif : " + reason));
         return full(s);
     }
 

@@ -14,6 +14,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     List<Student> findByUniversity_User_EmailIgnoreCase(String email);
     List<Student> findByUniversity_User_EmailIgnoreCaseAndVerificationStatus(String email, VerificationStatus status);
     Optional<Student> findByVerificationProofCode(String proofCode);
+    Optional<Student> findByMatriculeIgnoreCase(String matricule);
     boolean existsByMatriculeIgnoreCase(String matricule);
     long countByVerificationStatus(VerificationStatus status);
 
