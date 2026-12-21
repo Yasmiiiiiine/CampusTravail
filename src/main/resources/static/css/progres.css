@@ -121,14 +121,15 @@
     opacity: .92;
     transition: background .15s;
   }
-  .top .nav a:hover { background: rgba(255, 255, 255, .18); opacity: 1; }
+  .top .nav a:hover { background: rgba(255, 255, 255, .18) !important; opacity: 1; }
   .top button, .top button.secondary {
-    background: rgba(255, 255, 255, .2);
-    color: #fff;
-    border-radius: 999px;
+    background: rgba(255, 255, 255, .2) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, .28) !important;
+    border-radius: 999px !important;
     padding: 9px 16px;
   }
-  .top button:hover { background: rgba(255, 255, 255, .32); transform: none; }
+  .top button:hover { background: rgba(255, 255, 255, .32) !important; transform: none; }
 
   /* Bouton thème (soleil) et langue : pastille ronde translucide */
   .ct-theme-btn, .ct-lang button {
@@ -158,10 +159,14 @@
   }
   .space-banner p, .space-banner .breadcrumb { opacity: 1; }
   .space-banner .count {
-    background: rgba(255, 255, 255, .2);
-    border-radius: 999px;
+    background: rgba(255, 255, 255, .2) !important;
+    border: 1px solid rgba(255, 255, 255, .32) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: #fff !important;
     padding: 7px 14px;
-    font-weight: 700;
+    font-weight: 700 !important;
+    white-space: nowrap;
   }
   .space-banner .company-pill {
     background: rgba(255, 255, 255, .18) !important;
@@ -365,7 +370,7 @@
   .close-button, .dialog-close { background: var(--pg-surface-2) !important; color: var(--pg-muted) !important; }
 
   /* ---------- Pastilles, statuts, badges ----------------------------- */
-  .badge, .chip, .pill, .status, .demo-chip, .candidate-skills span,
+  .badge, .chip, .pill, .status, .demo-chip, .stats-source, .candidate-skills span,
   .offer-tags span, .dialog-skills span, .period {
     background: var(--pg-green-soft) !important;
     color: var(--pg-green-bright) !important;
@@ -373,6 +378,16 @@
     border-radius: 999px !important;
     font-weight: 700;
   }
+  .status::before, .badge::before { content: none !important; display: none !important; }
+  .secondary-stat {
+    background: var(--pg-surface) !important;
+    border: 1px solid var(--pg-line) !important;
+    color: var(--pg-text) !important;
+    box-shadow: var(--pg-shadow) !important;
+  }
+  .secondary-stat-top span, .secondary-stat-note { color: var(--pg-muted) !important; }
+  .secondary-stat-value { color: var(--pg-ink) !important; }
+  .secondary-stat-icon { background: var(--pg-green-soft) !important; color: var(--pg-green-bright) !important; border: 1px solid var(--pg-green-line) !important; }
   .badge.good, .badge.available, .badge.verified, .status.accepted, .status.hired, .active-status, .match {
     background: var(--pg-green) !important;
     border-color: var(--pg-green) !important;
