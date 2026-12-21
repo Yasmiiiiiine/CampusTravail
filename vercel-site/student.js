@@ -306,14 +306,18 @@ function academic() {
   ];
   const timelineHtml = timeline.map(item => `
     <button type="button" class="pg-tl-item is-${item.tone}" data-open-year="${item.year}">
-      <span class="pg-tl-code">${item.code}</span>
+      <span class="pg-tl-top">
+        <span class="pg-tl-code">${item.code}</span>
+        <span class="badge ${item.tone === 'ok' ? 'verified' : 'gold'}">${esc(item.badge)}</span>
+      </span>
       <span class="pg-tl-body">
-        <b>${esc(item.title)} <small class="pg-tl-year">${item.year}</small></b>
+        <b>${esc(item.title)}</b>
+        <span class="pg-tl-year">${item.year}</span>
         <small>${esc(item.meta)}</small>
       </span>
-      <span class="pg-tl-right">
+      <span class="pg-tl-foot">
         <strong class="pg-tl-avg">${item.avg}</strong>
-        <span class="badge ${item.tone === 'ok' ? 'verified' : 'gold'}">${esc(item.badge)}</span>
+        <span class="pg-tl-cta">${ctTr({ fr: 'Voir le relevé →', en: 'View transcript →', ar: 'عرض الكشف ←' })}</span>
       </span>
     </button>`).join('');
 

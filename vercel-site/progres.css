@@ -525,41 +525,53 @@
     box-shadow: 0 8px 18px rgba(13, 148, 136, .35) !important;
   }
   .umx-fab-main { background: var(--pg-green) !important; box-shadow: 0 8px 20px rgba(13, 148, 136, .45) !important; }
-  /* ---------- Chronologie du parcours (L1 → L2 → L3 → M1) ------------ */
+  /* ---------- Cartes du parcours (L1 → L2 → L3 → M1) ---------------- */
   .pg-tl-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 6px;
-    margin: 20px 0 10px;
+    margin: 22px 0 12px;
   }
   .pg-tl-head h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--pg-ink) !important; }
   .pg-tl-head small { font-size: 11.5px; color: var(--pg-muted); }
-  .pg-timeline { display: grid; gap: 9px; }
+  .pg-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
   .pg-tl-item {
     appearance: none;
     width: 100%;
     text-align: left;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
+    padding: 16px;
+    border-radius: 16px;
     background: var(--pg-surface-2);
     border: 1px solid var(--pg-line);
-    border-left: 4px solid var(--pg-green);
+    border-top: 4px solid var(--pg-green);
+    box-shadow: var(--pg-shadow);
     cursor: pointer;
     font-family: var(--font-ui, 'Figtree', sans-serif);
-    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
   }
-  .pg-tl-item.is-pending { border-left-color: #d97706; }
-  .pg-tl-item:hover { border-color: var(--pg-green-line); transform: translateX(2px); }
-  .pg-tl-item.is-pending:hover { border-color: var(--pg-warn-line); }
+  .pg-tl-item.is-pending { border-top-color: #d97706; }
+  .pg-tl-item:hover { border-color: var(--pg-green-line); border-top-color: var(--pg-green); transform: translateY(-2px); }
+  .pg-tl-item.is-pending:hover { border-color: var(--pg-warn-line); border-top-color: #d97706; }
+  .pg-tl-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
   .pg-tl-code {
     width: 40px;
     height: 40px;
-    border-radius: 10px;
+    border-radius: 11px;
     background: var(--pg-green-soft);
     border: 1px solid var(--pg-green-line);
     color: var(--pg-green-bright);
@@ -574,15 +586,26 @@
     border-color: var(--pg-warn-line);
     color: var(--pg-warn-ink);
   }
-  .pg-tl-body { display: grid; gap: 2px; min-width: 0; flex: 1; }
-  .pg-tl-body b { font-size: 13.5px; color: var(--pg-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .pg-tl-year { font-size: 11px; font-weight: 700; color: var(--pg-muted); font-variant-numeric: tabular-nums; }
-  .pg-tl-body > small { font-size: 11.5px; color: var(--pg-muted); }
-  .pg-tl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
-  .pg-tl-avg { font-size: 13.5px; font-weight: 800; color: var(--pg-ink); font-variant-numeric: tabular-nums; }
-  @media (max-width: 560px) {
-    .pg-tl-item { flex-wrap: wrap; }
-    .pg-tl-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--pg-line); }
+  .pg-tl-body { display: grid; gap: 3px; width: 100%; flex: 1; }
+  .pg-tl-body b { font-size: 14px; color: var(--pg-ink); font-weight: 700; line-height: 1.3; }
+  .pg-tl-year { font-size: 11.5px; font-weight: 700; color: var(--pg-green-bright); font-variant-numeric: tabular-nums; }
+  .pg-tl-item.is-pending .pg-tl-year { color: var(--pg-warn-ink); }
+  .pg-tl-body > small { font-size: 11.5px; color: var(--pg-muted); margin-top: 2px; line-height: 1.4; }
+  .pg-tl-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding-top: 10px;
+    margin-top: auto;
+    border-top: 1px solid var(--pg-line);
+  }
+  .pg-tl-avg { font-size: 16px; font-weight: 800; color: var(--pg-ink); font-variant-numeric: tabular-nums; }
+  .pg-tl-cta { font-size: 11.5px; font-weight: 700; color: var(--pg-green-bright); white-space: nowrap; }
+  .pg-tl-item.is-pending .pg-tl-cta { color: var(--pg-warn-ink); }
+  @media (max-width: 600px) {
+    .pg-timeline { grid-template-columns: 1fr; }
   }
 
   /* ---------- Relevé de notes PROGRES (L1 / L2 / L3) --------------- */
