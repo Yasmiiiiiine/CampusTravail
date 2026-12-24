@@ -62,9 +62,6 @@
       en: 'Each university hub connects with local and national recruiters, from the coast to the deep south, directly and transparently.',
       ar: 'يتواصل كل قطب جامعي مع المؤسسات المحلية والوطنية، من الشمال إلى أقصى الجنوب، بشكل مباشر وبدون وسيط.'
     },
-    'Pôle de Bouira · Région à la une': { en: 'Bouira Hub · Featured Region', ar: 'قطب البويرة · ولاية مميزة' },
-    'Université Akli Mohand Oulhadj · Wilaya 10': { en: 'Akli Mohand Oulhadj University · Wilaya 10', ar: 'جامعة آكلي محند أولحاج · ولاية 10' },
-    'Wilaya 10': { en: 'Wilaya 10', ar: 'ولاية 10' },
     'Pôles du Nord': { en: 'Northern hubs', ar: 'أقطاب الشمال' },
     'Alger · Bouira · Oran · Tizi Ouzou · Constantine': { en: 'Algiers · Bouira · Oran · Tizi Ouzou · Constantine', ar: 'الجزائر · البويرة · وهران · تيزي وزو · قسنطينة' },
     'Alger · Oran · Tizi Ouzou · Constantine': { en: 'Algiers · Oran · Tizi Ouzou · Constantine', ar: 'الجزائر · وهران · تيزي وزو · قسنطينة' },
@@ -72,10 +69,6 @@
     'Ghardaïa et pôles régionaux': { en: 'Ghardaia and regional hubs', ar: 'غرداية والأقطاب الجهوية' },
     'Grand Sud': { en: 'Deep South', ar: 'الجنوب الكبير' },
     'Tamanrasset et wilayas du sud': { en: 'Tamanrasset and southern wilayas', ar: 'تمنراست وولايات الجنوب' },
-    'Réseau national reliant les universités, les diplômés et les entreprises à travers toutes les wilayas d\'Algérie, avec un focus particulier sur le pôle de Bouira.': {
-      en: 'National network connecting universities, graduates and companies across all wilayas of Algeria, with a special focus on the Bouira hub.',
-      ar: 'شبكة وطنية تربط الجامعات والخريجين والمؤسسات عبر جميع ولايات الجزائر، مع تركيز خاص على قطب البويرة.'
-    },
     'Réseau national reliant les universités, les diplômés et les entreprises à travers toutes les wilayas d\'Algérie.': {
       en: 'National network connecting universities, graduates and companies across all wilayas of Algeria.',
       ar: 'شبكة وطنية تربط الجامعات والخريجين والمؤسسات عبر جميع ولايات الجزائر.'

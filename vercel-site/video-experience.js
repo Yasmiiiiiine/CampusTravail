@@ -54,12 +54,13 @@
     var cities = document.querySelectorAll('.dz-city[data-city]');
     var items = document.querySelectorAll('.feed-item[data-city]');
     if (cities.length && items.length) {
-      var list = ['Bouira', 'Alger', 'Ghardaïa', 'Tamanrasset'];
+      var list = ['Alger', 'Bouira', 'Ghardaïa', 'Tamanrasset'];
       var i = 0;
       var cityTimer = null;
       function focusCity(name) {
+        var cardKey = name === 'Bouira' ? 'Alger' : name;
         cities.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-city') === name); });
-        items.forEach(function (it) { it.classList.toggle('active', it.getAttribute('data-city') === name); });
+        items.forEach(function (it) { it.classList.toggle('active', it.getAttribute('data-city') === cardKey); });
         var pos = list.indexOf(name);
         if (pos >= 0) i = pos;
       }
