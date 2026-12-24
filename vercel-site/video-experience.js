@@ -54,20 +54,30 @@
     var cities = document.querySelectorAll('.dz-city[data-city]');
     var items = document.querySelectorAll('.feed-item[data-city]');
     if (cities.length && items.length) {
-      var list = ['Alger', 'Ghardaïa', 'Tamanrasset'];
+      var list = ['Bouira', 'Alger', 'Ghardaïa', 'Tamanrasset'];
       var i = 0;
+      var cityTimer = null;
       function focusCity(name) {
         cities.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-city') === name); });
         items.forEach(function (it) { it.classList.toggle('active', it.getAttribute('data-city') === name); });
+        var pos = list.indexOf(name);
+        if (pos >= 0) i = pos;
+      }
+      function selectManually(name) {
+        focusCity(name);
+        if (cityTimer) { clearInterval(cityTimer); cityTimer = null; }
       }
       items.forEach(function (it) {
-        it.addEventListener('click', function () { focusCity(it.getAttribute('data-city')); });
+        it.addEventListener('click', function () { selectManually(it.getAttribute('data-city')); });
+      });
+      cities.forEach(function (c) {
+        c.addEventListener('click', function () { selectManually(c.getAttribute('data-city')); });
       });
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(function () {
+        cityTimer = setInterval(function () {
           i = (i + 1) % list.length;
           focusCity(list[i]);
-        }, 2800);
+        }, 3200);
       }
     }
 
