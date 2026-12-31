@@ -121,6 +121,23 @@ th { color: #6b7c8c; }
   background: linear-gradient(120deg, #8cc4ff, #93c5fd);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+.hero-stage .hero h1 span.hero-dock-text,
+.hero-stage .hero h1 span.hero-dock-text span {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+.hero-stage .hero h1 span.hero-dock-text {
+  color: #93c5fd;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  z-index: 3;
+}
+.hero-stage .hero h1 span.hero-dock-text span[aria-hidden="true"] {
+  text-shadow: 0 4px 28px rgba(0, 0, 0, .45);
+}
 .hero-stage .hero-copy > p { color: #d3e2ef; text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
 .hero-stage .eyebrow { color: #93c5fd; }
 .hero-stage .hero-proof { color: #b9cbdb; }

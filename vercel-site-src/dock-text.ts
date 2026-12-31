@@ -11,6 +11,11 @@ interface DockLetterItem {
   baseRgb: RGB;
 }
 
+interface DockCharEntry {
+  char: string;
+  color: string;
+}
+
 const DOCK_SELECTOR = "[data-dock-text]";
 
 function hexToRgb(hex: string): RGB {
@@ -40,8 +45,8 @@ function readNumberAttr(el: HTMLElement, name: string, fallback: number): number
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-function collectChars(container: HTMLElement, defaultBaseColor: string): Array<{ char: string; color: string }> {
-  const items: Array<{ char: string; color: string }> = [];
+function collectChars(container: HTMLElement, defaultBaseColor: string): DockCharEntry[] {
+  const items: DockCharEntry[] = [];
 
   const visit = (node: Node, color: string): void => {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -71,6 +76,8 @@ function initDockText(container: HTMLElement): void {
   const maxScale = readNumberAttr(container, "data-dock-max-scale", 1.85);
   const maxLift = readNumberAttr(container, "data-dock-max-lift", 6);
   const influenceRadius = readNumberAttr(container, "data-dock-radius", 110);
+  const isInline = container.getAttribute("data-dock-inline") === "true";
+  const marginFactor = readNumberAttr(container, "data-dock-margin-factor", isInline ? 0 : 0.5);
   const baseColor = container.getAttribute("data-dock-base-color") ?? "#18181b";
   const accentColor = container.getAttribute("data-dock-accent-color") ?? "#ff5500";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -80,27 +87,57 @@ function initDockText(container: HTMLElement): void {
 
   container.dataset.dockReady = "true";
   container.setAttribute("aria-label", fullText);
-  container.style.display = "inline-flex";
-  container.style.alignItems = "baseline";
-  container.style.justifyContent = "center";
   container.style.cursor = "pointer";
   container.style.userSelect = "none";
-  container.style.direction = "ltr";
-  container.style.padding = "24px 12px 10px";
+
+  if (isInline) {
+    container.style.display = "inline";
+    container.style.padding = "0";
+  } else {
+    container.style.display = "inline-flex";
+    container.style.alignItems = "baseline";
+    container.style.justifyContent = "center";
+    container.style.direction = "ltr";
+    container.style.padding = "24px 12px 10px";
+  }
 
   const letters: DockLetterItem[] = [];
   const fragment = document.createDocumentFragment();
 
-  for (const item of chars) {
+  const createLetterSpan = (item: DockCharEntry): HTMLSpanElement => {
     const span = document.createElement("span");
     span.setAttribute("aria-hidden", "true");
     span.textContent = item.char === " " ? "\u00A0" : item.char;
     span.style.display = "inline-block";
     span.style.transformOrigin = "bottom center";
     span.style.color = item.color;
-    span.style.willChange = "transform, color, margin";
-    fragment.appendChild(span);
+    span.style.willChange = isInline ? "transform, color" : "transform, color, margin";
     letters.push({ el: span, baseRgb: hexToRgb(item.color) });
+    return span;
+  };
+
+  if (isInline) {
+    // Regroupe chaque mot pour préserver le retour à la ligne naturel sans couper un mot.
+    let wordSpan: HTMLSpanElement | null = null;
+    for (const item of chars) {
+      if (/\s/.test(item.char)) {
+        wordSpan = null;
+        fragment.appendChild(document.createTextNode(" "));
+        continue;
+      }
+      if (!wordSpan) {
+        wordSpan = document.createElement("span");
+        wordSpan.setAttribute("aria-hidden", "true");
+        wordSpan.style.display = "inline-block";
+        wordSpan.style.whiteSpace = "nowrap";
+        fragment.appendChild(wordSpan);
+      }
+      wordSpan.appendChild(createLetterSpan(item));
+    }
+  } else {
+    for (const item of chars) {
+      fragment.appendChild(createLetterSpan(item));
+    }
   }
 
   container.textContent = "";
@@ -112,6 +149,7 @@ function initDockText(container: HTMLElement): void {
   const currentValues = new Array<number>(letters.length).fill(0);
   const lerpFactor = 0.18;
   let mouseX: number | null = null;
+  let mouseY: number | null = null;
   let rafId: number | null = null;
 
   const animate = (): void => {
@@ -122,10 +160,12 @@ function initDockText(container: HTMLElement): void {
       if (mouseX !== null) {
         const rect = el.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
-        const distance = Math.abs(mouseX - centerX);
+        const centerY = rect.top + rect.height / 2;
+        const dx = Math.abs(mouseX - centerX);
+        const sameLine = !isInline || (mouseY !== null && Math.abs(mouseY - centerY) <= rect.height * 0.78);
 
-        if (distance < influenceRadius) {
-          const normalized = distance / influenceRadius;
+        if (sameLine && dx < influenceRadius) {
+          const normalized = dx / influenceRadius;
           // Courbe cosinus fluide pour l'effet Dock
           target = (Math.cos(normalized * Math.PI) + 1) / 2;
         }
@@ -142,12 +182,17 @@ function initDockText(container: HTMLElement): void {
 
       const scale = 1 + (maxScale - 1) * snapped;
       const lift = -maxLift * snapped;
-      // Adapte automatiquement l'espacement à la largeur réelle de chaque lettre
-      const margin = (el.offsetWidth * (scale - 1)) / 2;
 
       el.style.transform = `translateY(${lift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
-      el.style.marginLeft = `${margin.toFixed(2)}px`;
-      el.style.marginRight = `${margin.toFixed(2)}px`;
+      if (marginFactor > 0) {
+        // Adapte automatiquement l'espacement à la largeur réelle de chaque lettre
+        const margin = el.offsetWidth * (scale - 1) * marginFactor;
+        el.style.marginLeft = `${margin.toFixed(2)}px`;
+        el.style.marginRight = `${margin.toFixed(2)}px`;
+      } else {
+        el.style.position = snapped > 0.02 ? "relative" : "";
+        el.style.zIndex = snapped > 0.02 ? "2" : "";
+      }
       el.style.color = interpolateColor(baseRgb, accentRgb, snapped);
     });
 
@@ -166,11 +211,13 @@ function initDockText(container: HTMLElement): void {
 
   container.addEventListener("mousemove", (e: MouseEvent) => {
     mouseX = e.clientX;
+    mouseY = e.clientY;
     startLoop();
   });
 
   container.addEventListener("mouseleave", () => {
     mouseX = null;
+    mouseY = null;
     startLoop();
   });
 }
