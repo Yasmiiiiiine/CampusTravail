@@ -229,13 +229,13 @@ html[data-theme="dark"] textarea:focus {
 }
 
 html[data-theme="dark"] button:not(.ct-theme-btn):not(.button-light):not(.secondary) {
-  background: linear-gradient(135deg, #0b1f38, #14365c);
-  border: 1px solid rgba(147, 197, 253, 0.32);
+  background: linear-gradient(135deg, #194270, #123154);
+  border: 1px solid rgba(138, 182, 232, 0.36);
   color: #ffffff;
 }
 
 html[data-theme="dark"] button:not(.ct-theme-btn):not(.button-light):not(.secondary):hover {
-  background: linear-gradient(135deg, #14365c, #1b4f8a);
+  background: linear-gradient(135deg, #21528a, #194270);
 }
 
 html[data-theme="dark"] .ct-lang button {

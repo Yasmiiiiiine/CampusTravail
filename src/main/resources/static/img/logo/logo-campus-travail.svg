@@ -11,7 +11,7 @@
 <path d="M260 398 C275 424 277 448 260 468 C243 448 245 424 260 398 Z" fill="#F59E0B"/>
 <path d="M260 418 C269 435 270 451 260 466 C250 451 251 435 260 418 Z" fill="#F97316"/>
 </g>
-<text x="256" y="510" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#0F2A47">Campus <tspan fill="#1B4F8A">Travail</tspan></text>
+<text x="256" y="510" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#061222">Campus <tspan fill="#194270">Travail</tspan></text>
 <path d="M120 540 H238 M274 540 H392" stroke="#14365C" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M256 532 L264 540 L256 548 L248 540 Z" fill="#F59E0B"/>
 </svg>

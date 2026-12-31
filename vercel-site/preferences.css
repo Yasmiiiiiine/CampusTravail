@@ -128,7 +128,7 @@
 [data-theme="dark"] .ct-progres-status.ok { background: rgba(147, 197, 253, 0.12); border-color: rgba(147, 197, 253, 0.32); }
 [data-theme="dark"] .ct-progres-status a { color: #93c5fd; }
 [data-theme="dark"] .ct-install-btn { border-color: rgba(147, 197, 253, 0.4) !important; color: #93c5fd !important; }
-[data-theme="dark"] .ct-auth-tabs button.active { background: #0b1f38; color: #ffffff; border: 1px solid rgba(147, 197, 253, 0.32); }
+[data-theme="dark"] .ct-auth-tabs button.active { background: #194270; color: #ffffff; border: 1px solid rgba(138, 182, 232, 0.36); }
 
 /* ---------- Correctif mobile barre langue + Architecture PROGRES ---------- */
 .ct-lang button { height: 28px; display: inline-flex; align-items: center; justify-content: center; }
@@ -159,12 +159,12 @@
   margin-top: 18px; font-size: 12px; color: #94a3b8;
 }
 .progres-link-btn {
-  background: none; border: 0; padding: 0; color: #93c5fd; font: 700 12px var(--font-ui, 'Figtree', sans-serif);
+  background: none; border: 0; padding: 0; color: #8ab6e8; font: 700 12px var(--font-ui, 'Figtree', sans-serif);
   cursor: pointer;
 }
 .progres-bottom-actions a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
-:root[data-theme="light"] .progres-bottom-actions a { color: #0b1f38; }
-:root[data-theme="light"] .progres-link-btn { color: #0b1f38; }
+:root[data-theme="light"] .progres-bottom-actions a { color: #061222; }
+:root[data-theme="light"] .progres-link-btn { color: #194270; }
 .progres-header {
   background: rgba(18, 23, 30, 0.92) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -177,19 +177,19 @@
 .progres-shell {
   position: relative;
   min-height: calc(100vh - 110px);
-  padding-bottom: 36px;
+  padding-bottom: 32px;
   overflow-x: hidden;
 }
 .progres-top-band {
   height: 112px;
-  background: linear-gradient(135deg, #0b1f38, #14365c);
-  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+  background: linear-gradient(135deg, #061222, #0b1f38);
+  border-bottom: 1px solid rgba(138, 182, 232, 0.24);
   border-radius: 0 0 28px 28px;
 }
 .progres-main {
   max-width: 440px;
   width: 100%;
-  margin: -72px auto 0;
+  margin: -80px auto 0;
   padding: 0 16px;
   position: relative;
   z-index: 2;
@@ -209,11 +209,11 @@
   width: 100%;
 }
 .progres-brand-card {
-  background: #1a222d;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #102033;
+  border: 1px solid rgba(138, 182, 232, 0.28);
   border-radius: 18px;
-  padding: 18px 20px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  padding: 15px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44);
   text-align: center;
 }
 .progres-brand-row {
@@ -227,7 +227,7 @@
   letter-spacing: .04em;
   color: #ffffff;
 }
-.progres-brand-text strong span { color: #93c5fd; }
+.progres-brand-text strong span { color: #8ab6e8; }
 .progres-brand-text small {
   display: block;
   font-size: 11.5px;
@@ -235,40 +235,40 @@
   margin-top: 2px;
 }
 .progres-brand-sub {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 9px;
+  padding-top: 9px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 10.5px;
   color: #cbd5e1;
 }
 .progres-title {
   text-align: center;
-  font: 700 22px var(--font-display, 'Figtree', sans-serif);
+  font: 700 21px var(--font-display, 'Figtree', sans-serif);
   color: #ffffff;
-  margin: 22px 0 10px;
+  margin: 16px 0 8px;
 }
 .progres-dash {
   display: block;
-  width: 34px;
-  height: 3.5px;
+  width: 38px;
+  height: 4px;
   border-radius: 999px;
-  background: #60a5fa;
-  margin: 0 auto 20px;
+  background: #3d6fa8;
+  margin: 0 auto 14px;
 }
 .progres-card {
-  background: #171f29;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #0c1828;
+  border: 1px solid rgba(138, 182, 232, 0.2);
   border-radius: 20px;
-  padding: 20px 18px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+  padding: 18px 18px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
 }
 .progres-tabs {
-  background: #10161e !important;
+  background: #07101c !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
   margin-top: 0 !important;
 }
 .progres-tabs button { color: #94a3b8; }
-.progres-tabs button.active { background: linear-gradient(135deg, #0b1f38, #14365c) !important; color: #ffffff !important; border: 1px solid rgba(147, 197, 253, 0.3) !important; }
+.progres-tabs button.active { background: linear-gradient(135deg, #194270, #123154) !important; color: #ffffff !important; border: 1px solid rgba(138, 182, 232, 0.36) !important; }
 .progres-form { display: grid; gap: 14px; }
 .p-field label {
   display: block;
@@ -327,36 +327,52 @@
 }
 .p-submit {
   width: 100%;
-  height: 48px;
-  border: 1px solid rgba(147, 197, 253, 0.3);
+  height: 46px;
+  border: 1px solid rgba(138, 182, 232, 0.36);
   border-radius: 999px;
   margin-top: 4px;
-  background: linear-gradient(120deg, #0b1f38, #14365c);
+  background: linear-gradient(120deg, #194270, #123154);
   color: #ffffff;
   font: 700 14.5px var(--font-display, 'Figtree', sans-serif);
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(11, 31, 56, 0.36);
-  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: 0 10px 24px rgba(18, 49, 84, 0.36);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
-.p-submit:hover { transform: translateY(-1px); background: linear-gradient(120deg, #14365c, #1b4f8a); box-shadow: 0 14px 28px rgba(11, 31, 56, 0.48); }
+.p-submit:hover { transform: translateY(-1px); background: linear-gradient(120deg, #21528a, #194270); box-shadow: 0 14px 28px rgba(18, 49, 84, 0.48); }
 .progres-demos { margin-top: 14px; justify-content: center; color: #94a3b8; }
 .progres-demos button { background: #10161e; border-color: rgba(255, 255, 255, 0.14); color: #e2e8f0; }
-.progres-foot-link { color: #94a3b8; margin-top: 14px; text-align: center; font-size: 12.5px; }
-.progres-foot-link button { background: none; border: 0; color: #93c5fd; font-weight: 700; cursor: pointer; }
+.progres-foot-link { color: #94a3b8; margin-top: 12px; text-align: center; font-size: 12.5px; }
+.progres-foot-link button { background: none; border: 0; color: #8ab6e8; font-weight: 700; cursor: pointer; }
 .progres-info { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); color: #fde68a; }
-.progres-copy { text-align: center; font-size: 11px; color: #64748b; margin-top: 22px; }
+.progres-copy { text-align: center; font-size: 11px; color: #64748b; margin-top: 16px; }
 
 /* Mode clair explicite sur la page PROGRES */
-:root[data-theme="light"] .progres-body { background: #f3f6fa !important; color: #0b1f38; }
+:root[data-theme="light"] .progres-body { background: #eef2f7 !important; color: #061222; }
+:root[data-theme="light"] .progres-brand-card {
+  background: #ffffff;
+  border: 1px solid #d4deea;
+  box-shadow: 0 18px 40px rgba(6, 18, 34, 0.14);
+}
+:root[data-theme="light"] .progres-brand-row img {
+  background: linear-gradient(135deg, #061222, #0b1f38);
+  border-radius: 12px;
+  padding: 6px;
+  width: 46px;
+  height: 46px;
+}
+:root[data-theme="light"] .progres-brand-text strong { color: #061222; }
+:root[data-theme="light"] .progres-brand-text strong span { color: #194270; }
+:root[data-theme="light"] .progres-brand-text small { color: #526477; }
+:root[data-theme="light"] .progres-brand-sub { color: #526477; border-top-color: #e2e8f0; }
 :root[data-theme="light"] .progres-header { background: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; }
-:root[data-theme="light"] .progres-header .outline { background: #ffffff; color: #0b1f38; border-color: #cbd5e1; }
-:root[data-theme="light"] .progres-title { color: #0b1f38; }
-:root[data-theme="light"] .progres-dash { background: #0b1f38; }
-:root[data-theme="light"] .progres-foot-link button { color: #0b1f38; }
-:root[data-theme="light"] .progres-card { background: #ffffff; border-color: #e2e8f0; box-shadow: 0 18px 42px rgba(11, 31, 56, 0.08); }
-:root[data-theme="light"] .progres-tabs { background: #f1f5f9 !important; border-color: #e2e8f0 !important; }
+:root[data-theme="light"] .progres-header .outline { background: #ffffff; color: #061222; border-color: #cbd5e1; }
+:root[data-theme="light"] .progres-title { color: #061222; }
+:root[data-theme="light"] .progres-dash { background: #194270; }
+:root[data-theme="light"] .progres-foot-link button { color: #194270; }
+:root[data-theme="light"] .progres-card { background: #ffffff; border-color: #d4deea; box-shadow: 0 18px 42px rgba(6, 18, 34, 0.08); }
+:root[data-theme="light"] .progres-tabs { background: #e8eef6 !important; border-color: #d4deea !important; }
 :root[data-theme="light"] .progres-tabs button { color: #475569; }
-:root[data-theme="light"] .progres-tabs button.active { background: #0b1f38 !important; color: #ffffff !important; border-color: #0b1f38 !important; }
+:root[data-theme="light"] .progres-tabs button.active { background: linear-gradient(135deg, #194270, #123154) !important; color: #ffffff !important; border-color: #123154 !important; }
 :root[data-theme="light"] .p-field label { color: #334155; }
 :root[data-theme="light"] .p-pill { background: #f8fafc; border-color: #cbd5e1; }
 :root[data-theme="light"] .p-pill input, :root[data-theme="light"] .p-pill select { color: #0f2a47; }
@@ -471,10 +487,10 @@
 .ct-icon-sun { stroke: #f59e0b !important; }
 
 [data-theme="dark"] .ct-lang button[aria-pressed="true"] {
-  background: linear-gradient(120deg, #0b1f38, #14365c);
+  background: linear-gradient(120deg, #194270, #123154);
   color: #ffffff;
-  border: 1px solid rgba(147, 197, 253, 0.3);
-  box-shadow: 0 3px 12px rgba(11, 31, 56, 0.35);
+  border: 1px solid rgba(138, 182, 232, 0.36);
+  box-shadow: 0 3px 12px rgba(18, 49, 84, 0.38);
 }
 [data-theme="dark"] .ct-icon-globe { stroke: #93c5fd; }
 
@@ -548,17 +564,17 @@ html[data-theme="dark"] {
   --q-good-soft: #10243d;
   --q-dark: #0e1a28;
 
-  --d-bg: #07111e;
-  --d-card: #0f1d2e;
-  --d-line: #23374d;
-  --d-line-soft: #1a2b3d;
-  --d-tray: #16283c;
+  --d-bg: #040b14;
+  --d-card: #0c1828;
+  --d-line: #21344c;
+  --d-line-soft: #152436;
+  --d-tray: #122236;
   --d-ink: #eaf1f8;
   --d-text: #c8d5e3;
   --d-muted: #8fa4ba;
   --d-faint: #6c8299;
-  --d-dark: #0b1f38;
-  --d-dark-2: #14365c;
+  --d-dark: #194270;
+  --d-dark-2: #8ab6e8;
   --d-good: #60a5fa;
   --d-good-bg: #10243d;
   --d-bad: #f87171;
@@ -585,7 +601,7 @@ html[data-theme="dark"] {
   --umx-line: #23374d;
   --umx-bg: #122132;
   --umx-soft: #16283c;
-  --umx-accent: #14365c;
+  --umx-accent: #194270;
   --umx-blue: #58a6ff;
 
   --ct-pref-bg: #122132;
@@ -735,8 +751,8 @@ html[data-theme="dark"] .offer-actions {
 }
 
 html[data-theme="dark"] .tab.active {
-  background: #0b1f38 !important;
-  border-color: rgba(147, 197, 253, 0.35) !important;
+  background: #194270 !important;
+  border-color: rgba(138, 182, 232, 0.36) !important;
   color: #ffffff !important;
 }
 
@@ -841,13 +857,13 @@ html[data-theme="dark"] .field textarea:focus {
 }
 
 html[data-theme="dark"] .signin-submit {
-  background: linear-gradient(135deg, #0b1f38, #14365c) !important;
-  border: 1px solid rgba(147, 197, 253, 0.32) !important;
+  background: linear-gradient(135deg, #194270, #123154) !important;
+  border: 1px solid rgba(138, 182, 232, 0.36) !important;
   color: #ffffff !important;
 }
 
 html[data-theme="dark"] .signin-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #14365c, #1b4f8a) !important;
+  background: linear-gradient(135deg, #21528a, #194270) !important;
 }
 
 /* Espaces Étudiant / Entreprise / Université (dashboard-pro overrides) */
@@ -890,9 +906,9 @@ html[data-theme="dark"] .d-user {
 }
 
 html[data-theme="dark"] .d-user > span {
-  background: #0b1f38 !important;
+  background: #194270 !important;
   color: #ffffff !important;
-  border: 1px solid rgba(147, 197, 253, 0.32);
+  border: 1px solid rgba(138, 182, 232, 0.36);
 }
 
 html[data-theme="dark"] .space-switch a,
@@ -906,8 +922,8 @@ html[data-theme="dark"] body .space-switch a.active,
 html[data-theme="dark"] body .rail .space-switch a.active,
 html[data-theme="dark"] body .role-switch a.active,
 html[data-theme="dark"] body .header nav[data-campus-navigation] a[aria-current="page"] {
-  background: linear-gradient(135deg, #0b1f38, #14365c) !important;
-  border-color: rgba(147, 197, 253, 0.32) !important;
+  background: linear-gradient(135deg, #194270, #123154) !important;
+  border-color: rgba(138, 182, 232, 0.36) !important;
   color: #ffffff !important;
 }
 
@@ -999,13 +1015,13 @@ html[data-theme="dark"] body .chart-col.is-active i {
 }
 
 html[data-theme="dark"] .chart-col .d-tip {
-  background: #0b1f38 !important;
-  border: 1px solid rgba(147, 197, 253, 0.3);
+  background: #194270 !important;
+  border: 1px solid rgba(138, 182, 232, 0.36);
   color: #ffffff !important;
 }
 
 html[data-theme="dark"] .chart-col .d-tip::after {
-  background: #0b1f38 !important;
+  background: #194270 !important;
 }
 
 html[data-theme="dark"] body .pipeline .bar,
@@ -1050,14 +1066,14 @@ html[data-theme="dark"] body .dialog-skills span {
 
 html[data-theme="dark"] body .btn.primary,
 html[data-theme="dark"] body .button.primary {
-  background: linear-gradient(135deg, #0b1f38, #14365c) !important;
-  border-color: rgba(147, 197, 253, 0.32) !important;
+  background: linear-gradient(135deg, #194270, #123154) !important;
+  border-color: rgba(138, 182, 232, 0.36) !important;
   color: #ffffff !important;
 }
 
 html[data-theme="dark"] body .btn.primary:hover,
 html[data-theme="dark"] body .button.primary:hover {
-  background: linear-gradient(135deg, #14365c, #1b4f8a) !important;
+  background: linear-gradient(135deg, #21528a, #194270) !important;
 }
 
 html[data-theme="dark"] body .btn.light,
@@ -1089,8 +1105,8 @@ html[data-theme="dark"] .umx-tabbar-dock {
 }
 
 html[data-theme="dark"] .umx-fab-main {
-  background: linear-gradient(135deg, #0b1f38, #14365c) !important;
-  border: 1px solid rgba(147, 197, 253, 0.32);
+  background: linear-gradient(135deg, #21528a, #194270) !important;
+  border: 2px solid rgba(255, 255, 255, 0.38);
   color: #ffffff !important;
 }
 

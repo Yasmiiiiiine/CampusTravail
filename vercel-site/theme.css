@@ -139,10 +139,29 @@ th { color: #6b7c8c; }
   text-shadow: 0 4px 28px rgba(0, 0, 0, .45);
 }
 .hero-stage .hero-copy > p { color: #d3e2ef; text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
-.hero-stage .eyebrow { color: #93c5fd; }
+.hero-stage .eyebrow { color: #7cb5ff; }
 .hero-stage .hero-proof { color: #b9cbdb; }
-.hero-stage .button.text { color: #fff; }
-.hero-stage .button.text:hover { color: #93c5fd; }
+.hero-stage .button.primary {
+  background: linear-gradient(135deg, #1e4b7e, #15365e);
+  border: 1px solid rgba(138, 182, 232, .42);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(18, 49, 84, .46);
+}
+.hero-stage .button.primary:hover {
+  background: linear-gradient(135deg, #265c99, #1b4475);
+  box-shadow: 0 16px 32px rgba(25, 66, 112, .56);
+}
+.hero-stage .button.text {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .28);
+  padding: 13px 18px;
+}
+.hero-stage .button.text:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(147, 197, 253, .5);
+}
 .hero-stage .hero-card { box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
 
 .hero-stage .hero-card { background: rgba(255, 255, 255, .96); border-color: rgba(255, 255, 255, .9); }
