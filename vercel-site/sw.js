@@ -1,5 +1,5 @@
 /* Service Worker minimal pour rendre Campus Travail installable en PWA. */
-const CACHE = 'campus-travail-v2';
+const CACHE = 'campus-travail-v3';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

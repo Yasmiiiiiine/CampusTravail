@@ -12,7 +12,7 @@
   padding: 36px 40px;
   min-width: min(340px, 100%);
   border-radius: 28px;
-  background: radial-gradient(circle at 50% 42%, rgba(20, 184, 166, 0.16), rgba(10, 26, 46, 0.72) 68%);
+  background: radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.16), rgba(10, 26, 46, 0.72) 68%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 28px 65px rgba(4, 12, 24, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(14px);
@@ -23,7 +23,7 @@
   width: 248px;
   height: 248px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 72%, rgba(251, 146, 60, 0.34) 0%, rgba(253, 224, 71, 0.16) 28%, rgba(45, 212, 191, 0.22) 56%, transparent 76%);
+  background: radial-gradient(circle at 50% 72%, rgba(251, 146, 60, 0.34) 0%, rgba(253, 224, 71, 0.16) 28%, rgba(147, 197, 253, 0.22) 56%, transparent 76%);
   filter: blur(18px);
   pointer-events: none;
   animation: hePulse 5.5s ease-in-out infinite alternate;
@@ -34,8 +34,8 @@
   height: 238px;
   top: 26px;
   border-radius: 50%;
-  border: 1px solid rgba(45, 212, 191, 0.25);
-  box-shadow: 0 0 36px rgba(20, 184, 166, 0.18);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  box-shadow: 0 0 36px rgba(59, 130, 246, 0.18);
   pointer-events: none;
 }
 .he-icon {
@@ -54,7 +54,7 @@
   letter-spacing: 0.16em;
   color: #f8fafc;
 }
-.he-caption b { color: #2dd4bf; }
+.he-caption b { color: #93c5fd; }
 .he-sub {
   position: relative;
   z-index: 1;
@@ -113,16 +113,16 @@
   justify-content: center;
   padding: 10px 18px;
   border-radius: 10px;
-  background: linear-gradient(120deg, #1b4f8a, #14b8a6);
+  background: linear-gradient(120deg, #1b4f8a, #14365c);
   color: #ffffff;
   font: 700 13px var(--font-ui, 'Figtree', sans-serif);
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .hero-explore-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(20, 184, 166, 0.4);
+  box-shadow: 0 12px 26px rgba(59, 130, 246, 0.4);
 }
 .hs-head {
   display: flex;
@@ -160,7 +160,7 @@
 }
 .hs-row:hover {
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: rgba(147, 197, 253, 0.45);
 }
 .hs-row b { display: block; font-size: 13.5px; color: #f8fafc; }
 .hs-row small { display: block; font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
@@ -169,8 +169,8 @@
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 99px;
-  background: rgba(20, 184, 166, 0.16);
-  color: #5eead4;
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
   white-space: nowrap;
 }
 
@@ -179,7 +179,7 @@
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 22% 85%, rgba(245, 158, 11, 0.16), transparent 44%),
-              radial-gradient(circle at 82% 20%, rgba(20, 184, 166, 0.15), transparent 48%),
+              radial-gradient(circle at 82% 20%, rgba(59, 130, 246, 0.15), transparent 48%),
               linear-gradient(155deg, #09192e 0%, #0f2744 52%, #133154 100%);
   color: #f8fafc;
   padding: 86px max(calc((100% - 1140px) / 2), 5%);
@@ -192,7 +192,7 @@
     radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 100%),
     radial-gradient(1.5px 1.5px at 28% 42%, rgba(251,191,36,.45) 50%, transparent 100%),
     radial-gradient(1.2px 1.2px at 46% 14%, rgba(255,255,255,.45) 50%, transparent 100%),
-    radial-gradient(1.6px 1.6px at 67% 28%, rgba(45,212,191,.5) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 67% 28%, rgba(147, 197, 253,.5) 50%, transparent 100%),
     radial-gradient(1.2px 1.2px at 84% 16%, rgba(255,255,255,.5) 50%, transparent 100%),
     radial-gradient(1.4px 1.4px at 91% 62%, rgba(251,191,36,.4) 50%, transparent 100%);
   animation: starsDrift 18s linear infinite alternate;
@@ -225,7 +225,7 @@
 }
 .video-pillars-copy h2 em {
   font-style: normal;
-  background: linear-gradient(120deg, #fbbf24, #f59e0b 55%, #2dd4bf);
+  background: linear-gradient(120deg, #fbbf24, #f59e0b 55%, #93c5fd);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -301,7 +301,7 @@
 .video-window {
   position: relative;
   background:
-    radial-gradient(rgba(45, 212, 191, 0.18) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(rgba(147, 197, 253, 0.18) 1px, transparent 1px) 0 0 / 18px 18px,
     radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.22), transparent 52%),
     radial-gradient(circle at 18% 86%, rgba(245, 158, 11, 0.16), transparent 52%),
     rgba(8, 22, 40, 0.82);
@@ -310,7 +310,7 @@
   border-radius: 22px;
   box-shadow:
     0 28px 70px rgba(3, 10, 22, 0.58),
-    0 0 36px rgba(45, 212, 191, 0.14),
+    0 0 36px rgba(147, 197, 253, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(56, 189, 248, 0.28);
   overflow: hidden;
@@ -324,7 +324,7 @@
   bottom: -24px;
   border-radius: 50%;
   border: 2px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 28px rgba(45, 212, 191, 0.45), inset 0 0 22px rgba(56, 189, 248, 0.28);
+  box-shadow: 0 0 28px rgba(147, 197, 253, 0.45), inset 0 0 22px rgba(56, 189, 248, 0.28);
   transform: rotate(-14deg);
   pointer-events: none;
   animation: orbitGlow 7s ease-in-out infinite alternate;
@@ -354,7 +354,7 @@
   background: rgba(15, 39, 68, 0.85);
   padding: 4px 12px;
   border-radius: 99px;
-  border: 1px solid rgba(45, 212, 191, 0.28);
+  border: 1px solid rgba(147, 197, 253, 0.28);
   font-size: 11px;
   color: #bae6fd;
   font-weight: 600;
@@ -379,8 +379,8 @@
   transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
 .vw-row:hover {
-  border-color: rgba(45, 212, 191, 0.55);
-  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.16);
+  border-color: rgba(147, 197, 253, 0.55);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.16);
   transform: translateY(-1px);
 }
 .vw-row b { font-size: 13px; color: #f8fafc; display: block; }
@@ -403,10 +403,10 @@
   transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 .vw-badge.ok {
-  background: rgba(20, 184, 166, 0.12);
-  color: #5eead4;
-  border-color: rgba(45, 212, 191, 0.28);
-  box-shadow: inset 2px 0 0 #14b8a6;
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.28);
+  box-shadow: inset 2px 0 0 #60a5fa;
 }
 .vw-badge.wait {
   background: rgba(224, 169, 59, 0.12);
@@ -428,9 +428,9 @@
   box-shadow: none;
 }
 .feed-item .vw-badge.ok {
-  background: rgba(13, 148, 136, 0.12);
-  color: #0d9488;
-  border-color: rgba(13, 148, 136, 0.25);
+  background: rgba(11, 31, 56, 0.12);
+  color: #0b1f38;
+  border-color: rgba(11, 31, 56, 0.25);
 }
 .feed-item .vw-badge.wait {
   background: rgba(224, 169, 59, 0.15);
@@ -448,9 +448,9 @@
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 8px;
-  background: rgba(20, 184, 166, 0.16);
-  color: #5eead4;
-  border: 1px solid rgba(45, 212, 191, 0.32);
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.32);
 }
 .vw-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
 .vw-slot {
@@ -489,9 +489,9 @@
   transition: border-color .18s ease, background .18s ease, color .18s ease;
 }
 .pql-btn:hover {
-  border-color: rgba(45, 212, 191, 0.5);
-  background: rgba(20, 184, 166, 0.12);
-  color: #5eead4;
+  border-color: rgba(147, 197, 253, 0.5);
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
 }
 
 /* ---- Section 2 : Partout en Algérie + 5 candidatures max ---- */
@@ -519,7 +519,7 @@
   display: block;
 }
 .dz-outline {
-  fill: rgba(20, 184, 166, 0.08);
+  fill: rgba(59, 130, 246, 0.08);
   stroke: #fbbf24;
   stroke-width: 2.2;
   stroke-linejoin: round;
@@ -543,7 +543,7 @@
   stroke-width: 1.5;
   opacity: 0;
 }
-.dz-city.active .dz-city-dot { fill: #2dd4bf; }
+.dz-city.active .dz-city-dot { fill: #93c5fd; }
 .dz-city.active .dz-city-pulse {
   animation: cityPing 1.8s ease-out infinite;
 }
@@ -672,7 +672,7 @@
 [data-theme="dark"] .quota-box { background: #112238; border-color: #223854; }
 [data-theme="dark"] .quota-dot { background: #172b45; border-color: #334e70; color: #94a3b8; }
 [data-theme="dark"] .feed-item { background: #112238; border-color: #223854; }
-[data-theme="dark"] .feed-item .vw-badge.ok { background: rgba(20, 184, 166, 0.14); color: #5eead4; border-color: rgba(45, 212, 191, 0.3); }
+[data-theme="dark"] .feed-item .vw-badge.ok { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border-color: rgba(147, 197, 253, 0.3); }
 [data-theme="dark"] .feed-item .vw-badge.wait { background: rgba(224, 169, 59, 0.16); color: #f6c967; border-color: rgba(224, 169, 59, 0.32); }
 [data-theme="dark"] .feed-item .vw-badge.new { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
 [data-theme="dark"] .algeria-copy h2, [data-theme="dark"] .quota-head b, [data-theme="dark"] .feed-item b { color: #f8fafc; }

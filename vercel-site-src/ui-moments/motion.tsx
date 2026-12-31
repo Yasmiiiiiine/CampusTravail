@@ -122,7 +122,7 @@ export function TiltCard({ title = "CARTE ÉTUDIANT", footer = "•••• 202
 }
 
 /* ───────── V2-11 · Cover Flow ───────── */
-const COVERS = ["linear-gradient(135deg,#1b4f8a,#16a895)", "linear-gradient(135deg,#d99c27,#e0603e)", "linear-gradient(135deg,#102d4b,#3a7bd5)", "linear-gradient(135deg,#16a895,#8ed7c6)"];
+const COVERS = ["linear-gradient(135deg,#1b4f8a,#0b1f38)", "linear-gradient(135deg,#d99c27,#e0603e)", "linear-gradient(135deg,#102d4b,#3a7bd5)", "linear-gradient(135deg,#14365c,#93c5fd)"];
 export function CoverFlow({ items = ["Université", "Entreprise", "Étudiant", "Emploi"], covers = COVERS, onSelect }: { items?: string[]; covers?: string[]; onSelect?: (index: number) => void }) {
   const [center, setCenter] = useState(1);
   const go = (i: number) => { const n = clamp(i, 0, items.length - 1); setCenter(n); onSelect?.(n); };

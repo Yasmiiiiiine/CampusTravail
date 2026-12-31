@@ -3,7 +3,7 @@
 :root {
   --navy: #1c1917;
   --blue: #0f172a;
-  --teal: #059669;
+  --teal: #0b1f38;
   --gold: #d97706;
   --bg: #f5f5f4;
   --ink: #292524;
@@ -292,9 +292,9 @@ a:focus-visible {
   box-shadow: none;
 }
 .rail .step-btn.done .n {
-  color: #047857;
-  background: #ecfdf5;
-  border-color: #a7f3d0;
+  color: #0b1f38;
+  background: #e4ecf6;
+  border-color: #b8cde6;
 }
 .rail .rail-note {
   color: #57534e;
@@ -511,14 +511,14 @@ tbody tr:hover { background: #fafaf9; }
 .badge.good,
 .status.accepted,
 .status.hired {
-  color: #047857;
-  background: #ecfdf5;
-  border-color: #a7f3d0;
+  color: #0b1f38;
+  background: #e4ecf6;
+  border-color: #b8cde6;
 }
 .badge.verified {
-  color: #047857;
-  background: #ecfdf5;
-  border-color: #a7f3d0;
+  color: #0b1f38;
+  background: #e4ecf6;
+  border-color: #b8cde6;
 }
 .status.interview {
   color: #b45309;
@@ -551,7 +551,7 @@ tbody tr:hover { background: #fafaf9; }
 .candidate-meta,
 .offer-card p { color: #57534e; font-size: 12px; }
 .candidate-foot { border-color: #e7e5e4; }
-.match { color: #047857; font-size: 12px; }
+.match { color: #0b1f38; font-size: 12px; }
 .offer-card { padding: 14px; }
 .pipeline-column { background: #f5f5f4; border: 1px solid #e7e5e4; border-radius: 10px; }
 .application-card { padding: 10px; }
@@ -559,7 +559,7 @@ tbody tr:hover { background: #fafaf9; }
 .analytics-meter,
 .degree-track { background: #e7e5e4; }
 .pipeline-track i,
-.analytics-meter > span { background: #059669; }
+.analytics-meter > span { background: #0b1f38; }
 .chart { background: #ffffff; background-image: none; }
 .chart-col i { background: #0ea5e9; }
 .chart-legend i { background: #0ea5e9; }
@@ -712,7 +712,7 @@ tbody tr:hover { background: #fafaf9; }
 .analytics-meter { height: 8px; border-radius: 10px; }
 .analytics-meter > span { border-radius: 10px; }
 .analytics-legend { color: #57534e; font-size: 11px; }
-.legend-verified { background: #059669; }
+.legend-verified { background: #0b1f38; }
 .legend-pending { background: #d6d3d1; }
 .degree-list { gap: 9px; margin-top: 12px; }
 .degree-row { color: #57534e; font-size: 12px; }

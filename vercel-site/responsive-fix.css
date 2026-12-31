@@ -30,7 +30,7 @@ body {
 /* Tap réactif : pas de délai ni de zoom au double-toucher sur les contrôles */
 a, button, [role="button"], .xtab, .nav-item, .step-btn, .pillar-btn, input, select, label {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(20, 184, 166, .18);
+  -webkit-tap-highlight-color: rgba(20, 54, 92, .22);
 }
 /* Les zones à défilement horizontal ne bloquent pas le défilement vertical */
 .xtabs, .table-wrap, .role-switch, .space-switch, .sidebar nav[data-campus-navigation], .steps {

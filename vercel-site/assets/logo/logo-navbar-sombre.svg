@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" width="260" height="48" role="img" aria-label="Campus Travail">
 <title>Campus Travail</title>
-<rect x="2" y="2" width="44" height="44" rx="12" fill="#16385E" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect x="2" y="2" width="44" height="44" rx="12" fill="#16385E" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.5"/>
 <g transform="translate(24 25) scale(0.072) translate(-260 -245)" fill="#EEF3F9">
 <path d="M116 462 C115 318 117 195 126 108 C156 175 182 308 192 462 Z"/>
 <path d="M214 462 C216 290 232 135 260 24 C288 135 304 290 306 462 Z"/>

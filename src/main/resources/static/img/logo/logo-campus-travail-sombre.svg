@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 580" width="512" height="580" role="img" aria-label="Campus Travail">
 <title>Campus Travail</title>
 <circle cx="256" cy="230" r="206" fill="none" stroke="#E2E8F0" stroke-width="10"/>
-<circle cx="256" cy="230" r="192" fill="none" stroke="#2DD4BF" stroke-width="3.5"/>
+<circle cx="256" cy="230" r="192" fill="none" stroke="#60A5FA" stroke-width="3.5"/>
 <g transform="translate(256 238) scale(0.62) translate(-260 -245)" fill="#EEF3F9">
 <path d="M116 462 C115 318 117 195 126 108 C156 175 182 308 192 462 Z"/>
 <path d="M214 462 C216 290 232 135 260 24 C288 135 304 290 306 462 Z"/>
@@ -12,6 +12,6 @@
 <path d="M260 418 C269 435 270 451 260 466 C250 451 251 435 260 418 Z" fill="#F97316"/>
 </g>
 <text x="256" y="510" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#F8FAFC">Campus <tspan fill="#FBBF24">Travail</tspan></text>
-<path d="M120 540 H238 M274 540 H392" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M120 540 H238 M274 540 H392" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M256 532 L264 540 L256 548 L248 540 Z" fill="#F59E0B"/>
 </svg>

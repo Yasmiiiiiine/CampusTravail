@@ -157,7 +157,7 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --navy: #e6eef7;
   --blue: #58a6ff;
-  --teal: #2dd4bf;
+  --teal: #93c5fd;
   --gold: #f5b942;
   --bg: #0b1623;
   --white: #122132;
@@ -172,7 +172,7 @@ html[data-theme="dark"] {
   --ct-pref-border: #273d55;
   --ct-pref-ink: #eaf1f8;
   --ct-pref-muted: #93a8be;
-  --ct-pref-accent: #2dd4bf;
+  --ct-pref-accent: #93c5fd;
 }
 
 html[data-theme="dark"] body {
@@ -187,9 +187,9 @@ html[data-theme="dark"] .top {
 
 html[data-theme="dark"] .demo,
 html[data-theme="dark"] .demo-banner {
-  background: #102a2c;
-  color: #5eead4;
-  border-color: #2dd4bf;
+  background: #10243d;
+  color: #93c5fd;
+  border-color: #60a5fa;
 }
 
 html[data-theme="dark"] .notice {
@@ -209,8 +209,8 @@ html[data-theme="dark"] .document-card {
 }
 
 html[data-theme="dark"] .selected-offer {
-  background: #122d34;
-  border-color: #246361;
+  background: #122946;
+  border-color: rgba(147, 197, 253, 0.38);
 }
 
 html[data-theme="dark"] input,
@@ -224,17 +224,18 @@ html[data-theme="dark"] textarea {
 html[data-theme="dark"] input:focus,
 html[data-theme="dark"] select:focus,
 html[data-theme="dark"] textarea:focus {
-  border-color: #2dd4bf;
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
 }
 
 html[data-theme="dark"] button:not(.ct-theme-btn):not(.button-light):not(.secondary) {
-  background: #2dd4bf;
-  color: #071923;
+  background: linear-gradient(135deg, #0b1f38, #14365c);
+  border: 1px solid rgba(147, 197, 253, 0.32);
+  color: #ffffff;
 }
 
 html[data-theme="dark"] button:not(.ct-theme-btn):not(.button-light):not(.secondary):hover {
-  background: #5eead4;
+  background: linear-gradient(135deg, #14365c, #1b4f8a);
 }
 
 html[data-theme="dark"] .ct-lang button {
@@ -286,8 +287,8 @@ html[data-theme="dark"] .status-pill.gold {
 }
 
 html[data-theme="dark"] .status-pill.good {
-  background: #12332a;
-  color: #5eead4;
+  background: #10243d;
+  color: #93c5fd;
 }
 
 html[data-theme="dark"] .academic-lock,
@@ -320,7 +321,7 @@ html[data-theme="dark"] .wizard-footer {
 
 html[data-theme="dark"] .avatar {
   background: #183247;
-  color: #5eead4;
+  color: #93c5fd;
 }
 
 html[data-theme="dark"] .document-icon {
@@ -333,8 +334,8 @@ html[data-theme="dark"] .status-applied { background: #1c2d40; color: #cbd8e6; }
 html[data-theme="dark"] .status-under-review { background: #18314f; color: #93c5fd; }
 html[data-theme="dark"] .status-admitted { background: #262248; color: #c4b5fd; }
 html[data-theme="dark"] .status-interview-scheduled { background: #362811; color: #fcd34d; }
-html[data-theme="dark"] .status-interview-done { background: #12332a; color: #6ee7b7; }
-html[data-theme="dark"] .status-employed { background: #113a26; color: #6ee7b7; }
+html[data-theme="dark"] .status-interview-done { background: #10243d; color: #93c5fd; }
+html[data-theme="dark"] .status-employed { background: #122946; color: #93c5fd; }
 html[data-theme="dark"] .status-waitlist { background: #2d1e42; color: #d8b4fe; }
 html[data-theme="dark"] .status-rejected { background: #3b191d; color: #fca5a5; }
 html[data-theme="dark"] .status-withdrawn { background: #1f2937; color: #9ca3af; }

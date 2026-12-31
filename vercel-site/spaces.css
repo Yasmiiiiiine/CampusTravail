@@ -2,7 +2,7 @@
 :root {
   --campus-glass: rgba(255, 255, 255, 0.055);
   --campus-glass-hover: rgba(255, 255, 255, 0.095);
-  --campus-glass-active: rgba(20, 184, 166, 0.19);
+  --campus-glass-active: rgba(59, 130, 246, 0.22);
   --campus-glass-border: rgba(255, 255, 255, 0.12);
   --campus-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --campus-nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -31,20 +31,20 @@
 .sidebar .nav-item.active {
   color: #fff;
   background: linear-gradient(110deg, var(--campus-glass-active), rgba(255, 255, 255, 0.055));
-  border-color: rgba(77, 216, 200, 0.28);
+  border-color: rgba(147, 197, 253, 0.28);
   box-shadow: var(--campus-glass-shadow), 0 8px 24px rgba(2, 15, 29, 0.12);
 }
 .sidebar .nav-item.active i {
-  color: #76e2d5;
-  background: rgba(20, 184, 166, 0.17);
-  border-color: rgba(77, 216, 200, 0.4);
+  color: #93c5fd;
+  background: rgba(20, 54, 92, 0.17);
+  border-color: rgba(147, 197, 253, 0.4);
 }
 .sidebar .nav-item:focus-visible,
 .header nav[data-campus-navigation] a:focus-visible,
 .role-switch a:focus-visible,
 .space-switch a:focus-visible,
 #steps .step-btn:focus-visible {
-  outline: 2px solid #72e0d3;
+  outline: 2px solid #93c5fd;
   outline-offset: 3px;
 }
 
@@ -80,9 +80,9 @@
   background: rgba(15, 42, 71, 0.045);
 }
 .header nav[data-campus-navigation] a[aria-current="page"] {
-  color: #08796d;
-  background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(255, 255, 255, 0.8));
-  border-color: rgba(20, 184, 166, 0.22);
+  color: #0b1f38;
+  background: linear-gradient(135deg, rgba(20, 54, 92, 0.15), rgba(255, 255, 255, 0.8));
+  border-color: rgba(20, 54, 92, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 5px 16px rgba(15, 42, 71, 0.06);
 }
 
@@ -132,9 +132,9 @@
 }
 .role-switch a.active,
 .space-switch a.active {
-  color: #8be8de;
+  color: #93c5fd;
   background: var(--campus-glass-active);
-  border-color: rgba(77, 216, 200, 0.35);
+  border-color: rgba(147, 197, 253, 0.35);
   box-shadow: var(--campus-glass-shadow);
 }
 .space-switch {
@@ -149,14 +149,14 @@
   border-color: rgba(15, 42, 71, 0.11);
 }
 .space-switch a:hover {
-  color: #0d766d;
-  background: rgba(20, 184, 166, 0.08);
-  border-color: rgba(20, 184, 166, 0.2);
+  color: #0b1f38;
+  background: rgba(20, 54, 92, 0.08);
+  border-color: rgba(20, 54, 92, 0.2);
 }
 .space-switch a.active {
-  color: #08796d;
-  background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(255, 255, 255, 0.8));
-  border-color: rgba(20, 184, 166, 0.25);
+  color: #0b1f38;
+  background: linear-gradient(135deg, rgba(20, 54, 92, 0.16), rgba(255, 255, 255, 0.8));
+  border-color: rgba(20, 54, 92, 0.25);
 }
 
 /* Étapes du dossier : état courant lisible et fond translucide. */
@@ -171,17 +171,17 @@
 }
 #steps .step-btn.active {
   color: var(--navy);
-  background: linear-gradient(120deg, rgba(20, 184, 166, 0.14), rgba(255, 255, 255, 0.75));
-  border-color: rgba(20, 184, 166, 0.2);
+  background: linear-gradient(120deg, rgba(20, 54, 92, 0.14), rgba(255, 255, 255, 0.75));
+  border-color: rgba(20, 54, 92, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 42, 71, 0.05);
 }
 #steps .step-btn.active .n {
-  color: #075d55;
-  background: linear-gradient(135deg, #72e0d3, #b7f2e9);
-  border-color: rgba(20, 184, 166, 0.45);
-  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.18);
+  color: #0b1f38;
+  background: linear-gradient(135deg, #93c5fd, #d6e3f2);
+  border-color: rgba(20, 54, 92, 0.45);
+  box-shadow: 0 4px 12px rgba(20, 54, 92, 0.18);
 }
-#steps .step-btn.done .n { background: #e5f8f3; }
+#steps .step-btn.done .n { background: #e4ecf6; }
 
 @media (max-width: 760px) {
   .role-switch { flex-wrap: nowrap; overflow-x: auto; margin: 8px 0 2px; padding: 7px; }
@@ -214,7 +214,7 @@
   padding: 16px;
   border: 1px solid rgba(15, 42, 71, 0.08);
   border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(244, 250, 250, 0.9));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(242, 246, 251, 0.9));
   box-shadow: 0 10px 28px rgba(15, 42, 71, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 .metrics-heading,
@@ -239,16 +239,16 @@
 }
 .stats-source,
 .analytics-total {
-  color: #608078;
+  color: #526477;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.055em;
 }
 .stats-source {
   flex: none;
-  border: 1px solid rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(20, 54, 92, 0.16);
   border-radius: 99px;
-  background: rgba(20, 184, 166, 0.07);
+  background: rgba(20, 54, 92, 0.07);
   padding: 6px 9px;
 }
 .university-metrics .stats {
@@ -279,7 +279,7 @@
 }
 .analytics-heading > strong {
   flex: none;
-  color: #08796d;
+  color: #0b1f38;
   font: 600 20px var(--font-display);
 }
 .analytics-meter {
@@ -293,7 +293,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #14b8a6, #75dfd2);
+  background: linear-gradient(90deg, #14365c, #60a5fa);
   transition: width 0.35s var(--campus-nav-ease);
 }
 .analytics-legend {
@@ -313,7 +313,7 @@
   height: 7px;
   border-radius: 50%;
 }
-.legend-verified { background: #14b8a6; }
+.legend-verified { background: #14365c; }
 .legend-pending { background: #d8e2e8; }
 .degree-list {
   display: grid;

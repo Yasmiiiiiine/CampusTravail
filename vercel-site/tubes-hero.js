@@ -12,8 +12,8 @@
  * (npx tsc -p vercel-site-src/tsconfig.json)
  */
 /** Palette de la marque : bleu, turquoise, blanc cassé. */
-const TUBE_COLORS = ["#1B6FD1", "#14B8A6", "#EAF2FA"];
-const LIGHT_COLORS = ["#1B6FD1", "#14B8A6", "#FFFFFF", "#58D0C2"];
+const TUBE_COLORS = ["#1B6FD1", "#14365C", "#EAF2FA"];
+const LIGHT_COLORS = ["#1B6FD1", "#14365C", "#FFFFFF", "#93C5FD"];
 const LIGHT_INTENSITY = 200;
 const CDN_URL = "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js";
 /** Teintes de la marque uniquement : du turquoise (165°) au bleu (250°), lisibles sur fond sombre. */

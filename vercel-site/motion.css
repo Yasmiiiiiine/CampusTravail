@@ -1,10 +1,10 @@
 /* Campus Travail — DESIGN + MOTION (couche visible : gradients animés, verre, parallaxe) */
-:root{--ease:cubic-bezier(.2,.7,.3,1);--grad:linear-gradient(120deg,#1b4f8a,#16a895 60%,#1b4f8a)}
+:root{--ease:cubic-bezier(.2,.7,.3,1);--grad:linear-gradient(120deg,#1b4f8a,#0b1f38 60%,#1b4f8a)}
 
 /* ================= DESIGN : identité renforcée ================= */
 
 /* bandeau démo : dégradé en mouvement */
-.demo-strip,.public-bar{background:linear-gradient(90deg,#e2f7f2,#d9f2ff,#e7f3ff,#e2f7f2);background-size:220% 100%;animation:stripShift 9s linear infinite}
+.demo-strip,.public-bar{background:linear-gradient(90deg,#e4ecf6,#d9f2ff,#e7f3ff,#e4ecf6);background-size:220% 100%;animation:stripShift 9s linear infinite}
 @keyframes stripShift{to{background-position:-220% 0}}
 
 /* logo : pastille en dégradé + rotation au survol */
@@ -13,25 +13,25 @@
 .brand:hover .mark{rotate:-8deg;scale:1.08}
 
 /* titre héro : texte en dégradé */
-.hero h1 span{background:linear-gradient(120deg,#1b4f8a,#16a895);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(120deg,#1b4f8a,#0b1f38);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* bouton principal : dégradé + reflet balayé */
 .button.primary{background:var(--grad);background-size:180% 100%;transition:background-position .5s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
-.button.primary:hover{background-position:100% 0;box-shadow:0 14px 30px #16a89544}
+.button.primary:hover{background-position:100% 0;box-shadow:0 14px 30px #0b1f3844}
 .button.primary{position:relative;overflow:hidden}
 .button.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff55 50%,transparent 60%);translate:-120% 0;transition:translate .7s var(--ease)}
 .button.primary:hover::after{translate:120% 0}
 
 /* héro : halo dégradé animé derrière l'illustration */
-.hero-art::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#16a89533,transparent 60%),radial-gradient(circle at 65% 65%,#1b4f8a2e,transparent 60%);filter:blur(6px);animation:halo 11s ease-in-out infinite alternate;z-index:0}
+.hero-art::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#0b1f3833,transparent 60%),radial-gradient(circle at 65% 65%,#1b4f8a2e,transparent 60%);filter:blur(6px);animation:halo 11s ease-in-out infinite alternate;z-index:0}
 @keyframes halo{from{transform:translate(-24px,-18px) scale(.94)}to{transform:translate(26px,20px) scale(1.08)}}
 .hero-art>*{z-index:1}
 
 /* cartes héro : effet verre */
 .hero-card{background:#ffffffd9;backdrop-filter:blur(14px);border:1px solid #ffffffcc}
 .verified{background:linear-gradient(120deg,#fff5d9,#ffe9b8)}
-.avatar.big{background:linear-gradient(145deg,#24b5a6,#1c5a90)}
-.offer-icon{background:linear-gradient(135deg,#e5f6f4,#d3efec)}
+.avatar.big{background:linear-gradient(145deg,#14365c,#1c5a90)}
+.offer-icon{background:linear-gradient(135deg,#e5f6f4,#d6e3f2)}
 
 /* cartes offres : barre d'accent qui se déploie au survol */
 .offer-card{position:relative;overflow:hidden}
@@ -40,14 +40,14 @@
 .company-mark{background:linear-gradient(135deg,#edf4fa,#e2f0f8)}
 
 /* étapes : icônes en dégradé */
-.step-icon{background:linear-gradient(135deg,#e8f6f4,#d8efec);box-shadow:0 8px 18px #16a89522}
+.step-icon{background:linear-gradient(135deg,#e4ecf6,#d6e3f2);box-shadow:0 8px 18px #0b1f3822}
 
 /* chiffres de confiance : dégradé */
-.trust strong{background:linear-gradient(120deg,#1b4f8a,#16a895);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trust strong{background:linear-gradient(120deg,#1b4f8a,#0b1f38);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* pastilles techniques */
 .chips span{transition:background .25s var(--ease),color .25s var(--ease),translate .25s var(--ease)}
-.profile-float:hover .chips span{background:#e2f4f1;color:#0f7a6a;translate:0 -2px}
+.profile-float:hover .chips span{background:#e2f4f1;color:#0b1f38;translate:0 -2px}
 
 /* barre de progression de scroll */
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100;border-radius:0 3px 3px 0;transition:width .08s linear}
@@ -122,7 +122,7 @@ dialog::backdrop{animation:fadeIn .3s ease}
 .step-btn.active .n,.step-btn.done .n{animation:pop .45s var(--ease)}
 @keyframes pop{0%{scale:.6}60%{scale:1.25}100%{scale:1}}
 .step-btn.done .n{animation:pop .45s var(--ease),doneGlow 2.4s ease-in-out 1s infinite}
-@keyframes doneGlow{0%,100%{box-shadow:0 0 0 0 #14b8a600}50%{box-shadow:0 0 0 4px #14b8a626}}
+@keyframes doneGlow{0%,100%{box-shadow:0 0 0 0 #14365c00}50%{box-shadow:0 0 0 4px #14365c26}}
 
 /* panneaux du dossier (étudiant) : entrée à chaque étape */
 .content .panel{animation:panelUp .55s var(--ease) both}
@@ -179,7 +179,7 @@ tbody tr:hover{background:#f6fafc}
 .stat-card{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .stat-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #0f2a4716}
 .stat-icon{transition:rotate .3s var(--ease),scale .3s var(--ease),background .3s var(--ease)}
-.stat-card:hover .stat-icon{rotate:-10deg;scale:1.15;background:#e0f4f1}
+.stat-card:hover .stat-icon{rotate:-10deg;scale:1.15;background:#e4ecf6}
 
 /* graphique : barres qui poussent */
 .chart-col.reveal{opacity:1;transform:none}
@@ -206,13 +206,13 @@ tbody tr:hover{background:#f6fafc}
 
 /* badges de statut : halo respirant */
 .status.accepted,.status.active-status,.badge.good,.state-admitted{animation:breath 3s ease-in-out infinite}
-@keyframes breath{0%,100%{box-shadow:0 0 0 0 #16a89500}50%{box-shadow:0 0 0 4px #16a8951f}}
+@keyframes breath{0%,100%{box-shadow:0 0 0 0 #0b1f3800}50%{box-shadow:0 0 0 4px #0b1f381f}}
 
 /* boutons des espaces : mêmes micro-interactions que l'accueil */
 .btn,.button,.link-button,.close-button,.dialog-close,.demo-note button{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),color .18s var(--ease)}
 .btn:active,.button:active,.link-button:active{transform:scale(.96)}
 .btn.primary,.button.primary{position:relative;overflow:hidden;background:var(--grad);background-size:180% 100%}
-.btn.primary:hover,.button.primary:hover{background-position:100% 0;box-shadow:0 10px 24px #16a89538;transform:translateY(-1px)}
+.btn.primary:hover,.button.primary:hover{background-position:100% 0;box-shadow:0 10px 24px #0b1f3838;transform:translateY(-1px)}
 .close-button:hover,.dialog-close:hover{rotate:90deg;background:#e2e9ef}
 
 /* états vides : icône flottante */
@@ -235,7 +235,7 @@ tbody tr:hover{background:#f6fafc}
 }
 :where(.search,.filter-form input,.filter-form select,.field input,.field textarea,.field select):focus-within,
 :where(.filter-form input,.filter-form select,.field input,.field textarea,.field select):focus{
-  border-color:#60bcb1;box-shadow:0 0 0 4px #16a8951c,0 8px 22px #102d4b0c;transform:translateY(-1px);outline:0;
+  border-color:#6b8eb8;box-shadow:0 0 0 4px #0b1f381c,0 8px 22px #102d4b0c;transform:translateY(-1px);outline:0;
 }
 .search:focus-within>span{color:var(--teal);animation:component-search .55s var(--ease)}
 @keyframes component-search{50%{transform:scale(1.22) rotate(-8deg)}}
@@ -252,5 +252,5 @@ tbody tr:hover{background:#f6fafc}
 :where(.tag,.state,.status,.demo-chip):hover{transform:translateY(-2px);box-shadow:0 5px 12px #102d4b12}
 :where(.step-btn,.nav-item,.tab){position:relative;overflow:hidden}
 :where(.step-btn,.nav-item,.tab).component-pulse{animation:component-pulse .42s var(--ease)}
-@keyframes component-pulse{50%{filter:brightness(1.08);box-shadow:0 0 0 4px #16a8951b}}
+@keyframes component-pulse{50%{filter:brightness(1.08);box-shadow:0 0 0 4px #0b1f381b}}
 @media(prefers-reduced-motion:reduce){.offer-card,.candidate-card,.application-card{will-change:auto}}
